@@ -1,0 +1,16 @@
+export default { title: 'Forge/Tokens' };
+
+const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
+
+export const Colors = {
+  render: () => `<div>${sw(['bg', 'surface', 'surface-2', 'line', 'text', 'muted', 'accent', 'accent-ink'])}</div>
+<p class="lede">Use the Brand toolbar to switch between Forge, CityLoom and ShovelsUp.</p>`,
+};
+
+export const Typography = {
+  render: () => `
+<p style="font-family:var(--mono)">Mono 400: navigation, labels, code</p>
+<p style="font-family:var(--mono);font-weight:700">Mono 700: brand mark</p>
+<p style="font-family:var(--sans)">Sans: headings and body</p>
+<p class="lede">Lede</p>`,
+};
