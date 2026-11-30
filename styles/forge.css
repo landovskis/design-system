@@ -1,5 +1,7 @@
-/* Forge core tokens (DESIGN.md) + brand overrides (brands/<app>/DESIGN.md). */
+/* Forge core tokens (DESIGN.md) + brand overrides (brands/<app>/DESIGN.md).
+   Theme is chosen with data-theme="light|dark" on :root. Without it, dark applies. */
 :root, :root[data-brand='forge'] {
+  color-scheme: dark;
   --bg: #0b0e13;
   --surface: #11161d;
   --surface-2: #171d26;
@@ -8,12 +10,54 @@
   --muted: #9aa5b5;
   --accent: #ff8a3d;
   --accent-ink: #0b0e13;
+  --orange: #ff8a3d;
+  --blue: #5aa2ff;
+  --red: #ff5d5d;
+  --green: #4cc38a;
+  --orange-wash: rgb(255 138 61 / 0.14);
+  --blue-wash: rgb(90 162 255 / 0.14);
+  --red-wash: rgb(255 93 93 / 0.14);
+  --green-wash: rgb(76 195 138 / 0.14);
   --radius: 0.5rem;
   --touch: 44px;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
-:root[data-brand='cityloom'] {
+
+/* Forge light: complete set under the same names. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --line: #d5dbe4;
+  --text: #11161d;
+  --muted: #4f5b6b;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --orange: #c2410c;
+  --blue: #1d5fd0;
+  --red: #c0272d;
+  --green: #17784a;
+  --orange-wash: rgb(194 65 12 / 0.12);
+  --blue-wash: rgb(29 95 208 / 0.12);
+  --red-wash: rgb(192 39 45 / 0.12);
+  --green-wash: rgb(23 120 74 / 0.12);
+}
+
+/* CityLoom */
+:root[data-brand='cityloom'] { --radius: 1rem; }
+:root[data-brand='cityloom'][data-theme='dark'] {
+  --bg: #0f1317;
+  --surface: #1b2127;
+  --surface-2: #252d35;
+  --line: #2c343c;
+  --text: #e8edf2;
+  --muted: #9aa6b2;
+  --accent: #8ab4ff;
+  --accent-ink: #0b1220;
+}
+:root[data-brand='cityloom']:not([data-theme='dark']) {
   --bg: #e2e7ec;
   --surface: #ffffff;
   --surface-2: #f1f3f5;
@@ -22,9 +66,21 @@
   --muted: #536070;
   --accent: #1f5ee0;
   --accent-ink: #ffffff;
-  --radius: 1rem;
 }
-:root[data-brand='shovelsup'] {
+
+/* ShovelsUp (dark set is a proposal; the brand file defines light only) */
+:root[data-brand='shovelsup'] { --radius: 0.5rem; }
+:root[data-brand='shovelsup'][data-theme='dark'] {
+  --bg: #14110e;
+  --surface: #1d1914;
+  --surface-2: #27221b;
+  --line: #3a342b;
+  --text: #f1ede4;
+  --muted: #a7a196;
+  --accent: #ff6a2b;
+  --accent-ink: #14110e;
+}
+:root[data-brand='shovelsup']:not([data-theme='dark']) {
   --bg: #f4f1ea;
   --surface: #ffffff;
   --surface-2: #ebe7dd;
@@ -33,7 +89,6 @@
   --muted: #676b6e;
   --accent: #e84e0f;
   --accent-ink: #ffffff;
-  --radius: 0.5rem;
 }
 
 body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; margin: 0; }

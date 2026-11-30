@@ -1,6 +1,9 @@
 import '../styles/forge.css';
 
 const BRANDS = ['forge', 'cityloom', 'shovelsup'];
+const THEMES = ['system', 'light', 'dark'];
+const resolveTheme = (t) =>
+  t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
 
 export const globalTypes = {
   brand: {
@@ -12,13 +15,23 @@ export const globalTypes = {
       dynamicTitle: true,
     },
   },
+  theme: {
+    description: 'Colour mode',
+    toolbar: {
+      title: 'Theme',
+      icon: 'circlehollow',
+      items: THEMES,
+      dynamicTitle: true,
+    },
+  },
 };
 
-export const initialGlobals = { brand: 'forge' };
+export const initialGlobals = { brand: 'forge', theme: 'system' };
 
 export const decorators = [
   (story, context) => {
     document.documentElement.dataset.brand = context.globals.brand;
+    document.documentElement.dataset.theme = resolveTheme(context.globals.theme);
     return story();
   },
 ];

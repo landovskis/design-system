@@ -10,6 +10,14 @@ colors:
   muted: "#9aa5b5"
   accent: "#ff8a3d"
   accent-ink: "#0b0e13"
+  orange: "#ff8a3d"
+  blue: "#5aa2ff"
+  red: "#ff5d5d"
+  green: "#4cc38a"
+  blue-wash: "rgb(90 162 255 / 0.14)"
+  red-wash: "rgb(255 93 93 / 0.14)"
+  green-wash: "rgb(76 195 138 / 0.14)"
+  orange-wash: "rgb(255 138 61 / 0.14)"
 typography:
   mono:
     fontFamily: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
@@ -92,10 +100,47 @@ All values are the Forge brand. Apps override via their brand file.
 
 Rules:
 - One accent per app. Never add a second accent hue.
-- Status colours (ok, warn, danger) are not in core. An app that needs them defines them in its brand file with a wash and a text pair, checked for 4.5:1 contrast.
-- Contrast is checked in CI (`just check`). Do not add a colour pair that fails it.
+- Palette colours (below) are semantic, not accents. They carry meaning only: info, danger, success, warning. Never use them as decoration or to replace the accent.
 
-Light variant: core ships dark only. An app that needs light defines a complete light set under the same names and may keep Forge dark as its alternate.
+### Palette
+
+Four hues, tuned to the same brightness as the accent so they sit evenly on `bg` and `surface`. Each has a text colour and a `-wash` fill (14% alpha) for badges and callouts.
+
+| Token | Value | Meaning | Wash |
+|-------|-------|---------|------|
+| **orange** | `#ff8a3d` | Brand accent, warning | `orange-wash` |
+| **blue** | `#5aa2ff` | Info, selected | `blue-wash` |
+| **red** | `#ff5d5d` | Danger, error | `red-wash` |
+| **green** | `#4cc38a` | Success, passes | `green-wash` |
+
+`orange` always equals `accent` in core. A brand that changes `accent` keeps `orange` as the warning hue. Each hue must reach 4.5:1 on `bg` and `surface`; check any change.
+Contrast is checked in CI (`just check`). Do not add a colour pair that fails it.
+
+### Light and dark modes
+
+Every app supports both modes. Dark is the default and the Forge signature; light is a full set under the same token names, so components never change.
+
+| Token | Dark | Light |
+|-------|------|-------|
+| **bg** | `#0b0e13` | `#f6f7f9` |
+| **surface** | `#11161d` | `#ffffff` |
+| **surface-2** | `#171d26` | `#eef1f5` |
+| **line** | `#263040` | `#d5dbe4` |
+| **text** | `#e6eaf0` | `#11161d` |
+| **muted** | `#9aa5b5` | `#4f5b6b` |
+| **accent** / **orange** | `#ff8a3d` | `#c2410c` |
+| **accent-ink** | `#0b0e13` | `#ffffff` |
+| **blue** | `#5aa2ff` | `#1d5fd0` |
+| **red** | `#ff5d5d` | `#c0272d` |
+| **green** | `#4cc38a` | `#17784a` |
+
+Light washes use 12% alpha (dark uses 14%). Light accent and palette hues are darkened so they keep 4.5:1 on white.
+
+Rules:
+- Follow `prefers-color-scheme` by default; a user choice (system, light, dark) overrides it and is remembered.
+- Apply the mode with `data-theme="light|dark"` on the root element and set `color-scheme` to match. Code reads tokens only, never branches on the mode.
+- Each brand file must define both modes. A brand that is light by origin (CityLoom, ShovelsUp) supplies a dark set, and a dark-first brand supplies a light set.
+- Both modes meet the accessibility floor on their own.
 
 ## 4. Typography
 
@@ -169,8 +214,8 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 
 | App | Brand file | Character |
 |-----|------------|-----------|
-| Landovskis Forge site | this file | Dark, mono, orange |
-| CityLoom | `brands/cityloom/DESIGN.md` | Light, map-first, blue; also has a dark theme |
-| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper, civic records, orange `#E84E0F`; iOS, Android, web |
+| Landovskis Forge site | this file | Dark by default, light supported; mono, orange |
+| CityLoom | `brands/cityloom/DESIGN.md` | Light by default, dark supported; map-first, blue |
+| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, orange `#E84E0F`; iOS, Android, web |
 
 To add an app, create `brands/<app>/DESIGN.md` (overrides and app-only tokens) and `brands/<app>/PRODUCT.md` (audience, purpose, tone).

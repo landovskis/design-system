@@ -4,6 +4,9 @@ const sw = (names) => names.map((n) => `<span class="swatch"><i style="backgroun
 
 export const Colors = {
   render: () => `<div>${sw(['bg', 'surface', 'surface-2', 'line', 'text', 'muted', 'accent', 'accent-ink'])}</div>
+<h3>Palette</h3>
+<div>${sw(['orange', 'blue', 'red', 'green'])}</div>
+<div>${sw(['orange-wash', 'blue-wash', 'red-wash', 'green-wash'])}</div>
 <p class="lede">Use the Brand toolbar to switch between Forge, CityLoom and ShovelsUp.</p>`,
 };
 
