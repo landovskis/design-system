@@ -91,6 +91,27 @@
   --accent-ink: #ffffff;
 }
 
+/* Kiln (follows prefers-color-scheme in its app; here data-theme chooses) */
+:root[data-brand='kiln'] { --radius: 0.5rem; }
+:root[data-brand='kiln'][data-theme='dark'] {
+  --bg: #0b0e13;
+  --surface: #121821;
+  --text: #e8ebf0;
+  --muted: #9ba6b5;
+  --line: #28303c;
+  --accent: #8ccf4d;
+  --accent-ink: #0b0e13;
+}
+:root[data-brand='kiln']:not([data-theme='dark']) {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #12161d;
+  --muted: #556070;
+  --line: #d3d9e1;
+  --accent: #3d7a1c;
+  --accent-ink: #ffffff;
+}
+
 body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; margin: 0; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
