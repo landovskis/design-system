@@ -1,0 +1,16 @@
+[package]
+name = "forge_ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Leptos components of the Landovskis Forge design system core (DESIGN.md section 7)"
+
+[features]
+# Helpers that draw a component to HTML on the host, for the brand crates' tests.
+testing = ["leptos/ssr"]
+
+[dependencies]
+leptos.workspace = true
+
+[dev-dependencies]
+leptos = { workspace = true, features = ["ssr"] }
