@@ -3,7 +3,7 @@ export default { title: 'Kiln/Brand' };
 
 const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
 
-export const Tokens = { render: () => sw(['bg', 'surface', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text']) };
+export const Tokens = { render: () => sw(['bg', 'surface', 'surface-2', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text']) };
 
 export const BarAndNav = {
   render: () => `

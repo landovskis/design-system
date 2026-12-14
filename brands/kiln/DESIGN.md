@@ -4,6 +4,7 @@ description: Calm operations console for the software factory. Dark by default w
 colors:
   bg: "#0b0e13"
   surface: "#121821"
+  surface-2: "#1a222d"
   text: "#e8ebf0"
   muted: "#9ba6b5"
   line: "#28303c"
@@ -14,6 +15,7 @@ colors:
   kiln-warn-text: "#f0c869"
   light-bg: "#f6f7f9"
   light-surface: "#ffffff"
+  light-surface-2: "#eef1f5"
   light-text: "#12161d"
   light-muted: "#556070"
   light-line: "#d3d9e1"
@@ -69,7 +71,7 @@ components:
     height: "44px"
 ---
 
-> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set (dark, with a light set) and the accent (green instead of orange), and keeps `rounded.base` at 8px (0.5rem). Web tokens map as: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--accent-ink` are the Forge names; Kiln's `--target` is Forge's `--touch`, `--font-mono` and `--font-sans` are `--mono` and `--sans`, and `--warn-bg` and `--warn-text` are Kiln-only (`kiln-` prefix here). Source: `crates/kiln-gui/src/shared/theme.css` in `landovskis/kiln`, whose `tokens:start`/`tokens:end` block is the only place a colour or size literal is written.
+> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set, adds `surface-2` (dark, with a light set) and the accent (green instead of orange), and keeps `rounded.base` at 8px (0.5rem). Web tokens map as: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--accent-ink` are the Forge names; Kiln's `--target` is Forge's `--touch`, `--font-mono` and `--font-sans` are `--mono` and `--sans`, and `--warn-bg` and `--warn-text` are Kiln-only (`kiln-` prefix here). Source: `crates/kiln-gui/src/shared/theme.css` in `landovskis/kiln`, whose `tokens:start`/`tokens:end` block is the only place a colour or size literal is written.
 
 # Design System: Kiln
 
@@ -83,6 +85,7 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 |-------|------|-------|------|
 | **bg** | `#0b0e13` | `#f6f7f9` | Page background; chip fill |
 | **surface** | `#121821` | `#ffffff` | Bar, cards, rows, fields, report |
+| **surface-2** | `#1a222d` | `#eef1f5` | Raised or nested step: table heads, tags, window chrome (added by the design system; not in Kiln's `theme.css`) |
 | **text** | `#e8ebf0` | `#12161d` | Primary text |
 | **muted** | `#9ba6b5` | `#556070` | Secondary text, nav links, freshness, table heads |
 | **line** | `#28303c` | `#d3d9e1` | Every border and divider; 1px |
@@ -95,7 +98,7 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 Rules:
 - Dark is the default; the light set applies under `prefers-color-scheme: light`. In Forge terms this is the same as `data-theme`: Kiln follows the system unless a user choice overrides it.
 - One accent. The warning pair is the only second colour and is for notices, never decoration.
-- `surface-2` is not defined in Kiln; it inherits the Forge value (`#171d26` dark, `#eef1f5` light) if a component needs a raised step.
+- `surface-2` is not in Kiln's `theme.css`; the design system adds it as one step above `surface` (dark) or below it (light) so shared Forge components (tag, window bar) work. Kiln itself does not use it yet.
 
 ## 3. Typography
 
