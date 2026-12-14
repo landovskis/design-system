@@ -1,6 +1,9 @@
 import '../styles/forge.css';
+import '../styles/brands/cityloom.css';
+import '../styles/brands/shovelsup.css';
+import '../styles/brands/kiln.css';
 
-const BRANDS = ['forge', 'cityloom', 'shovelsup'];
+const BRANDS = ['forge', 'cityloom', 'shovelsup', 'kiln'];
 const THEMES = ['system', 'light', 'dark'];
 const resolveTheme = (t) =>
   t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;

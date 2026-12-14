@@ -7,7 +7,7 @@ export const Colors = {
 <h3>Palette</h3>
 <div>${sw(['orange', 'blue', 'red', 'green'])}</div>
 <div>${sw(['orange-wash', 'blue-wash', 'red-wash', 'green-wash'])}</div>
-<p class="lede">Use the Brand toolbar to switch between Forge, CityLoom and ShovelsUp.</p>`,
+<p class="lede">Use the Brand toolbar to switch between Forge, CityLoom, ShovelsUp and Kiln.</p>`,
 };
 
 export const Typography = {

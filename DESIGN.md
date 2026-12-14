@@ -216,6 +216,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 |-----|------------|-----------|
 | Landovskis Forge site | this file | Dark by default, light supported; mono, orange |
 | CityLoom | `brands/cityloom/DESIGN.md` | Light by default, dark supported; map-first, blue |
-| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, orange `#E84E0F`; iOS, Android, web |
+| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, orange `#F97316`; iOS, Android, web |
+| Kiln | `brands/kiln/DESIGN.md` | Dark by default, light follows the system; calm ops console, green `#8ccf4d` |
 
 To add an app, create `brands/<app>/DESIGN.md` (overrides and app-only tokens) and `brands/<app>/PRODUCT.md` (audience, purpose, tone).
