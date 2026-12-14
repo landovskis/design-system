@@ -4,6 +4,7 @@ description: Civic-record look for construction permit tracking. Warm paper back
 colors:
   bg: "#F4F1EA"
   surface: "#FFFFFF"
+  surface-2: "#EBE7DD"
   text: "#1B1F22"
   muted: "#676B6E"
   line: "#D7D2C8"
@@ -30,6 +31,7 @@ Two brand colors, sourced directly from `logo.svg`:
 |-------|-----|------|
 | Brand Primary | `#F97316` | Primary actions, links, highlights |
 | Foreground Primary | `#1B1F22` | Body text, headings |
+| Surface 2 | `#EBE7DD` (dark, proposed: `#27221B`) | Raised or nested step: tags, window chrome. A design-system token; not in ShovelsUp's own code |
 
 ### iOS
 
