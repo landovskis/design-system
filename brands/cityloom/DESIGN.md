@@ -289,6 +289,11 @@ Flat, pale, named. Lane and strip kinds: sidewalk #cfd7de, planting #a5d696, bik
 
 **The Both Themes Rule.** Every colour token has a dark twin of the same name. A new token ships with both. In `app.css` and `editor.css` a token is one `light-dark(light, dark)` declaration (the two shadows, which are not colours, are the exception); the page's `color-scheme` follows the system, or `data-theme` when one is chosen. Dark uses a lighter blue (#8ab4ff) and a lighter amber (#fcd34d) text, with washes at 16 to 18% alpha instead of pale fills.
 
+### Token source of truth
+
+Every CSS variable of `web/app.css` and `web/editor.css` is in `styles/brands/cityloom.css` under CityLoom's own names, checked against the app: the 2.5D surface materials (`--mat-<name>`, `-line`, `-alt`, nine materials), the plan and zone tokens (`--ph-*`, `--zone-*`, `--plan-*`), the isometric paint, sign and selection tokens (`--iso-*`), `--dark-hatch`, `--accent-line`, `--map-conflict`, the two shadows, `--ease-out` and the layout sizes. The front matter above lists the colours the design language names; the stylesheet is complete. Stories: `stories/cityloom.stories.js`.
+
+
 ## Typography
 
 **Display, Body and Label Font:** the system UI stack (`ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`). One family throughout.

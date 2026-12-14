@@ -1,4 +1,5 @@
 import '../styles/forge.css';
+import '../styles/brands/cityloom.css';
 
 const BRANDS = ['forge', 'cityloom', 'shovelsup', 'kiln'];
 const THEMES = ['system', 'light', 'dark'];
