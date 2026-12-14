@@ -126,6 +126,10 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Notice** (`.warning`, `.notice`): warn pair, 1px line, 8px radius.
 - **Field** (`.field`) and **Tap** (`.tap`): surface, text, 1px line (field) or accent (tap), 44px high. Forge: `.btn--secondary` is the nearest; Tap is a candidate to align with it.
 - **Report** (`.report`): surface, 1px line, mono, 16px padding.
+- **Facts and limits** (`.facts`, `.limits`): definition lists, `dt` muted. **Now** (`.now`), **Waiting** (`.waiting`), **Cards** and **Columns** (`.cards`, `.columns`, `.column`, `.stack`): layout of the dashboard, spaced in `space-3`.
+- **Issue link** (`.issue-link`, with `.key`, `.title`, `.detail`, `.summary`, `.note`): a row's link; the key is mono, the rest text and muted note.
+- **Numbered** (`.numbered`, `.num`): an ordered list with a muted mono number.
+- **Token form** (`.token-form`, `.hidden-panel`): the sign-in field and tap, hidden until needed.
 - **Table wrap** (`.table-wrap`): 1px line, 8px radius, collapsed borders, muted headings.
 
 ## 7. Accessibility
