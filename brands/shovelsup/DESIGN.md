@@ -25,7 +25,7 @@ ShovelsUp design language for iOS, Android, and web.
 
 ## Colors
 
-Two brand colors, sourced directly from `logo.svg`:
+Two brand colors, sourced from `logo.svg` and the Android theme, plus the design system's `surface-2`:
 
 | Token | Hex | Role |
 |-------|-----|------|
