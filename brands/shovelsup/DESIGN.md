@@ -7,12 +7,14 @@ colors:
   text: "#1B1F22"
   muted: "#676B6E"
   line: "#D7D2C8"
-  accent: "#E84E0F"
+  accent: "#F97316"
   su-map: "#E8E3D9"
   su-success: "#276A4D"
 rounded:
   base: "0.5rem"
 ---
+
+> **Accent.** The design system uses the Android orange `#F97316` (`OrangePrimary` in `Color.kt`) as the ShovelsUp accent, with `#1B1F22` as the text on an accent fill (white on `#F97316` is only 2.8:1). The apps' own files (`colors.xml`, the iOS asset, `main.css`) and `logo.svg` still hold `#E84E0F` until they are aligned. `#F97316` is 2.8:1 on white and 2.5:1 on the paper background, so use it for fills, rules and marks, not for text or links on light surfaces.
 
 > **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set (light, warm paper) and keeps `rounded.base` at 0.5rem. Web tokens map as: `--color-primary` is `accent`, `--color-text` is `text`, `--color-bg` is `bg`, `--color-surface` is `surface`, `--color-text-muted` is `muted`, `--color-line` is `line`. `--color-map` and `--color-success` are ShovelsUp-only (`su-` prefix). ShovelsUp targets iOS, Android and web, so platform notes below apply on top of Forge. Its Record and Decision card variants are candidates to promote into Forge common components if a second app needs them. Source: `shovelsup/DESIGN.md`.
 
@@ -26,7 +28,7 @@ Two brand colors, sourced directly from `logo.svg`:
 
 | Token | Hex | Role |
 |-------|-----|------|
-| Brand Primary | `#E84E0F` | Primary actions, links, highlights |
+| Brand Primary | `#F97316` | Primary actions, links, highlights |
 | Foreground Primary | `#1B1F22` | Body text, headings |
 
 ### iOS

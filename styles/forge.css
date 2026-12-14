@@ -64,8 +64,8 @@
   --line: #d7d2c8;
   --text: #1b1f22;
   --muted: #676b6e;
-  --accent: #e84e0f;
-  --accent-ink: #ffffff;
+  --accent: #f97316;
+  --accent-ink: #1b1f22;
 }
 
 body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; margin: 0; }
