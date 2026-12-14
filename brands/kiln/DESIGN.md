@@ -132,6 +132,10 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Token form** (`.token-form`, `.hidden-panel`): the sign-in field and tap, hidden until needed.
 - **Table wrap** (`.table-wrap`): 1px line, 8px radius, collapsed borders, muted headings.
 
+### Stylesheet
+
+`styles/brands/kiln.css` holds the tokens (Kiln's own names plus the Forge aliases) and every component rule of `theme.css`, nested under `data-brand='kiln'`. Dark is the default; with no `data-theme` the light set follows `prefers-color-scheme`, as in the app. Stories: `stories/kiln.stories.js`.
+
 ## 7. Accessibility
 
 - Text 4.5:1 and UI 3:1 in both modes; the light accent `#3d7a1c` on `#ffffff` clears 4.5:1, and the dark accent `#8ccf4d` on `#0b0e13` far exceeds it.
