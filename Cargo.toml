@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["crates/forge_ui", "crates/cityloom_ui", "crates/shovelsup_ui", "crates/kiln_ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+leptos = "0.8.23"
+forge_ui = { path = "crates/forge_ui" }

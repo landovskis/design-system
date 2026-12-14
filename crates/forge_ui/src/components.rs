@@ -1,0 +1,160 @@
+use leptos::prelude::*;
+
+/// How a [`Button`] looks.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ButtonKind {
+    /// Accent fill, `accent-ink` text.
+    #[default]
+    Primary,
+    /// Transparent, `line` border; the border turns accent on hover.
+    Secondary,
+}
+
+impl ButtonKind {
+    fn class(self) -> &'static str {
+        match self {
+            Self::Primary => "btn btn--primary",
+            Self::Secondary => "btn btn--secondary",
+        }
+    }
+}
+
+/// The first focusable element of a page; it shows on focus and jumps to `target` (an id, with its `#`).
+#[component]
+pub fn SkipLink(#[prop(into)] target: String, children: Children) -> impl IntoView {
+    view! { <a class="skip-link" href=target>{children()}</a> }
+}
+
+/// A button, or a link that looks like one when `href` is given. 44px high, brand radius.
+#[component]
+pub fn Button(
+    #[prop(optional)] kind: ButtonKind,
+    #[prop(optional, into)] href: Option<String>,
+    children: Children,
+) -> impl IntoView {
+    match href {
+        Some(href) => view! { <a class=kind.class() href=href>{children()}</a> }.into_any(),
+        None => view! { <button class=kind.class() type="button">{children()}</button> }.into_any(),
+    }
+}
+
+/// A card: `surface`, a 1px `line`, the brand radius.
+#[component]
+pub fn Card(children: Children) -> impl IntoView {
+    view! { <article class="card">{children()}</article> }
+}
+
+/// A row of tags.
+#[component]
+pub fn Tags(children: Children) -> impl IntoView {
+    view! { <ul class="tags">{children()}</ul> }
+}
+
+/// One mono tag, in a [`Tags`].
+#[component]
+pub fn Tag(children: Children) -> impl IntoView {
+    view! { <li class="tag">{children()}</li> }
+}
+
+/// The small mono label above a heading.
+#[component]
+pub fn Eyebrow(children: Children) -> impl IntoView {
+    view! { <p class="eyebrow">{children()}</p> }
+}
+
+/// The muted paragraph under a heading, capped at 56ch.
+#[component]
+pub fn Lede(children: Children) -> impl IntoView {
+    view! { <p class="lede">{children()}</p> }
+}
+
+/// A framed picture with a window bar. The caller gives the picture an `alt` of its own.
+#[component]
+pub fn Window(children: Children) -> impl IntoView {
+    view! {
+        <figure class="window" style="margin:0">
+            <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            {children()}
+        </figure>
+    }
+}
+
+/// A reading column: 68ch, with the vertical padding of the Forge prose.
+#[component]
+pub fn Prose(children: Children) -> impl IntoView {
+    view! { <div class="prose">{children()}</div> }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use leptos::tachys::view::RenderHtml;
+
+    fn html(view: impl FnOnce() -> AnyView) -> String {
+        let owner = Owner::new();
+        owner.set();
+        view().to_html()
+    }
+
+    #[test]
+    fn a_button_is_a_link_when_it_has_an_href_and_a_button_otherwise() {
+        let link = html(|| view! { <Button href="/x">"Go"</Button> }.into_any());
+        assert!(
+            link.starts_with("<a ")
+                && link.contains(r#"href="/x""#)
+                && link.contains(r#"class="btn btn--primary""#),
+            "{link}"
+        );
+        let button = html(|| view! { <Button kind=ButtonKind::Secondary>"Go"</Button> }.into_any());
+        assert!(
+            button.starts_with("<button ")
+                && button.contains(r#"type="button""#)
+                && button.contains(r#"class="btn btn--secondary""#),
+            "{button}"
+        );
+    }
+
+    #[test]
+    fn tags_are_a_list_of_tag_items() {
+        let h = html(|| view! { <Tags><Tag>"rust"</Tag></Tags> }.into_any());
+        assert!(
+            h.contains(r#"<ul class="tags"><li class="tag">rust</li></ul>"#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn a_skip_link_points_at_its_target() {
+        let h = html(|| view! { <SkipLink target="#main">"Skip"</SkipLink> }.into_any());
+        assert!(
+            h.contains(r##"href="#main""##) && h.contains(r#"class="skip-link""#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn a_window_hides_its_bar_from_a_screen_reader() {
+        let h = html(|| view! { <Window><p>"Body"</p></Window> }.into_any());
+        assert!(
+            h.contains(r#"class="window__bar" aria-hidden="true""#),
+            "{h}"
+        );
+        assert!(h.ends_with("<p>Body</p></figure>"), "{h}");
+    }
+
+    #[test]
+    fn the_stylesheet_holds_the_components_classes() {
+        for class in [
+            ".btn--primary",
+            ".card",
+            ".tag",
+            ".window__bar",
+            ".eyebrow",
+            ".lede",
+            ".prose",
+            ".skip-link",
+        ] {
+            assert!(crate::CSS.contains(class), "{class}");
+        }
+    }
+}

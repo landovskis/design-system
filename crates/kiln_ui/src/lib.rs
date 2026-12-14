@@ -1,0 +1,169 @@
+//! Kiln's components: the console's cards, rows, chips, notices and facts of `styles/brands/kiln.css`
+//! (`brands/kiln/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
+
+use leptos::prelude::*;
+
+pub use forge_ui::*;
+
+/// `styles/brands/kiln.css`: Kiln's tokens (dark by default, light by `prefers-color-scheme` or `data-theme`) and its rules.
+pub const BRAND_CSS: &str = include_str!("../../../styles/brands/kiln.css");
+
+/// A live item: `surface`, an accent border.
+#[component]
+pub fn KilnCard(children: Children) -> impl IntoView {
+    view! { <li class="card">{children()}</li> }
+}
+
+/// A grid of [`KilnCard`]s.
+#[component]
+pub fn Cards(children: Children) -> impl IntoView {
+    view! { <ul class="cards">{children()}</ul> }
+}
+
+/// A small outlined label, such as a state.
+#[component]
+pub fn Chip(children: Children) -> impl IntoView {
+    view! { <span class="chip">{children()}</span> }
+}
+
+/// A warning in the warn pair of colours. It is for notices, not decoration.
+#[component]
+pub fn Notice(children: Children) -> impl IntoView {
+    view! { <p class="notice" role="status">{children()}</p> }
+}
+
+/// One label and value of [`Facts`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Fact {
+    pub label: String,
+    pub value: String,
+}
+
+/// A definition list of facts, two columns.
+#[component]
+pub fn Facts(facts: Vec<Fact>) -> impl IntoView {
+    view! {
+        <dl class="facts">
+            {facts.into_iter().map(|f| view! { <dt>{f.label}</dt><dd>{f.value}</dd> }).collect_view()}
+        </dl>
+    }
+}
+
+/// A list of rows.
+#[component]
+pub fn Stack(children: Children) -> impl IntoView {
+    view! { <ul class="stack">{children()}</ul> }
+}
+
+/// A row: `surface`, a 1px `line`, wrapping.
+#[component]
+pub fn Row(children: Children) -> impl IntoView {
+    view! { <li class="row">{children()}</li> }
+}
+
+/// A link to an issue: its key never breaks, its title wraps.
+#[component]
+pub fn IssueLink(
+    #[prop(into)] href: String,
+    #[prop(into)] key: String,
+    title: Signal<String>,
+) -> impl IntoView {
+    view! {
+        <a class="issue-link" href=href>
+            <span class="key mono">{key}</span>
+            <span class="title">{move || title.get()}</span>
+        </a>
+    }
+}
+
+/// A field, 44px high. `label` is its accessible name.
+#[component]
+pub fn Field(label: Signal<String>, #[prop(optional, into)] kind: Option<String>) -> impl IntoView {
+    view! { <input class="field" type=kind.unwrap_or_else(|| "text".into()) aria-label=move || label.get() /> }
+}
+
+/// A button on the accent border, 44px.
+#[component]
+pub fn Tap(children: Children) -> impl IntoView {
+    view! { <button class="tap" type="button">{children()}</button> }
+}
+
+/// The text of a pass: mono, wrapped.
+#[component]
+pub fn Report(children: Children) -> impl IntoView {
+    view! { <pre class="report">{children()}</pre> }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use forge_ui::testing::html;
+
+    #[test]
+    fn facts_are_a_definition_list_in_order() {
+        let h = html(|| {
+            view! { <Facts facts=vec![Fact { label: "State".into(), value: "In review".into() }]/> }
+                .into_any()
+        });
+        assert!(
+            h.starts_with(r#"<dl class="facts"><dt>State</dt><dd>In review</dd>"#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn an_issue_link_keeps_its_key_apart_from_its_title() {
+        let h = html(|| {
+            view! { <IssueLink href="/i/106" key="CLM-106" title="Share links".into()/> }.into_any()
+        });
+        assert!(
+            h.contains(r#"<span class="key mono">CLM-106</span>"#)
+                && h.contains(r#"<span class="title">Share links</span>"#),
+            "{h}"
+        );
+        assert!(h.contains(r#"href="/i/106""#), "{h}");
+    }
+
+    #[test]
+    fn a_notice_is_announced_politely() {
+        let h = html(|| view! { <Notice>"Rate limited"</Notice> }.into_any());
+        assert!(
+            h.contains(r#"class="notice""#) && h.contains(r#"role="status""#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn a_field_is_named_and_defaults_to_text() {
+        let h = html(|| view! { <Field label="Token".into()/> }.into_any());
+        assert!(
+            h.contains(r#"type="text""#) && h.contains(r#"aria-label="Token""#),
+            "{h}"
+        );
+        let p = html(|| view! { <Field label="Token".into() kind="password"/> }.into_any());
+        assert!(p.contains(r#"type="password""#), "{p}");
+    }
+
+    #[test]
+    fn a_card_is_a_list_item_of_cards() {
+        let h = html(|| view! { <Cards><KilnCard>"x"</KilnCard></Cards> }.into_any());
+        assert!(
+            h.contains(r#"<ul class="cards"><li class="card">x</li></ul>"#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn the_stylesheet_holds_the_tokens_and_components() {
+        for needle in [
+            "--accent: #8ccf4d",
+            "--surface-2:",
+            ".cards",
+            ".issue-link",
+            ".notice",
+            ".tap",
+        ] {
+            assert!(BRAND_CSS.contains(needle), "{needle}");
+        }
+    }
+}

@@ -1,0 +1,186 @@
+//! CityLoom's components: the floating white cards, the buttons, pills, tabs and fields of `styles/brands/cityloom.css`
+//! (`brands/cityloom/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
+//! Colour comes from the tokens, so the same markup follows `data-theme`.
+
+use leptos::prelude::*;
+
+pub use forge_ui::*;
+
+/// `styles/brands/cityloom.css`: CityLoom's tokens (light and dark), the Forge aliases and the `cl-` components.
+pub const BRAND_CSS: &str = include_str!("../../../styles/brands/cityloom.css");
+
+/// How a [`ClButton`] looks.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ClButtonKind {
+    /// White, 1px `field-line` border.
+    #[default]
+    Default,
+    /// Transparent; `pressed` shows the accent wash. For toggles such as Piece details and Notes.
+    Quiet,
+    /// The one filled blue button of a screen.
+    Add,
+}
+
+impl ClButtonKind {
+    fn class(self) -> &'static str {
+        match self {
+            Self::Default => "cl-btn",
+            Self::Quiet => "cl-btn cl-btn--quiet",
+            Self::Add => "cl-btn cl-btn--add",
+        }
+    }
+}
+
+/// A CityLoom button. `pressed` is for a toggle: it sets `aria-expanded`, which the quiet style shows.
+#[component]
+pub fn ClButton(
+    #[prop(optional)] kind: ClButtonKind,
+    #[prop(optional, into)] pressed: Option<Signal<bool>>,
+    #[prop(optional, into)] disabled: Signal<bool>,
+    children: Children,
+) -> impl IntoView {
+    view! {
+        <button
+            class=kind.class()
+            type="button"
+            aria-expanded=move || pressed.map(|p| p.get().to_string())
+            disabled=move || disabled.get()
+        >
+            {children()}
+        </button>
+    }
+}
+
+/// A white card with a soft shadow, or the floating shadow over a map.
+#[component]
+pub fn ClCard(#[prop(optional)] float: bool, children: Children) -> impl IntoView {
+    view! { <div class=if float { "cl-card cl-card--float" } else { "cl-card" }>{children()}</div> }
+}
+
+/// What a [`Pill`] says: blue is normal, amber needs attention, green passes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Tone {
+    #[default]
+    Normal,
+    Warn,
+    Ok,
+}
+
+/// A status pill. Its word is the caller's; colour alone never says the status.
+#[component]
+pub fn Pill(#[prop(optional)] tone: Tone, children: Children) -> impl IntoView {
+    let class = match tone {
+        Tone::Normal => "cl-pill",
+        Tone::Warn => "cl-pill cl-pill--warn",
+        Tone::Ok => "cl-pill cl-pill--ok",
+    };
+    view! { <span class=class>{children()}</span> }
+}
+
+/// A well of flat segments; put [`Tab`]s in it. `label` names the group for a screen reader.
+#[component]
+pub fn Tabs(label: Signal<String>, children: Children) -> impl IntoView {
+    view! { <div class="cl-tabs" role="tablist" aria-label=move || label.get()>{children()}</div> }
+}
+
+/// One segment of [`Tabs`].
+#[component]
+pub fn Tab(#[prop(into)] selected: Signal<bool>, children: Children) -> impl IntoView {
+    view! {
+        <button class="cl-tab" type="button" role="tab" aria-selected=move || selected.get().to_string()>
+            {children()}
+        </button>
+    }
+}
+
+/// A text field. `label` is its accessible name; `invalid` is for a value that does not fit.
+#[component]
+pub fn ClField(
+    label: Signal<String>,
+    #[prop(optional, into)] value: Signal<String>,
+    #[prop(optional, into)] invalid: Signal<bool>,
+) -> impl IntoView {
+    view! {
+        <input
+            class="cl-field"
+            aria-label=move || label.get()
+            aria-invalid=move || invalid.get().then_some("true")
+            prop:value=move || value.get()
+        />
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use forge_ui::testing::html;
+
+    #[test]
+    fn a_toggle_says_whether_it_is_open() {
+        let open = html(|| {
+            view! { <ClButton kind=ClButtonKind::Quiet pressed=true>"Notes"</ClButton> }.into_any()
+        });
+        assert!(
+            open.contains(r#"class="cl-btn cl-btn--quiet""#)
+                && open.contains(r#"aria-expanded="true""#),
+            "{open}"
+        );
+        let plain = html(|| view! { <ClButton>"Save"</ClButton> }.into_any());
+        assert!(!plain.contains("aria-expanded"), "{plain}");
+    }
+
+    #[test]
+    fn a_disabled_button_is_disabled() {
+        let h = html(|| view! { <ClButton disabled=true>"Save"</ClButton> }.into_any());
+        assert!(h.contains("disabled"), "{h}");
+    }
+
+    #[test]
+    fn a_floating_card_has_the_float_class() {
+        let h = html(|| view! { <ClCard float=true>"x"</ClCard> }.into_any());
+        assert!(h.contains(r#"class="cl-card cl-card--float""#), "{h}");
+    }
+
+    #[test]
+    fn a_pill_takes_its_tone_from_the_prop() {
+        let h = html(|| view! { <Pill tone=Tone::Warn>"2 checks"</Pill> }.into_any());
+        assert!(h.contains(r#"class="cl-pill cl-pill--warn""#), "{h}");
+    }
+
+    #[test]
+    fn tabs_mark_the_selected_one() {
+        let h = html(|| {
+            view! {
+                <Tabs label="Notes".into()><Tab selected=true>"Streets"</Tab><Tab selected=false>"Checks"</Tab></Tabs>
+            }
+            .into_any()
+        });
+        assert!(h.contains(r#"aria-label="Notes""#), "{h}");
+        assert_eq!(h.matches(r#"aria-selected="true""#).count(), 1, "{h}");
+        assert_eq!(h.matches(r#"aria-selected="false""#).count(), 1, "{h}");
+    }
+
+    #[test]
+    fn a_field_is_named_and_flags_an_invalid_value() {
+        let h = html(|| view! { <ClField label="Width".into() invalid=true/> }.into_any());
+        assert!(
+            h.contains(r#"aria-label="Width""#) && h.contains(r#"aria-invalid="true""#),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn the_stylesheet_holds_the_tokens_and_components() {
+        for needle in [
+            "--land:",
+            "--panel:",
+            ".cl-btn",
+            ".cl-pill",
+            ".cl-tabs",
+            ".cl-field",
+            ".cl-card",
+        ] {
+            assert!(BRAND_CSS.contains(needle), "{needle}");
+        }
+    }
+}
