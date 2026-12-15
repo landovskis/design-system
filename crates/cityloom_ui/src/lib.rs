@@ -186,5 +186,17 @@ mod tests {
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }
+        for needle in [
+            "--iso-sel:",
+            "--zone-fill:",
+            "--mat-asphalt:",
+            "--panel-w: 300px",
+        ] {
+            assert!(EDITOR_CSS.contains(needle), "{needle}");
+            assert!(
+                !BRAND_CSS.contains(needle),
+                "{needle} belongs to the editors only"
+            );
+        }
     }
 }
