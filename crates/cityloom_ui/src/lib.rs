@@ -9,6 +9,10 @@ pub use forge_ui::*;
 /// `styles/brands/cityloom.css`: CityLoom's tokens (light and dark), the Forge aliases and the `cl-` components.
 pub const BRAND_CSS: &str = include_str!("../../../styles/brands/cityloom.css");
 
+/// `styles/brands/cityloom-editor.css`: the editors' own tokens (sky and sketch colours, plan, zone and isometric colours,
+/// the editors' panel widths). Load it after [`BRAND_CSS`], on the street and junction pages only.
+pub const EDITOR_CSS: &str = include_str!("../../../styles/brands/cityloom-editor.css");
+
 /// How a [`ClButton`] looks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ClButtonKind {
@@ -181,6 +185,13 @@ mod tests {
             ".cl-card",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
+        }
+        for needle in ["--iso-sel:", "--zone-fill:", "--sky:", "--panel-w: 300px"] {
+            assert!(EDITOR_CSS.contains(needle), "{needle}");
+            assert!(
+                !BRAND_CSS.contains(needle),
+                "{needle} belongs to the editors only"
+            );
         }
     }
 }

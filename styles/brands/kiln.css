@@ -2,6 +2,7 @@
    Kiln's own names (--target, --space-*, --font-*, --warn-*) sit beside the Forge names it already shares.
    Dark is the default; with no data-theme the light set follows prefers-color-scheme, as in the app.
    Component rules are nested under the brand so they never leak into other brands. */
+/* tokens:start */
 :root[data-brand='kiln'] {
   color-scheme: dark;
   --bg: #0b0e13;
@@ -29,6 +30,8 @@
   --mono: var(--font-mono);
   --sans: var(--font-sans);
 }
+/* tokens:end */
+/* tokens:start */
 :root[data-brand='kiln'][data-theme='light'] {
   color-scheme: light;
   --bg: #f6f7f9;
@@ -43,6 +46,8 @@
   --warn-bg: #fff3d6;
   --warn-text: #7a4e00;
 }
+/* tokens:end */
+/* tokens:start */
 @media (prefers-color-scheme: light) {
   :root[data-brand='kiln']:not([data-theme]) {
     color-scheme: light;
@@ -59,8 +64,11 @@
   --warn-text: #7a4e00;
   }
 }
+/* tokens:end */
 
 :root[data-brand='kiln'] {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   a { color: var(--text); }
   .mono {
