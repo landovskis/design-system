@@ -291,7 +291,7 @@ Flat, pale, named. Lane and strip kinds: sidewalk #cfd7de, planting #a5d696, bik
 
 ### Token source of truth
 
-Every CSS variable of `web/app.css` and `web/editor.css` is in `styles/brands/cityloom.css` under CityLoom's own names, checked against the app: the 2.5D surface materials (`--mat-<name>`, `-line`, `-alt`, nine materials), the plan and zone tokens (`--ph-*`, `--zone-*`, `--plan-*`), the isometric paint, sign and selection tokens (`--iso-*`), `--dark-hatch`, `--accent-line`, `--map-conflict`, the two shadows, `--ease-out` and the layout sizes. The front matter above lists the colours the design language names; the stylesheet is complete. Stories: `stories/cityloom.stories.js`.
+Every CSS variable of `web/app.css` is in `styles/brands/cityloom.css` (every page) and every one of `web/editor.css` in `styles/brands/cityloom-editor.css` (loaded after it, on the street and junction pages only: it overrides `--k-travel`, `--k-parking`, `--panel-w` and `--rw`), under CityLoom's own names, checked against the app: the 2.5D surface materials (`--mat-<name>`, `-line`, `-alt`, nine materials), the plan and zone tokens (`--ph-*`, `--zone-*`, `--plan-*`), the isometric paint, sign and selection tokens (`--iso-*`), `--dark-hatch`, `--accent-line`, `--map-conflict`, the two shadows, `--ease-out` and the layout sizes. The front matter above lists the colours the design language names; the stylesheet is complete. Stories: `stories/cityloom.stories.js`.
 
 
 ## Typography

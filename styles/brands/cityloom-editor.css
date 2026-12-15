@@ -1,4 +1,4 @@
-/* CityLoom brand, the editors' tokens: what web/editor.css declares beyond the map's (the surface materials' tints, plan,
+/* CityLoom brand, the editors' tokens: what web/editor.css declares beyond the map's (sky and sketch colours, plan,
    zone and isometric colours, the editor's panel widths), extracted from landovskis/cityloom. Load it after cityloom.css on the
    street and junction pages only: it overrides a few of the map's tokens (--k-travel, --k-parking, --panel-w, --rw). */
 :root[data-brand='cityloom'] {
