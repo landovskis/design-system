@@ -143,7 +143,7 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Bar** (`.bar`, `.brand`, `.nav`, `.nav-link`): surface, bottom hairline. `.nav-link` is muted, 44px, with a 2px transparent bottom border; `aria-current="page"` shows text colour, bold and an accent bottom border. Forge: `.site-header`, `.site-nav`.
 - **Card** (`.card`): surface, 1px **accent** border (live item), 8px radius, 16px padding. Differs from the Forge card, which uses `line`.
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
-- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: `.chip.ok` (finished: accent border), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
+- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
 - **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.
 - **Phases** (`.phases` on a `.row` list of `.chip.phase` items): `.phase.past` plain, `.phase.here` accent fill with accent-ink text (also `aria-current="step"` and strong), `.phase.ahead` muted with a dashed border. `.phase-loop` is a pipeline column's loop and last run under its heading.
 - **Notice** (`.warning`, `.notice`): warn pair, 1px line, 8px radius.

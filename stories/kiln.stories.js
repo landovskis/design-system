@@ -37,7 +37,7 @@ export const RunsAndPhases = {
   render: () => `
 <ol class="row phases" aria-label="Phases"><li class="chip phase past">Intake</li><li class="chip phase here" aria-current="step"><strong>Build</strong></li><li class="chip phase ahead muted">Merge</li><li class="chip phase ahead muted">Deploy</li></ol>
 <ul class="stack">
-  <li class="detail"><span class="run-line"><a class="chip ok run-link" href="#">Deploy run: finished</a> <span class="mono muted">2024-02-29 13:52 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="chip done run-link" href="#">Deploy run: finished</a> <span class="mono muted">2024-02-29 13:52 UTC</span></span></li>
   <li class="detail"><span class="run-line"><a class="chip wait run-link" href="#">Deploy run: blocked at wait for the deploy: deployed still running (CI pending)</a> <span class="mono muted">2024-02-29 13:50 UTC</span></span></li>
   <li class="detail"><span class="run-line"><a class="chip stop run-link" href="#">Deploy run: failed at label deploy-failed: 502</a> <span class="mono muted">2024-02-29 13:41 UTC</span></span></li>
 </ul>`,

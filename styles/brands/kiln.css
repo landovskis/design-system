@@ -270,12 +270,8 @@
     font-size: 0.875rem;
   }
   
-  /* A loop run's end: finished (accent border), waiting (the warning pair) or stopped (the stop pair). The chip's
-     words always say which; the colour only repeats them. */
-  .chip.ok {
-    border-color: var(--accent);
-  }
-  
+  /* A loop run's end: finished is a plain chip (the accent never marks pass or fail), waiting takes the warning
+     pair and stopped the stop pair. The chip's words always say which; the colour only repeats them. */
   .chip.wait {
     background: var(--warn-bg);
     color: var(--warn-text);
