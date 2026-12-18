@@ -162,6 +162,11 @@ mod tests {
             ".issue-link",
             ".notice",
             ".tap",
+            ".chip.wait",
+            ".chip.stop",
+            "--stop-text: #9b1c1c",
+            ".phase.here",
+            ".run-line",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }
