@@ -24,6 +24,10 @@ colors:
   light-focus: "#3d7a1c"
   light-kiln-warn-bg: "#fff3d6"
   light-kiln-warn-text: "#7a4e00"
+  kiln-stop-bg: "#2e1517"
+  kiln-stop-text: "#ff9b9b"
+  light-kiln-stop-bg: "#fde8e8"
+  light-kiln-stop-text: "#9b1c1c"
 typography:
   sans:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -64,6 +68,18 @@ components:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.text}"
     rounded: "{rounded.base}"
+  chip-wait:
+    backgroundColor: "{colors.kiln-warn-bg}"
+    textColor: "{colors.kiln-warn-text}"
+    rounded: "{rounded.base}"
+  chip-stop:
+    backgroundColor: "{colors.kiln-stop-bg}"
+    textColor: "{colors.kiln-stop-text}"
+    rounded: "{rounded.base}"
+  phase-here:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.base}"
   tap:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
@@ -71,7 +87,7 @@ components:
     height: "44px"
 ---
 
-> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set, adds `surface-2` (dark, with a light set) and the accent (green instead of orange), and keeps `rounded.base` at 8px (0.5rem). Web tokens map as: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--accent-ink` are the Forge names; Kiln's `--target` is Forge's `--touch`, `--font-mono` and `--font-sans` are `--mono` and `--sans`, and `--warn-bg` and `--warn-text` are Kiln-only (`kiln-` prefix here). Source: `crates/kiln-gui/src/shared/theme.css` in `landovskis/kiln`, whose `tokens:start`/`tokens:end` block is the only place a colour or size literal is written.
+> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set, adds `surface-2` (dark, with a light set) and the accent (green instead of orange), and keeps `rounded.base` at 8px (0.5rem). Web tokens map as: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--accent-ink` are the Forge names; Kiln's `--target` is Forge's `--touch`, `--font-mono` and `--font-sans` are `--mono` and `--sans`, and `--warn-bg`, `--warn-text`, `--stop-bg` and `--stop-text` are Kiln-only (`kiln-` prefix here). Source: `crates/kiln-gui/src/shared/theme.css` in `landovskis/kiln`, whose `tokens:start`/`tokens:end` block is the only place a colour or size literal is written.
 
 # Design System: Kiln
 
@@ -94,10 +110,12 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 | **focus** | `#8ccf4d` | `#3d7a1c` | Focus ring (equals accent) |
 | **kiln-warn-bg** | `#2b2210` | `#fff3d6` | Warning and notice fill |
 | **kiln-warn-text** | `#f0c869` | `#7a4e00` | Warning and notice text |
+| **kiln-stop-bg** | `#2e1517` | `#fde8e8` | Fill of a run that stopped (failed, refused, handed back) |
+| **kiln-stop-text** | `#ff9b9b` | `#9b1c1c` | Text of a run that stopped (8.4:1 dark, 6.9:1 light) |
 
 Rules:
 - Dark is the default; the light set applies under `prefers-color-scheme: light`. In Forge terms this is the same as `data-theme`: Kiln follows the system unless a user choice overrides it.
-- One accent. The warning pair is the only second colour and is for notices, never decoration.
+- One accent. The warning pair and the stop pair are the only other colours: the warning pair for notices and runs that wait, the stop pair for runs that stopped; never decoration, and never the only sign of a state (the words say it too).
 - `surface-2` is not in Kiln's `theme.css`; the design system adds it as one step above `surface` (dark) or below it (light) so shared Forge components (tag, window bar) work. Kiln itself does not use it yet.
 
 ## 3. Typography
@@ -125,7 +143,9 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Bar** (`.bar`, `.brand`, `.nav`, `.nav-link`): surface, bottom hairline. `.nav-link` is muted, 44px, with a 2px transparent bottom border; `aria-current="page"` shows text colour, bold and an accent bottom border. Forge: `.site-header`, `.site-nav`.
 - **Card** (`.card`): surface, 1px **accent** border (live item), 8px radius, 16px padding. Differs from the Forge card, which uses `line`.
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
-- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`.
+- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: `.chip.ok` (finished: accent border), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
+- **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.
+- **Phases** (`.phases` on a `.row` list of `.chip.phase` items): `.phase.past` plain, `.phase.here` accent fill with accent-ink text (also `aria-current="step"` and strong), `.phase.ahead` muted with a dashed border. `.phase-loop` is a pipeline column's loop and last run under its heading.
 - **Notice** (`.warning`, `.notice`): warn pair, 1px line, 8px radius.
 - **Field** (`.field`) and **Tap** (`.tap`): surface, text, 1px line (field) or accent (tap), 44px high. Forge: `.btn--secondary` is the nearest; Tap is a candidate to align with it.
 - **Report** (`.report`): surface, 1px line, mono, 16px padding.

@@ -3,7 +3,7 @@ export default { title: 'Kiln/Brand' };
 
 const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
 
-export const Tokens = { render: () => sw(['bg', 'surface', 'surface-2', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text']) };
+export const Tokens = { render: () => sw(['bg', 'surface', 'surface-2', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text', 'stop-bg', 'stop-text']) };
 
 export const BarAndNav = {
   render: () => `
@@ -31,4 +31,14 @@ export const TableFormReport = {
 <div class="table-wrap"><table><thead><tr><th>Issue</th><th>Detail</th></tr></thead><tbody><tr><td class="mono">CLM-106</td><td class="detail">Waiting on review</td></tr></tbody></table></div>
 <form class="token-form"><label for="t">Token</label><input class="field" id="t" type="password"><button class="tap" type="button">Save</button></form>
 <pre class="report">pass 14: 2 merged, 1 waiting</pre>`,
+};
+
+export const RunsAndPhases = {
+  render: () => `
+<ol class="row phases" aria-label="Phases"><li class="chip phase past">Intake</li><li class="chip phase here" aria-current="step"><strong>Build</strong></li><li class="chip phase ahead muted">Merge</li><li class="chip phase ahead muted">Deploy</li></ol>
+<ul class="stack">
+  <li class="detail"><span class="run-line"><a class="chip ok run-link" href="#">Deploy run: finished</a> <span class="mono muted">2024-02-29 13:52 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="chip wait run-link" href="#">Deploy run: blocked at wait for the deploy: deployed still running (CI pending)</a> <span class="mono muted">2024-02-29 13:50 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="chip stop run-link" href="#">Deploy run: failed at label deploy-failed: 502</a> <span class="mono muted">2024-02-29 13:41 UTC</span></span></li>
+</ul>`,
 };

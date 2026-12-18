@@ -16,6 +16,8 @@
   --focus: #8ccf4d;
   --warn-bg: #2b2210;
   --warn-text: #f0c869;
+  --stop-bg: #2e1517;
+  --stop-text: #ff9b9b;
   --target: 44px;
   --space-1: 4px;
   --space-2: 8px;
@@ -45,6 +47,8 @@
   --focus: #3d7a1c;
   --warn-bg: #fff3d6;
   --warn-text: #7a4e00;
+  --stop-bg: #fde8e8;
+  --stop-text: #9b1c1c;
 }
 /* tokens:end */
 /* tokens:start */
@@ -62,6 +66,8 @@
   --focus: #3d7a1c;
   --warn-bg: #fff3d6;
   --warn-text: #7a4e00;
+  --stop-bg: #fde8e8;
+  --stop-text: #9b1c1c;
   }
 }
 /* tokens:end */
@@ -262,6 +268,62 @@
     background: var(--bg);
     color: var(--text);
     font-size: 0.875rem;
+  }
+  
+  /* A loop run's end: finished (accent border), waiting (the warning pair) or stopped (the stop pair). The chip's
+     words always say which; the colour only repeats them. */
+  .chip.ok {
+    border-color: var(--accent);
+  }
+  
+  .chip.wait {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+  
+  .chip.stop {
+    background: var(--stop-bg);
+    color: var(--stop-text);
+  }
+  
+  .run-line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    min-width: 0;
+  }
+  
+  .run-link {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  
+  /* The phases strip: past phases plain, the current one filled with the accent (and named by aria-current and
+     strong text), phases ahead muted with a dashed border. */
+  .phases {
+    list-style: none;
+    margin: var(--space-2) 0;
+  }
+  
+  .phase.past {
+    color: var(--text);
+  }
+  
+  .phase.here {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  
+  .phase.ahead {
+    border-style: dashed;
+    color: var(--muted);
+  }
+  
+  .phase-loop {
+    margin: 0 0 var(--space-2);
   }
   
   .row {
