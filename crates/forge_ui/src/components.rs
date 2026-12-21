@@ -216,6 +216,62 @@ mod tests {
     }
 
     #[test]
+    fn the_accent_shows_on_surface_and_accent_2_on_surface_2_in_every_theme() {
+        use crate::testing::{Accents, assert_accents_show};
+        for needle in
+            ["--accent-2: color-mix(in srgb, var(--accent) var(--accent-2-share), transparent);"]
+        {
+            assert!(crate::CSS.contains(needle), "{needle}");
+        }
+        let themes = [
+            Accents {
+                theme: "forge dark",
+                accent: "#cd7f32",
+                accent_2_share: 0.65,
+                surface: "#11161d",
+                surface_2: "#171d26",
+            },
+            Accents {
+                theme: "forge light",
+                accent: "#8c5a2b",
+                accent_2_share: 0.72,
+                surface: "#ffffff",
+                surface_2: "#eef1f5",
+            },
+            Accents {
+                theme: "shovelsup dark",
+                accent: "#ff6a2b",
+                accent_2_share: 0.64,
+                surface: "#1d1914",
+                surface_2: "#27221b",
+            },
+            Accents {
+                theme: "shovelsup light",
+                accent: "#af4b04",
+                accent_2_share: 0.75,
+                surface: "#ffffff",
+                surface_2: "#ebe7dd",
+            },
+        ];
+        for a in &themes {
+            let share = format!("{}%", (a.accent_2_share * 100.0).round());
+            for (token, value) in [
+                ("accent-2-share", share.as_str()),
+                ("accent", a.accent),
+                ("surface", a.surface),
+                ("surface-2", a.surface_2),
+            ] {
+                assert!(
+                    crate::CSS.contains(&format!("--{token}: {value};")),
+                    "{}: --{token}",
+                    a.theme
+                );
+            }
+        }
+        assert_accents_show(&themes);
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_components_classes() {
         for class in [
             ".btn--primary",

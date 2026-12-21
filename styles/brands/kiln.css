@@ -13,6 +13,7 @@
   --line: #28303c;
   --accent: #8ccf4d;
   --accent-ink: #0b0e13;
+  --accent-2-share: 48%;
   --focus: #8ccf4d;
   --warn-bg: #2b2210;
   --warn-text: #f0c869;
@@ -46,6 +47,7 @@
   --line: #d3d9e1;
   --accent: #3d7a1c;
   --accent-ink: #ffffff;
+  --accent-2-share: 76%;
   --focus: #3d7a1c;
   --warn-bg: #fff3d6;
   --warn-text: #7a4e00;
@@ -67,6 +69,7 @@
   --line: #d3d9e1;
   --accent: #3d7a1c;
   --accent-ink: #ffffff;
+  --accent-2-share: 76%;
   --focus: #3d7a1c;
   --warn-bg: #fff3d6;
   --warn-text: #7a4e00;

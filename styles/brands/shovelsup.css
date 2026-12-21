@@ -2,7 +2,7 @@
    (civic-record cards, status indicators, chips, toggles, pagination, badges). Tokens keep ShovelsUp's own --color-* names and alias the Forge names.
    Rules are nested under the brand so they never leak into other brands. */
 :root[data-brand='shovelsup'] {
-  --color-primary: #F97316;
+  --color-primary: #AF4B04;
   --color-text: #1B1F22;
   --color-bg: #F4F1EA;
   --color-surface: #FFFFFF;

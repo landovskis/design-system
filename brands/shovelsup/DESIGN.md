@@ -8,7 +8,8 @@ colors:
   text: "#1B1F22"
   muted: "#676B6E"
   line: "#D7D2C8"
-  accent: "#F97316"
+  accent: "#AF4B04"
+  accent-ink: "#FFFFFF"
   su-map: "#E8E3D9"
   su-success: "#276A4D"
   danger: "#C0272D"
@@ -17,7 +18,7 @@ rounded:
   base: "0.5rem"
 ---
 
-> **Accent.** The design system uses the Android orange `#F97316` (`OrangePrimary` in `Color.kt`) as the ShovelsUp accent, with `#1B1F22` as the text on an accent fill (white on `#F97316` is only 2.8:1). The apps' own files (`colors.xml`, the iOS asset, `main.css`) and `logo.svg` still hold `#E84E0F` until they are aligned. `#F97316` is 2.8:1 on white and 2.5:1 on the paper background, so use it for fills, rules and marks, not for text or links on light surfaces.
+> **Accent.** The design system uses burnt orange `#AF4B04` as the ShovelsUp light accent, with white text on an accent fill (5.5:1, and 4.7:1 under the 1.1 hover). It was darkened on 2026-12-21 from the Android orange `#F97316` (`OrangePrimary` in `Color.kt`), which was only 2.8:1 on white, so that the accent reaches 3:1 on `surface` and its `accent-2` mix (75%) reaches 3:1 on `surface-2`. The apps' own files (`colors.xml`, `Color.kt`, the iOS asset, `main.css`) and `logo.svg` still hold `#E84E0F` or `#F97316` until they are aligned.
 
 > **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set (light, warm paper) and keeps `rounded.base` at 0.5rem. Web tokens map as: `--color-primary` is `accent`, `--color-text` is `text`, `--color-bg` is `bg`, `--color-surface` is `surface`, `--color-text-muted` is `muted`, `--color-line` is `line`. `--color-map` and `--color-success` are ShovelsUp-only (`su-` prefix). ShovelsUp targets iOS, Android and web, so platform notes below apply on top of Forge. Its Record and Decision card variants are candidates to promote into Forge common components if a second app needs them. Source: `shovelsup/DESIGN.md`.
 
@@ -31,7 +32,7 @@ Two brand colors, sourced from `logo.svg` and the Android theme, plus the design
 
 | Token | Hex | Role |
 |-------|-----|------|
-| Brand Primary | `#F97316` | Primary actions, links, highlights |
+| Brand Primary | `#AF4B04` (the apps still use `#F97316`) | Primary actions, links, highlights |
 | Foreground Primary | `#1B1F22` | Body text, headings |
 | Surface 2 | `#EBE7DD` (dark, proposed: `#27221B`) | Raised or nested step: tags, window chrome. A design-system token; not in ShovelsUp's own code |
 | Danger | `#C0272D`, text on it `#FFFFFF` (dark, proposed: `#FF5D5D`, text `#14110E`) | Destructive actions (delete, withdraw): the Forge `danger` button, never Brand Primary. Forge's light red, 5.2:1 on the paper; ShovelsUp's own code has no error colour yet |

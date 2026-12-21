@@ -187,6 +187,43 @@ mod tests {
     }
 
     #[test]
+    fn the_accent_shows_on_surface_and_accent_2_on_surface_2_in_both_themes() {
+        use forge_ui::testing::{Accents, assert_accents_show};
+        let themes = [
+            Accents {
+                theme: "kiln dark",
+                accent: "#8ccf4d",
+                accent_2_share: 0.48,
+                surface: "#121821",
+                surface_2: "#1a222d",
+            },
+            Accents {
+                theme: "kiln light",
+                accent: "#3d7a1c",
+                accent_2_share: 0.76,
+                surface: "#ffffff",
+                surface_2: "#eef1f5",
+            },
+        ];
+        for a in &themes {
+            let share = format!("{}%", (a.accent_2_share * 100.0).round());
+            for (token, value) in [
+                ("accent-2-share", share.as_str()),
+                ("accent", a.accent),
+                ("surface", a.surface),
+                ("surface-2", a.surface_2),
+            ] {
+                assert!(
+                    BRAND_CSS.contains(&format!("--{token}: {value};")),
+                    "{}: --{token}",
+                    a.theme
+                );
+            }
+        }
+        assert_accents_show(&themes);
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--accent: #8ccf4d",

@@ -234,6 +234,38 @@ mod tests {
     }
 
     #[test]
+    fn the_accent_shows_on_surface_and_accent_2_on_surface_2_in_both_themes() {
+        use forge_ui::testing::{Accents, assert_accents_show};
+        // surface is the panel and surface-2 the fill; accent-2 is the accent at 71% in light and 54% in dark.
+        for needle in [
+            "--accent: light-dark(#1f5ee0, #8ab4ff);",
+            "--accent-2: light-dark(rgb(31 94 224 / 0.71), rgb(138 180 255 / 0.54));",
+            "--panel: light-dark(#ffffff, #1b2127);",
+            "--fill: light-dark(#f1f3f5, #252d35);",
+            "--surface: var(--panel);",
+            "--surface-2: var(--fill);",
+        ] {
+            assert!(BRAND_CSS.contains(needle), "{needle}");
+        }
+        assert_accents_show(&[
+            Accents {
+                theme: "cityloom dark",
+                accent: "#8ab4ff",
+                accent_2_share: 0.54,
+                surface: "#1b2127",
+                surface_2: "#252d35",
+            },
+            Accents {
+                theme: "cityloom light",
+                accent: "#1f5ee0",
+                accent_2_share: 0.71,
+                surface: "#ffffff",
+                surface_2: "#f1f3f5",
+            },
+        ]);
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--land:",
