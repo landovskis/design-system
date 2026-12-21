@@ -192,7 +192,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
   - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover brightens it (`brightness(1.1)`).
-- **Card** (`.card`): `surface`, 1px `accent-2` border, 0.5rem radius, 1rem to 1.5rem padding. A chosen card (`.card--chosen`) takes the full `accent` border. Both come from the brand's own accent, so they follow any brand and theme. The `accent-2` edge reaches 3:1 on `surface-2` (and so on `surface`) in every brand and theme except ShovelsUp light; it sits closer to the chosen `accent` edge than it used to (about 1.6 to 2.5:1 apart), which is one more reason the chosen state is also told in text or ARIA. Contrast of the chosen edge: the accent reaches 3:1 against `surface` and `bg` in every brand and theme except ShovelsUp light (#f97316 is 2.8:1 on white, 2.5:1 on paper). The chosen state must also be told in text or ARIA (`aria-current`, `aria-selected`), never by the border alone.
+- **Card** (`.card`): `surface`, 1px `accent-2` border, 0.5rem radius, 1rem to 1.5rem padding. A chosen card (`.card--chosen`) takes the full `accent` border. Both come from the brand's own accent, so they follow any brand and theme. The `accent-2` edge reaches 3:1 on `surface-2` (and so on `surface`) in every brand and theme; it sits closer to the chosen `accent` edge than it used to (about 1.6 to 2.5:1 apart), which is one more reason the chosen state is also told in text or ARIA. Contrast of the chosen edge: the accent reaches 3:1 against `surface` and `bg` in every brand and theme. The chosen state must also be told in text or ARIA (`aria-current`, `aria-selected`), never by the border alone.
 - **Tag** (`.tag`, `.tags`): mono, small, `surface-2`, muted text, 1px line.
 - **Window** (`.window`): a framed screenshot with a `surface-2` bar; images keep an `alt` and their intrinsic ratio.
 - **Danger button** (`.btn--danger`, `ButtonKind::Danger`): a `.btn` for a destructive action: `danger` fill, `danger-ink` text, hover `brightness(1.1)`. Never the accent (see Destructive actions).
@@ -232,7 +232,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 |-----|------------|-----------|
 | Landovskis Forge site | this file | Dark by default, light supported; mono, orange |
 | CityLoom | `brands/cityloom/DESIGN.md` | Light by default, dark supported; map-first, blue |
-| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, orange `#F97316`; iOS, Android, web |
+| ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, burnt orange `#AF4B04`; iOS, Android, web |
 | Kiln | `brands/kiln/DESIGN.md` | Dark by default, light follows the system; calm ops console, green `#8ccf4d` |
 
 To add an app, create `brands/<app>/DESIGN.md` (overrides and app-only tokens) and `brands/<app>/PRODUCT.md` (audience, purpose, tone).

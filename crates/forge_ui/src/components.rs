@@ -247,8 +247,8 @@ mod tests {
             },
             Accents {
                 theme: "shovelsup light",
-                accent: "#f97316",
-                accent_2_share: 0.72,
+                accent: "#af4b04",
+                accent_2_share: 0.75,
                 surface: "#ffffff",
                 surface_2: "#ebe7dd",
             },

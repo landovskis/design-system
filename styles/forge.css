@@ -77,10 +77,11 @@
   --line: #d7d2c8;
   --text: #1b1f22;
   --muted: #676b6e;
-  --accent: #f97316;
-  --accent-ink: #1b1f22;
-  /* No share reaches 3:1 on surface-2: the accent itself is 2.27:1 there. */
-  --accent-2-share: 72%;
+  /* Darkened from #f97316 (2.8:1 on white) so the accent reaches 3:1 on surface and accent-2 on surface-2, and white
+     text on it keeps 4.5:1 under the 1.1 hover. */
+  --accent: #af4b04;
+  --accent-ink: #ffffff;
+  --accent-2-share: 75%;
   --danger: #c0272d;
   --danger-ink: #ffffff;
 }
