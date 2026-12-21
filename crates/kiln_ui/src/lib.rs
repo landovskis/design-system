@@ -154,6 +154,37 @@ mod tests {
     }
 
     #[test]
+    fn the_danger_colours_meet_aa_in_both_themes() {
+        use forge_ui::testing::{Danger, assert_danger_meets_aa};
+        for d in [
+            Danger {
+                theme: "dark",
+                fill: "#ff9b9b",
+                ink: "#0b0e13",
+                grounds: &["#0b0e13", "#121821"],
+            },
+            Danger {
+                theme: "light",
+                fill: "#9b1c1c",
+                ink: "#ffffff",
+                grounds: &["#f6f7f9", "#ffffff"],
+            },
+        ] {
+            assert!(
+                BRAND_CSS.contains(&format!("--danger: {};", d.fill)),
+                "{}",
+                d.theme
+            );
+            assert!(
+                BRAND_CSS.contains(&format!("--danger-ink: {};", d.ink)),
+                "{}",
+                d.theme
+            );
+            assert_danger_meets_aa(&d, 1.1);
+        }
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--accent: #8ccf4d",

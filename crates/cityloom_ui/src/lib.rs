@@ -23,6 +23,8 @@ pub enum ClButtonKind {
     Quiet,
     /// The one filled blue button of a screen.
     Add,
+    /// Delete or start over: `danger` text, and a `danger` fill on hover. Never the accent.
+    Danger,
 }
 
 impl ClButtonKind {
@@ -31,6 +33,7 @@ impl ClButtonKind {
             Self::Default => "cl-btn",
             Self::Quiet => "cl-btn cl-btn--quiet",
             Self::Add => "cl-btn cl-btn--add",
+            Self::Danger => "cl-btn cl-btn--danger",
         }
     }
 }
@@ -174,11 +177,52 @@ mod tests {
     }
 
     #[test]
+    fn a_danger_button_uses_the_danger_class() {
+        let h = html(|| {
+            view! { <ClButton kind=ClButtonKind::Danger>"Start over"</ClButton> }.into_any()
+        });
+        assert!(h.contains(r#"class="cl-btn cl-btn--danger""#), "{h}");
+    }
+
+    #[test]
+    fn the_danger_colours_meet_aa_in_both_themes() {
+        use forge_ui::testing::{Danger, assert_danger_meets_aa, contrast};
+        assert!(BRAND_CSS.contains("--danger: light-dark(#b8231a, #ff8073);"));
+        assert!(BRAND_CSS.contains("--danger-ink: light-dark(#ffffff, #1b2127);"));
+        // Land and panel; the danger text sits on the panel at rest, so it must reach 4.5:1 there too.
+        for (d, panel) in [
+            (
+                Danger {
+                    theme: "light",
+                    fill: "#b8231a",
+                    ink: "#ffffff",
+                    grounds: &["#e2e7ec", "#ffffff"],
+                },
+                "#ffffff",
+            ),
+            (
+                Danger {
+                    theme: "dark",
+                    fill: "#ff8073",
+                    ink: "#1b2127",
+                    grounds: &["#0f1317", "#1b2127"],
+                },
+                "#1b2127",
+            ),
+        ] {
+            assert_danger_meets_aa(&d, 1.0);
+            assert!(contrast(d.fill, panel) >= 4.5, "{}", d.theme);
+        }
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--land:",
             "--panel:",
             ".cl-btn",
+            ".cl-btn--danger",
+            "--danger:",
             ".cl-pill",
             ".cl-tabs",
             ".cl-field",

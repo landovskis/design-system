@@ -20,6 +20,7 @@ export const Buttons = {
 <p style="display:flex;gap:1rem;flex-wrap:wrap">
   <a class="btn btn--primary" href="#">Primary</a>
   <a class="btn btn--secondary" href="#">Secondary</a>
+  <button class="btn btn--danger" type="button">Delete</button>
 </p>`,
 };
 
