@@ -67,3 +67,67 @@ pub fn assert_danger_meets_aa(d: &Danger, hover: f64) {
         );
     }
 }
+
+/// The least contrast the accent needs on `surface` to show up: 3:1, as WCAG 1.4.11 asks of a control's boundary or
+/// state (a chosen card's border, the focus ring, a primary button's edge).
+pub const ACCENT_ON_SURFACE: f64 = 3.0;
+
+/// The least contrast the `accent-2` fill needs on `surface-2` to show up. A guess, not yet agreed: the same 3:1 as
+/// [`ACCENT_ON_SURFACE`], since a secondary button and an unchosen card's border are drawn in it.
+pub const ACCENT_2_ON_SURFACE_2: f64 = 3.0;
+
+/// `#rrggbb` drawn at `share` (0 to 1) over the opaque `#rrggbb` `ground`, as `color-mix(in srgb, <fill> <share>,
+/// transparent)` paints there.
+pub fn over(fill: &str, share: f64, ground: &str) -> String {
+    let channel = |hex: &str, i: usize| {
+        let hex = hex.trim_start_matches('#');
+        assert_eq!(hex.len(), 6, "#{hex} is not #rrggbb");
+        f64::from(u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+    };
+    let mixed: String = [0, 2, 4]
+        .iter()
+        .map(|&i| {
+            let c = channel(fill, i) * share + channel(ground, i) * (1.0 - share);
+            format!("{:02x}", c.round() as u8)
+        })
+        .collect();
+    format!("#{mixed}")
+}
+
+/// One theme's accent colours and the surfaces they sit on: `accent`, the share of it that `accent-2` mixes with
+/// transparent, and `surface` and `surface-2`.
+pub struct Accents<'a> {
+    pub theme: &'a str,
+    pub accent: &'a str,
+    pub accent_2_share: f64,
+    pub surface: &'a str,
+    pub surface_2: &'a str,
+}
+
+/// What falls short in a theme: the accent under [`ACCENT_ON_SURFACE`] on `surface`, and `accent-2`, as painted over
+/// `surface-2`, under [`ACCENT_2_ON_SURFACE_2`] there. Empty when both show up.
+pub fn accent_shortfalls(a: &Accents) -> Vec<String> {
+    let mut short = Vec::new();
+    let ratio = contrast(a.accent, a.surface);
+    if ratio < ACCENT_ON_SURFACE {
+        short.push(format!(
+            "{}: accent {} on surface {} is {ratio:.2}:1, under {ACCENT_ON_SURFACE}:1",
+            a.theme, a.accent, a.surface
+        ));
+    }
+    let fill = over(a.accent, a.accent_2_share, a.surface_2);
+    let ratio = contrast(&fill, a.surface_2);
+    if ratio < ACCENT_2_ON_SURFACE_2 {
+        short.push(format!(
+            "{}: accent-2 ({fill}) on surface-2 {} is {ratio:.2}:1, under {ACCENT_2_ON_SURFACE_2}:1",
+            a.theme, a.surface_2
+        ));
+    }
+    short
+}
+
+/// Checks every theme with [`accent_shortfalls`] and names all that fall short at once.
+pub fn assert_accents_show(themes: &[Accents]) {
+    let short: Vec<String> = themes.iter().flat_map(accent_shortfalls).collect();
+    assert!(short.is_empty(), "\n{}", short.join("\n"));
+}

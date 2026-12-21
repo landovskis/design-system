@@ -187,6 +187,42 @@ mod tests {
     }
 
     #[test]
+    fn the_accent_shows_on_surface_and_accent_2_on_surface_2_in_both_themes() {
+        use forge_ui::testing::{Accents, assert_accents_show};
+        // Kiln takes Forge's accent-2: 14% in dark, 12% in light (with data-theme="light").
+        let themes = [
+            Accents {
+                theme: "kiln dark",
+                accent: "#8ccf4d",
+                accent_2_share: 0.14,
+                surface: "#121821",
+                surface_2: "#1a222d",
+            },
+            Accents {
+                theme: "kiln light",
+                accent: "#3d7a1c",
+                accent_2_share: 0.12,
+                surface: "#ffffff",
+                surface_2: "#eef1f5",
+            },
+        ];
+        for a in &themes {
+            for (token, value) in [
+                ("accent", a.accent),
+                ("surface", a.surface),
+                ("surface-2", a.surface_2),
+            ] {
+                assert!(
+                    BRAND_CSS.contains(&format!("--{token}: {value};")),
+                    "{}: --{token}",
+                    a.theme
+                );
+            }
+        }
+        assert_accents_show(&themes);
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--accent: #8ccf4d",
