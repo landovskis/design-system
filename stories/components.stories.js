@@ -1,9 +1,5 @@
 export default { title: 'Forge/Components' };
 
-export const SkipLink = {
-  render: () => `<a class="skip-link" href="#main">Skip to content</a><p>Press Tab to reveal the skip link.</p>`,
-};
-
 export const SiteHeader = {
   render: () => `
 <header class="site-header">

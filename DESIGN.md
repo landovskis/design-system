@@ -168,7 +168,6 @@ An app brand may set its own display face for headlines; body and controls stay 
 
 Reusable across all apps. Class names are the contract; a brand restyles through tokens, not by renaming.
 
-- **Skip link** (`.skip-link`): first focusable element, appears on focus.
 - **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`): nav links are mono 0.9rem, min height 44px. The language switch is muted and always present (EN and FR).
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
