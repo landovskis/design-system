@@ -21,6 +21,10 @@ export const Shadows = {
   render: () => `<div style="background:var(--land);padding:2rem;display:flex;gap:2rem">
 <div class="cl-card cl-card--float">Float: over a map</div><div class="cl-card">Soft: on the page</div></div>`,
 };
+export const Cards = {
+  render: () => `<div style="background:var(--land);padding:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+<div class="cl-card">Not chosen: accent-2 edge</div><div class="cl-card cl-card--chosen" aria-current="true">Chosen: the blue edge</div></div>`,
+};
 export const Buttons = {
   render: () => `<p style="display:flex;gap:.75rem;flex-wrap:wrap"><button class="cl-btn">Default</button>
 <button class="cl-btn cl-btn--quiet">Quiet</button><button class="cl-btn cl-btn--quiet" aria-expanded="true">Quiet, open</button>

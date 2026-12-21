@@ -205,10 +205,14 @@
   
   .card {
     background: var(--surface);
-    border: var(--hair) solid var(--accent);
+    border: var(--hair) solid var(--accent-2);
     border-radius: var(--radius);
     padding: var(--space-3);
     min-width: 0;
+  }
+
+  .card--chosen {
+    border-color: var(--accent);
   }
   
   .card h3 {

@@ -16,7 +16,7 @@ export const CardsAndFacts = {
   render: () => `
 <ul class="cards">
   <li class="card"><h3>CLM-106</h3><dl class="facts"><dt>State</dt><dd>In review</dd><dt>PR</dt><dd>#412</dd></dl><span class="chip">green</span></li>
-  <li class="card"><h3>CLM-112</h3><dl class="limits"><dt>Rounds</dt><dd>1 of 3</dd></dl><span class="chip">building</span></li>
+  <li class="card card--chosen" aria-current="true"><h3>CLM-112</h3><dl class="limits"><dt>Rounds</dt><dd>1 of 3</dd></dl><span class="chip">building</span></li>
 </ul>`,
 };
 

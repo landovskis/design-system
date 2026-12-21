@@ -38,10 +38,10 @@ pub fn Button(
     }
 }
 
-/// A card: `surface`, a 1px `accent` border, the brand radius.
+/// A card: `surface`, a 1px `accent-2` border (the full `accent` when `chosen`), the brand radius.
 #[component]
-pub fn Card(children: Children) -> impl IntoView {
-    view! { <article class="card">{children()}</article> }
+pub fn Card(#[prop(optional)] chosen: bool, children: Children) -> impl IntoView {
+    view! { <article class=if chosen { "card card--chosen" } else { "card" }>{children()}</article> }
 }
 
 /// A row of tags.
@@ -143,10 +143,19 @@ mod tests {
     }
 
     #[test]
+    fn a_chosen_card_takes_the_chosen_class() {
+        let h = html(|| view! { <Card chosen=true>"x"</Card> }.into_any());
+        assert!(h.contains(r#"class="card card--chosen""#), "{h}");
+        let h = html(|| view! { <Card>"x"</Card> }.into_any());
+        assert!(h.contains(r#"class="card""#), "{h}");
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_components_classes() {
         for class in [
             ".btn--primary",
             ".card",
+            ".card--chosen",
             ".tag",
             ".window__bar",
             ".eyebrow",

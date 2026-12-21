@@ -97,7 +97,9 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .btn--secondary { background: var(--accent-2); color: var(--text); border-color: transparent; }
 .btn--secondary:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
-.card { background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
+/* Every card has an accent-2 edge; a chosen card (.card--chosen) takes the full accent. */
+.card { background: var(--surface); border: 1px solid var(--accent-2); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
+.card--chosen { border-color: var(--accent); }
 .card h3 { margin: 0 0 0.5rem; }
 .card p { margin: 0 0 1rem; color: var(--muted); }
 

@@ -55,10 +55,22 @@ pub fn ClButton(
     }
 }
 
-/// A white card with a 1px accent border and a soft shadow, or the floating shadow over a map.
+/// A white card with a 1px `accent-2` border (the full accent when `chosen`) and a soft shadow, or the floating
+/// shadow over a map.
 #[component]
-pub fn ClCard(#[prop(optional)] float: bool, children: Children) -> impl IntoView {
-    view! { <div class=if float { "cl-card cl-card--float" } else { "cl-card" }>{children()}</div> }
+pub fn ClCard(
+    #[prop(optional)] float: bool,
+    #[prop(optional)] chosen: bool,
+    children: Children,
+) -> impl IntoView {
+    let mut class = String::from("cl-card");
+    if float {
+        class.push_str(" cl-card--float");
+    }
+    if chosen {
+        class.push_str(" cl-card--chosen");
+    }
+    view! { <div class=class>{children()}</div> }
 }
 
 /// What a [`Pill`] says: blue is normal, amber needs attention, green passes.
@@ -146,6 +158,12 @@ mod tests {
     }
 
     #[test]
+    fn a_chosen_card_has_the_chosen_class() {
+        let h = html(|| view! { <ClCard chosen=true>"x"</ClCard> }.into_any());
+        assert!(h.contains(r#"class="cl-card cl-card--chosen""#), "{h}");
+    }
+
+    #[test]
     fn a_pill_takes_its_tone_from_the_prop() {
         let h = html(|| view! { <Pill tone=Tone::Warn>"2 checks"</Pill> }.into_any());
         assert!(h.contains(r#"class="cl-pill cl-pill--warn""#), "{h}");
@@ -183,6 +201,7 @@ mod tests {
             ".cl-tabs",
             ".cl-field",
             ".cl-card",
+            ".cl-card--chosen",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }

@@ -25,11 +25,18 @@ export const Buttons = {
 
 export const Card = {
   render: () => `
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
 <article class="card">
   <h3>Card title</h3>
-  <p>Surface, 1px accent border, brand radius. Restyle with tokens only.</p>
+  <p>Surface, 1px accent-2 border, brand radius. Restyle with tokens only.</p>
   <a class="btn btn--secondary" href="#">Open</a>
-</article>`,
+</article>
+<article class="card card--chosen" aria-current="true">
+  <h3>Chosen card</h3>
+  <p>.card--chosen: the full accent border. Say "chosen" with ARIA too.</p>
+  <a class="btn btn--secondary" href="#">Open</a>
+</article>
+</div>`,
 };
 
 export const Tags = {
