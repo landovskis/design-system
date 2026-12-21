@@ -102,6 +102,35 @@
   --nav-current-edge: var(--accent);
 }
 
+/* The shared loader (forge.css), Kiln's way: a pot firing in an arched kiln, slow and flat. The heat is the accent, so a
+   re-brand changes it with the rest of its colours. A design guess, not from the app. */
+:root[data-brand='kiln'] {
+  --loader-font: var(--font-sans);
+  /* 1 kiln, 2 pot, 3 the pot's fired part, 4 burners */
+  --loader-shape-1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M10 58V28a22 22 0 0 1 44 0v30M4 58h56' fill='none' stroke='black' stroke-width='4' stroke-linecap='square' stroke-linejoin='round'/><path d='M27 0h10v6H27z'/></svg>");
+  --loader-shape-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M27 20h10v4c0 3 6 5 6 12 0 5-3 8-5 10H26c-2-2-5-5-5-10 0-7 6-9 6-12z'/></svg>");
+  --loader-shape-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M27 20h10v4c0 3 6 5 6 12 0 5-3 8-5 10H26c-2-2-5-5-5-10 0-7 6-9 6-12z'/></svg>");
+  --loader-shape-4: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M20 49h6v4h-6zM29 49h6v4h-6zM38 49h6v4h-6z'/></svg>");
+  --loader-fill-1: var(--muted);
+  --loader-fill-2: var(--accent-2);
+  --loader-fill-3: var(--accent);
+  --loader-fill-4: var(--accent);
+  --loader-motion-1: none;
+  --loader-motion-2: none;
+  --loader-motion-3: kiln-loader-fire 3.2s ease-in-out infinite;
+  --loader-motion-4: kiln-loader-burn 1.6s ease-in-out infinite alternate;
+}
+/* The heat climbs the pot, holds, then the pot cools to accent-2. */
+@keyframes kiln-loader-fire {
+  0% { clip-path: inset(72% 0 0 0); opacity: 1; }
+  55%, 75% { clip-path: inset(30% 0 0 0); opacity: 1; }
+  100% { clip-path: inset(30% 0 0 0); opacity: 0; }
+}
+@keyframes kiln-loader-burn {
+  from { background: var(--accent-2); }
+  to { background: var(--accent); }
+}
+
 /* Outside the nesting and under :where() so it never outranks a component's own link colour (the header's nav). */
 :where(:root[data-brand='kiln']) a { color: var(--text); }
 
