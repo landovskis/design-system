@@ -10,6 +10,7 @@ colors:
   muted: "#9aa5b5"
   accent: "#ff8a3d"
   accent-ink: "#0b0e13"
+  accent-2: "color-mix(in srgb, {colors.accent} 14%, transparent)"
   orange: "#ff8a3d"
   blue: "#5aa2ff"
   red: "#ff5d5d"
@@ -51,7 +52,7 @@ components:
     rounded: "{rounded.base}"
     height: "44px"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.accent-2}"
     textColor: "{colors.text}"
     rounded: "{rounded.base}"
     height: "44px"
@@ -93,7 +94,7 @@ All values are the Forge brand. Apps override via their brand file.
 - **line** `#263040`: every border and divider; 1px.
 - **text** `#e6eaf0`: primary text.
 - **muted** `#9aa5b5`: secondary text, meta.
-- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill.
+- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
 
 Rules:
 - One accent per app. Never add a second accent hue.
@@ -172,7 +173,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
-  - Secondary: transparent, `line` border, `text` colour; hover raises border to accent.
+  - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover deepens it to 24% accent.
 - **Card** (`.card`): `surface`, 1px `line`, 0.5rem radius, 1rem to 1.5rem padding.
 - **Tag** (`.tag`, `.tags`): mono, small, `surface-2`, muted text, 1px line.
 - **Window** (`.window`): a framed screenshot with a `surface-2` bar; images keep an `alt` and their intrinsic ratio.
