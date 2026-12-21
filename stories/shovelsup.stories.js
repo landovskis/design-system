@@ -1,6 +1,10 @@
 // ShovelsUp brand: pick Brand > shovelsup. Markup follows apps/web/templates; styles are styles/brands/shovelsup.css.
 // The landing page positions the permit and decision cards absolutely inside its hero; the story sets them static.
+import { shovelsupHeader } from './site-header.js';
 export default { title: 'ShovelsUp/Brand' };
+
+// The shared site header, in this brand's styling (Forge/Site header shows every brand side by side).
+export const SiteHeader = { globals: { brand: 'shovelsup' }, parameters: { layout: 'fullscreen' }, render: shovelsupHeader };
 
 export const PermitAndDecision = {
   render: () => `

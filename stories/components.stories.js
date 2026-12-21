@@ -1,4 +1,8 @@
+import { forgeHeader } from './site-header.js';
 export default { title: 'Forge/Components' };
+
+// The shared site header, in this brand's styling (Forge/Site header shows every brand side by side).
+export const SiteHeader = { globals: { brand: 'forge' }, parameters: { layout: 'fullscreen' }, render: forgeHeader };
 
 export const Buttons = {
   render: () => `
