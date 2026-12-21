@@ -55,7 +55,7 @@ pub fn ClButton(
     }
 }
 
-/// A white card with a soft shadow, or the floating shadow over a map.
+/// A white card with a 1px accent border and a soft shadow, or the floating shadow over a map.
 #[component]
 pub fn ClCard(#[prop(optional)] float: bool, children: Children) -> impl IntoView {
     view! { <div class=if float { "cl-card cl-card--float" } else { "cl-card" }>{children()}</div> }

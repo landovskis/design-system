@@ -38,7 +38,7 @@ pub fn Button(
     }
 }
 
-/// A card: `surface`, a 1px `line`, the brand radius.
+/// A card: `surface`, a 1px `accent` border, the brand radius.
 #[component]
 pub fn Card(children: Children) -> impl IntoView {
     view! { <article class="card">{children()}</article> }

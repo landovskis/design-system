@@ -93,7 +93,7 @@ components:
 
 ## 1. Overview
 
-Kiln is the factory's console: it lists the work in flight, the pull requests, their checks and the report of each pass. The page is a dense, calm bench. A single green accent marks the current page, the actionable control and the border of a card that is live. Everything else is surface, hairline and text.
+Kiln is the factory's console: it lists the work in flight, the pull requests, their checks and the report of each pass. The page is a dense, calm bench. A single green accent marks the current page, the actionable control and the border of every card. Everything else is surface, hairline and text.
 
 ## 2. Colors
 
@@ -105,7 +105,7 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 | **text** | `#e8ebf0` | `#12161d` | Primary text |
 | **muted** | `#9ba6b5` | `#556070` | Secondary text, nav links, freshness, table heads |
 | **line** | `#28303c` | `#d3d9e1` | Every border and divider; 1px |
-| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, live card border, tap buttons, skip link |
+| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, card border, tap buttons, skip link |
 | **accent-ink** | `#0b0e13` | `#ffffff` | Text on an accent fill |
 | **focus** | `#8ccf4d` | `#3d7a1c` | Focus ring (equals accent) |
 | **kiln-warn-bg** | `#2b2210` | `#fff3d6` | Warning and notice fill |
@@ -133,7 +133,7 @@ Rules:
 
 ## 5. Elevation and shape
 
-Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, taps, the table wrap and the report. A live card swaps its border to `accent`.
+Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, taps, the table wrap and the report. A card's border is `accent`, as in Forge.
 
 ## 6. Components
 
@@ -141,7 +141,7 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 
 - **Skip link** (`.skip`): accent fill, 44px, appears at the top-left on focus. Forge: `.skip-link`.
 - **Bar** (`.bar`, `.brand`, `.nav`, `.nav-link`): surface, bottom hairline. `.nav-link` is muted, 44px, with a 2px transparent bottom border; `aria-current="page"` shows text colour, bold and an accent bottom border. Forge: `.site-header`, `.site-nav`.
-- **Card** (`.card`): surface, 1px **accent** border (live item), 8px radius, 16px padding. Differs from the Forge card, which uses `line`.
+- **Card** (`.card`): surface, 1px accent border, 8px radius, 16px padding. Forge: `.card` (the same accent edge).
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
 - **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
 - **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.

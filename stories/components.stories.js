@@ -27,7 +27,7 @@ export const Card = {
   render: () => `
 <article class="card">
   <h3>Card title</h3>
-  <p>Surface, 1px line, brand radius. Restyle with tokens only.</p>
+  <p>Surface, 1px accent border, brand radius. Restyle with tokens only.</p>
   <a class="btn btn--secondary" href="#">Open</a>
 </article>`,
 };
