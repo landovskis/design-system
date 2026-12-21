@@ -10,8 +10,10 @@
   --muted: #9aa5b5;
   --accent: #ff8a3d;
   --accent-ink: #0b0e13;
-  /* A lighter fill of the accent, mixed from it so a brand that changes accent gets a matching accent-2. */
-  --accent-2: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* A lighter fill of the accent, mixed from it so a brand that changes accent gets a matching accent-2. The share is
+     the least that keeps accent-2 at 3:1 on surface-2 (a test in each brand crate checks it); a brand sets its own. */
+  --accent-2-share: 55%;
+  --accent-2: color-mix(in srgb, var(--accent) var(--accent-2-share), transparent);
   --orange: #ff8a3d;
   --blue: #5aa2ff;
   --red: #ff5d5d;
@@ -40,7 +42,7 @@
   --muted: #4f5b6b;
   --accent: #c2410c;
   --accent-ink: #ffffff;
-  --accent-2: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-2-share: 72%;
   --orange: #c2410c;
   --blue: #1d5fd0;
   --red: #c0272d;
@@ -64,6 +66,7 @@
   --muted: #a7a196;
   --accent: #ff6a2b;
   --accent-ink: #14110e;
+  --accent-2-share: 64%;
   --danger: #ff5d5d;
   --danger-ink: #14110e;
 }
@@ -76,6 +79,8 @@
   --muted: #676b6e;
   --accent: #f97316;
   --accent-ink: #1b1f22;
+  /* No share reaches 3:1 on surface-2: the accent itself is 2.27:1 there. */
+  --accent-2-share: 72%;
   --danger: #c0272d;
   --danger-ink: #ffffff;
 }
@@ -104,7 +109,7 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { filter: brightness(1.1); }
 .btn--secondary { background: var(--accent-2); color: var(--text); border-color: transparent; }
-.btn--secondary:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.btn--secondary:hover { filter: brightness(1.1); }
 
 /* A destructive action: the brand's error colour, never the accent. */
 .btn--danger { background: var(--danger); color: var(--danger-ink); }

@@ -72,8 +72,8 @@ pub fn assert_danger_meets_aa(d: &Danger, hover: f64) {
 /// state (a chosen card's border, the focus ring, a primary button's edge).
 pub const ACCENT_ON_SURFACE: f64 = 3.0;
 
-/// The least contrast the `accent-2` fill needs on `surface-2` to show up. A guess, not yet agreed: the same 3:1 as
-/// [`ACCENT_ON_SURFACE`], since a secondary button and an unchosen card's border are drawn in it.
+/// The least contrast the `accent-2` fill needs on `surface-2` to show up: the same 3:1 as [`ACCENT_ON_SURFACE`]
+/// (Alex chose it on 2026-12-21), since a secondary button and an unchosen card's border are drawn in it.
 pub const ACCENT_2_ON_SURFACE_2: f64 = 3.0;
 
 /// `#rrggbb` drawn at `share` (0 to 1) over the opaque `#rrggbb` `ground`, as `color-mix(in srgb, <fill> <share>,

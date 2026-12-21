@@ -371,7 +371,7 @@ Two linked junction rings, the "oo" of Loom: the left ring blue (`--logo-a`, def
 - **Corner Style:** 16px.
 - **Background:** `panel` white (dark #1b2127).
 - **Shadow:** Float over a map, Soft on the page (see Elevation).
-- **Border:** 1px `accent-2` (a light mix of the blue), and the full `accent` blue when the card is the chosen one (`.cl-card--chosen`), as in Forge. Blue still means chosen: only the chosen card has the full blue edge. The shadow still gives the depth, and hairline `rule` dividers separate what is inside. In the design system only so far; `web/app.css` in the app still has no card border.
+- **Border:** 1px `accent-2` (the blue at 71%, 54% in dark, so it keeps 3:1 on `fill`), and the full `accent` blue when the card is the chosen one (`.cl-card--chosen`), as in Forge. Blue still means chosen: only the chosen card has the full blue edge. The shadow still gives the depth, and hairline `rule` dividers separate what is inside. In the design system only so far; `web/app.css` in the app still has no card border.
 - **Padding:** 18 to 20px in a panel head and body, 10px/20px in the title card, 12 to 16px in tray cards, 32px/40px in a read card.
 
 ### The Bar

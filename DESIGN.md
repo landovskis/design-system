@@ -10,7 +10,7 @@ colors:
   muted: "#9aa5b5"
   accent: "#ff8a3d"
   accent-ink: "#0b0e13"
-  accent-2: "color-mix(in srgb, {colors.accent} 14%, transparent)"
+  accent-2: "color-mix(in srgb, {colors.accent} 55%, transparent)"
   orange: "#ff8a3d"
   blue: "#5aa2ff"
   red: "#ff5d5d"
@@ -101,7 +101,7 @@ All values are the Forge brand. Apps override via their brand file.
 - **line** `#263040`: every border and divider except a card's edge (`accent-2`, or `accent` when chosen); 1px.
 - **text** `#e6eaf0`: primary text.
 - **muted** `#9aa5b5`: secondary text, meta.
-- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code, the 1px border of a chosen card. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons, and the 1px border of a card that is not chosen. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
+- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code, the 1px border of a chosen card. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at `accent-2-share` (55%, 72% in light) over whatever is behind it: the lighter accent fill used by secondary buttons, and the 1px border of a card that is not chosen. The share is the least that keeps accent-2 at 3:1 on `surface-2` (WCAG 1.4.11); each brand sets its own, and a test in each brand crate checks it. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
 
 Rules:
 - One accent per app. Never add a second accent hue.
@@ -191,8 +191,8 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
-  - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover deepens it to 24% accent.
-- **Card** (`.card`): `surface`, 1px `accent-2` border, 0.5rem radius, 1rem to 1.5rem padding. A chosen card (`.card--chosen`) takes the full `accent` border. Both come from the brand's own accent, so they follow any brand and theme. The `accent-2` edge is faint on purpose (it is a 12 to 14% mix); the `surface` step still separates the card. Contrast of the chosen edge: the accent reaches 3:1 against `surface` and `bg` in every brand and theme except ShovelsUp light (#f97316 is 2.8:1 on white, 2.5:1 on paper). The chosen state must also be told in text or ARIA (`aria-current`, `aria-selected`), never by the border alone.
+  - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover brightens it (`brightness(1.1)`).
+- **Card** (`.card`): `surface`, 1px `accent-2` border, 0.5rem radius, 1rem to 1.5rem padding. A chosen card (`.card--chosen`) takes the full `accent` border. Both come from the brand's own accent, so they follow any brand and theme. The `accent-2` edge reaches 3:1 on `surface-2` (and so on `surface`) in every brand and theme except ShovelsUp light; it sits closer to the chosen `accent` edge than it used to (about 1.6 to 2.5:1 apart), which is one more reason the chosen state is also told in text or ARIA. Contrast of the chosen edge: the accent reaches 3:1 against `surface` and `bg` in every brand and theme except ShovelsUp light (#f97316 is 2.8:1 on white, 2.5:1 on paper). The chosen state must also be told in text or ARIA (`aria-current`, `aria-selected`), never by the border alone.
 - **Tag** (`.tag`, `.tags`): mono, small, `surface-2`, muted text, 1px line.
 - **Window** (`.window`): a framed screenshot with a `surface-2` bar; images keep an `alt` and their intrinsic ratio.
 - **Danger button** (`.btn--danger`, `ButtonKind::Danger`): a `.btn` for a destructive action: `danger` fill, `danger-ink` text, hover `brightness(1.1)`. Never the accent (see Destructive actions).
