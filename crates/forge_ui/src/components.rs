@@ -226,14 +226,14 @@ mod tests {
         let themes = [
             Accents {
                 theme: "forge dark",
-                accent: "#ff8a3d",
-                accent_2_share: 0.55,
+                accent: "#cd7f32",
+                accent_2_share: 0.65,
                 surface: "#11161d",
                 surface_2: "#171d26",
             },
             Accents {
                 theme: "forge light",
-                accent: "#c2410c",
+                accent: "#8c5a2b",
                 accent_2_share: 0.72,
                 surface: "#ffffff",
                 surface_2: "#eef1f5",
