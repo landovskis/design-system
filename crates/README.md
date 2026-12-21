@@ -4,10 +4,10 @@ Leptos 0.8 components of the design system, one crate per layer. They hold no wo
 
 | Crate | Holds | Stylesheet |
 |-------|-------|------------|
-| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose`, `Loader` | `forge_ui::CSS` (`styles/forge.css`) |
+| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose`, `Loader`, `FormField`/`TextInput`/`Select`, `Notice`, `EmptyState`, `Confirm`/`ConfirmActions` | `forge_ui::CSS` (`styles/forge.css`) |
 | `cityloom_ui` | `ClButton`, `ClCard`, `Pill`, `Tabs`/`Tab`, `ClField`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/cityloom.css`), `EDITOR_CSS` (`styles/brands/cityloom-editor.css`, for the editor pages) |
 | `shovelsup_ui` | `PermitCard`, `DecisionCard`, `StatusIndicator`, `CategoryChips`/`CategoryChip`, `SortToggles`/`SortToggle`, `ProjectTypeBadge`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/shovelsup.css`) |
-| `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Notice`, `Facts`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
+| `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Facts`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
 
 Each crate also exports its typefaces: `forge_ui::FONTS_CSS` and `FONT_FILES`, and a brand's `BRAND_FONTS_CSS` and `BRAND_FONT_FILES` (`styles/fonts/`). Load the fonts stylesheet first and serve its woff2 files beside it (its `url()`s are relative); without them every role falls back to a system stack.
 
@@ -27,6 +27,10 @@ kiln_ui = { git = "https://github.com/landovskis/design-system", tag = "v0.2.0" 
 ```
 
 To upgrade, change the tag, run `cargo check`, and commit `Cargo.toml` and `Cargo.lock` together. An app that uses more than one of the crates must give them all the same tag, or Cargo builds a separate copy of `forge_ui` for each.
+
+### From 0.2 to 0.3
+
+Kiln's `Notice` is now the shared one. It was always a warning; the shared one is information unless told otherwise, so write `<Notice tone=NoticeTone::Warning>`, and `class="notice notice--warning"` in markup written by hand. It is a `<div>` now, not a `<p>`.
 
 ## Raise the version in each pull request
 

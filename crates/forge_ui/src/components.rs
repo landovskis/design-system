@@ -1,3 +1,5 @@
+use leptos::children::ViewFnOnce;
+use leptos::context::Provider;
 use leptos::prelude::*;
 
 /// How a [`Button`] looks.
@@ -147,6 +149,182 @@ pub fn Loader(#[prop(into)] label: Signal<String>) -> impl IntoView {
             <span class="loader__label">{move || label.get()}</span>
         </div>
     }
+}
+
+/// What a [`FormField`] tells the control inside it.
+#[derive(Clone)]
+struct FieldContext {
+    id: String,
+    described_by: Signal<Option<String>>,
+    invalid: Signal<bool>,
+}
+
+/// One question of a form: a visible label, the control ([`TextInput`] or [`Select`], the child), an optional `hint`
+/// and the `error` while there is one. `id` becomes the control's id; the label, the hint (`<id>-hint`) and the error
+/// (`<id>-error`) are tied to the control by it, so it must be unique on the page.
+///
+/// While `error` says something the control is marked invalid. The error's place is always on the page, as a polite live
+/// region, so an error that appears after a failed submit is read out.
+#[component]
+pub fn FormField(
+    #[prop(into)] id: String,
+    #[prop(into)] label: Signal<String>,
+    #[prop(optional, into)] hint: Option<Signal<String>>,
+    #[prop(optional, into)] error: Signal<Option<String>>,
+    children: ChildrenFn,
+) -> impl IntoView {
+    let (hint_id, error_id) = (format!("{id}-hint"), format!("{id}-error"));
+    let invalid = Signal::derive(move || error.with(|e| e.as_ref().is_some_and(|e| !e.is_empty())));
+    let described_by = {
+        let (hint_id, error_id) = (hint.map(|_| hint_id.clone()), error_id.clone());
+        Signal::derive(move || {
+            let error_id = invalid.get().then(|| error_id.clone());
+            let ids: Vec<String> = hint_id.iter().cloned().chain(error_id).collect();
+            (!ids.is_empty()).then(|| ids.join(" "))
+        })
+    };
+    let context = FieldContext {
+        id: id.clone(),
+        described_by,
+        invalid,
+    };
+    view! {
+        <div class="form-field">
+            <label class="form-field__label" for=id>{move || label.get()}</label>
+            <Provider value=context>{children()}</Provider>
+            {hint.map(|hint| view! { <p class="form-field__hint" id=hint_id>{move || hint.get()}</p> })}
+            <p class="form-field__error" id=error_id aria-live="polite">{move || error.get()}</p>
+        </div>
+    }
+}
+
+/// A one-line input, in a [`FormField`]. `kind` is its `type` (`text` unless given). Everything else goes on the input
+/// itself: `attr:name`, `attr:autocomplete`, `prop:value`, `on:input`, `node_ref`.
+#[component]
+pub fn TextInput(#[prop(default = "text".into(), into)] kind: String) -> impl IntoView {
+    let field = use_context::<FieldContext>();
+    let id = field.as_ref().map(|f| f.id.clone());
+    let described_by = field.as_ref().map(|f| f.described_by);
+    let invalid = field.as_ref().map(|f| f.invalid);
+    view! {
+        <input
+            class="form-field__control"
+            type=kind
+            id=id
+            aria-describedby=move || described_by.and_then(|d| d.get())
+            aria-invalid=move || invalid.is_some_and(|i| i.get()).then_some("true")
+        />
+    }
+}
+
+/// A native select, in a [`FormField`]; its children are the `<option>`s. As with [`TextInput`], attributes and
+/// listeners (`attr:name`, `prop:value`, `on:change`) go on the select itself.
+#[component]
+pub fn Select(children: Children) -> impl IntoView {
+    let field = use_context::<FieldContext>();
+    let id = field.as_ref().map(|f| f.id.clone());
+    let described_by = field.as_ref().map(|f| f.described_by);
+    let invalid = field.as_ref().map(|f| f.invalid);
+    view! {
+        <select
+            class="form-field__control"
+            id=id
+            aria-describedby=move || described_by.and_then(|d| d.get())
+            aria-invalid=move || invalid.is_some_and(|i| i.get()).then_some("true")
+        >
+            {children()}
+        </select>
+    }
+}
+
+/// What a [`Notice`] is about. The words must say it too: colour is never the only sign.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NoticeTone {
+    /// Something to know.
+    #[default]
+    Info,
+    /// Something needs attention, or what is shown may be out of date.
+    Warning,
+    /// Something failed. It interrupts a screen reader (`role="alert"`); the others wait their turn.
+    Error,
+}
+
+/// A message set apart from the page. `actions` are its buttons, such as Dismiss or Try again; they sit beside the
+/// message, or under it when there is no room.
+#[component]
+pub fn Notice(
+    #[prop(optional)] tone: NoticeTone,
+    #[prop(optional, into)] actions: Option<ViewFnOnce>,
+    children: Children,
+) -> impl IntoView {
+    let (class, role) = match tone {
+        NoticeTone::Info => ("notice", "status"),
+        NoticeTone::Warning => ("notice notice--warning", "status"),
+        NoticeTone::Error => ("notice notice--error", "alert"),
+    };
+    view! {
+        <div class=class role=role>
+            <div class="notice__body">{children()}</div>
+            {actions.map(|actions| view! { <div class="notice__actions">{actions.run()}</div> })}
+        </div>
+    }
+}
+
+/// What a list or a page says when it has nothing to show: the reason (the children, one or more paragraphs or a list of
+/// suggestions), under an optional `heading`, over optional `actions` (links or buttons to go on with).
+#[component]
+pub fn EmptyState(
+    #[prop(optional, into)] heading: Option<Signal<String>>,
+    #[prop(optional, into)] actions: Option<ViewFnOnce>,
+    children: Children,
+) -> impl IntoView {
+    view! {
+        <div class="empty-state">
+            {heading.map(|heading| view! { <p class="empty-state__heading">{move || heading.get()}</p> })}
+            {children()}
+            {actions.map(|actions| view! { <div class="empty-state__actions">{actions.run()}</div> })}
+        </div>
+    }
+}
+
+/// A question asked in place before something is done, such as a deletion: a group named by the element `labelled_by`
+/// (the question, among the children) and described by `described_by`. Escape answers no (`on_escape`) and goes no
+/// further. Put the buttons in a [`ConfirmActions`], the safe answer first.
+///
+/// The caller moves the focus: to the safe answer when the question opens, and back to the button that asked when it
+/// closes.
+#[component]
+pub fn Confirm(
+    #[prop(into)] labelled_by: String,
+    #[prop(optional, into)] described_by: Option<String>,
+    #[prop(optional, into)] id: Option<String>,
+    on_escape: Callback<()>,
+    children: Children,
+) -> impl IntoView {
+    view! {
+        <div
+            role="group"
+            class="confirm"
+            id=id
+            aria-labelledby=labelled_by
+            aria-describedby=described_by
+            on:keydown=move |e| {
+                if e.key() == "Escape" {
+                    // Escape only answers the question; it does nothing to what the question is asked in.
+                    e.stop_propagation();
+                    on_escape.run(());
+                }
+            }
+        >
+            {children()}
+        </div>
+    }
+}
+
+/// The row of answers of a [`Confirm`].
+#[component]
+pub fn ConfirmActions(children: Children) -> impl IntoView {
+    view! { <div class="confirm__actions">{children()}</div> }
 }
 
 #[cfg(test)]
@@ -434,6 +612,210 @@ mod tests {
     }
 
     #[test]
+    fn a_form_field_ties_its_label_hint_and_error_to_the_input() {
+        let h = html(|| {
+            view! {
+                <FormField id="name" label="Name" hint="Shown to everyone" error=Some("Give a name".to_string())>
+                    <TextInput attr:name="project" on:input=|_| {}/>
+                </FormField>
+            }
+            .into_any()
+        });
+        for part in [
+            r#"<label for="name" class="form-field__label">Name</label>"#,
+            r#"id="name""#,
+            r#"name="project""#,
+            r#"type="text""#,
+            r#"aria-describedby="name-hint name-error""#,
+            r#"aria-invalid="true""#,
+            r#"<p id="name-hint" class="form-field__hint">Shown to everyone</p>"#,
+        ] {
+            assert!(h.contains(part), "{part}: {h}");
+        }
+        assert!(
+            h.contains(r#"id="name-error""#) && h.contains(">Give a name"),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn a_form_field_without_an_error_is_valid_but_keeps_the_errors_place() {
+        for error in [None, Some(String::new())] {
+            let h = html(|| {
+                view! { <FormField id="when" label="When" error=error><Select><option>"Any time"</option></Select></FormField> }
+                    .into_any()
+            });
+            assert!(
+                h.contains("<select") && h.contains("<option>Any time</option>"),
+                "{h}"
+            );
+            assert!(
+                !h.contains("aria-invalid") && !h.contains("aria-describedby"),
+                "{h}"
+            );
+            assert!(
+                h.contains(r#"id="when-error""#) && h.contains(r#"aria-live="polite""#),
+                "{h}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_control_does_not_take_the_id_of_the_field_before_it() {
+        let h = html(|| {
+            view! { <div><FormField id="a" label="A"><TextInput/></FormField><TextInput kind="search"/></div> }.into_any()
+        });
+        assert_eq!(h.matches(r#"id="a""#).count(), 1, "{h}");
+        assert!(h.contains(r#"type="search""#), "{h}");
+    }
+
+    #[test]
+    fn a_notice_is_a_status_and_an_error_is_an_alert() {
+        for (tone, class, role) in [
+            (NoticeTone::Info, "notice", "status"),
+            (NoticeTone::Warning, "notice notice--warning", "status"),
+            (NoticeTone::Error, "notice notice--error", "alert"),
+        ] {
+            let h = html(move || view! { <Notice tone=tone>"Words"</Notice> }.into_any());
+            assert!(
+                h.contains(&format!(r#"class="{class}""#))
+                    && h.contains(&format!(r#"role="{role}""#)),
+                "{h}"
+            );
+            assert!(!h.contains("notice__actions"), "{h}");
+        }
+        let h = html(|| {
+            view! { <Notice actions=|| view! { <Button>"Try again"</Button> }>"Words"</Notice> }
+                .into_any()
+        });
+        assert!(h.contains(r#"<div class="notice__actions"><button"#), "{h}");
+    }
+
+    #[test]
+    fn an_empty_state_shows_its_heading_and_actions_only_when_given() {
+        let h = html(|| view! { <EmptyState><p>"No projects yet."</p></EmptyState> }.into_any());
+        assert!(
+            h.contains("<p>No projects yet.</p>") && !h.contains("empty-state__"),
+            "{h}"
+        );
+        let h = html(|| {
+            view! {
+                <EmptyState heading="No matches" actions=|| view! { <Button href="/projects">"Clear filters"</Button> }>
+                    <p>"Try fewer filters."</p>
+                </EmptyState>
+            }
+            .into_any()
+        });
+        let at = |part: &str| h.find(part).unwrap_or_else(|| panic!("{part}: {h}"));
+        assert!(
+            at("No matches") < at("Try fewer") && at("Try fewer") < at("empty-state__actions"),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn a_confirm_is_a_group_named_by_its_question() {
+        let h = html(|| {
+            view! {
+                <Confirm labelled_by="q" described_by="w" id="c" on_escape=Callback::new(|_| {})>
+                    <p id="q">"Delete it?"</p>
+                    <ConfirmActions><Button kind=ButtonKind::Danger>"Delete"</Button></ConfirmActions>
+                </Confirm>
+            }
+            .into_any()
+        });
+        for part in [
+            r#"role="group""#,
+            r#"aria-labelledby="q""#,
+            r#"aria-describedby="w""#,
+            r#"id="c""#,
+            r#"<div class="confirm__actions"><button"#,
+        ] {
+            assert!(h.contains(part), "{part}: {h}");
+        }
+    }
+
+    #[test]
+    fn fields_and_notices_are_readable_in_every_theme() {
+        use crate::testing::{Feedback, assert_feedback_shows, over};
+        for (token, value) in [
+            ("field-line", "var(--muted)"),
+            ("field-error", "var(--danger)"),
+            (
+                "notice-info-bg",
+                "color-mix(in srgb, var(--blue) 14%, var(--surface))",
+            ),
+            (
+                "notice-warning-bg",
+                "color-mix(in srgb, var(--orange) 14%, var(--surface))",
+            ),
+            (
+                "notice-error-bg",
+                "color-mix(in srgb, var(--danger) 14%, var(--surface))",
+            ),
+        ] {
+            assert!(
+                crate::CSS.contains(&format!("--{token}: {value};")),
+                "{token}"
+            );
+        }
+        // theme, bg, surface, text, muted, danger, blue, orange
+        for [theme, bg, surface, text, muted, danger, blue, orange] in [
+            [
+                "forge dark",
+                "#0b0e13",
+                "#11161d",
+                "#e6eaf0",
+                "#9aa5b5",
+                "#ff5d5d",
+                "#5aa2ff",
+                "#ff8a3d",
+            ],
+            [
+                "forge light",
+                "#f6f7f9",
+                "#ffffff",
+                "#11161d",
+                "#4f5b6b",
+                "#c0272d",
+                "#1d5fd0",
+                "#c2410c",
+            ],
+            [
+                "shovelsup dark",
+                "#14110e",
+                "#1d1914",
+                "#f1ede4",
+                "#a7a196",
+                "#ff5d5d",
+                "#5aa2ff",
+                "#ff8a3d",
+            ],
+            [
+                "shovelsup light",
+                "#f4f1ea",
+                "#ffffff",
+                "#1b1f22",
+                "#676b6e",
+                "#c0272d",
+                "#1d5fd0",
+                "#c2410c",
+            ],
+        ] {
+            let washes = [blue, orange, danger].map(|hue| over(hue, 0.14, surface));
+            assert_feedback_shows(&Feedback {
+                theme,
+                grounds: &[bg, surface],
+                hint: muted,
+                field_line: muted,
+                field_error: danger,
+                danger,
+                notices: &washes.each_ref().map(|wash| (text, wash.as_str())),
+            });
+        }
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_components_classes() {
         for class in [
             ".btn--primary",
@@ -452,6 +834,18 @@ mod tests {
             ".lang-switch",
             ".loader",
             ".loader__art",
+            ".form-field__label",
+            ".form-field__control",
+            ".form-field__hint",
+            ".form-field__error",
+            ".notice__body",
+            ".notice__actions",
+            ".notice--warning",
+            ".notice--error",
+            ".empty-state__heading",
+            ".empty-state__actions",
+            ".confirm",
+            ".confirm__actions",
         ] {
             assert!(crate::CSS.contains(class), "{class}");
         }

@@ -129,6 +129,19 @@
   --nav-current-edge: var(--accent);
 }
 
+/* The shared notice and confirm question (forge.css), Kiln's way: the warning and stop pairs inside a hairline, and a plain
+   notice in neutrals, since Kiln has no blue. */
+:root[data-brand='kiln'] {
+  --notice-info-bg: var(--surface-2);
+  --notice-info-line: var(--line);
+  --notice-warning-bg: var(--warn-bg);
+  --notice-warning-line: var(--line);
+  --notice-warning-text: var(--warn-text);
+  --notice-error-bg: var(--stop-bg);
+  --notice-error-line: var(--line);
+  --notice-error-text: var(--stop-text);
+}
+
 /* The shared loader (forge.css), Kiln's way: a pot firing in an arched kiln, slow and flat. The heat is the accent, so a
    re-brand changes it with the rest of its colours. A design guess, not from the app. */
 :root[data-brand='kiln'] {
@@ -204,8 +217,7 @@
     margin: 0;
   }
   
-  .warning,
-  .notice {
+  .warning {
     margin: var(--space-2) 0;
     padding: var(--space-2) var(--space-3);
     background: var(--warn-bg);

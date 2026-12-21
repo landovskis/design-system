@@ -155,7 +155,7 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
 - **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.
 - **Phases** (`.phases` on a `.row` list of `.chip.phase` items): `.phase.past` plain, `.phase.here` accent fill with accent-ink text (also `aria-current="step"` and strong), `.phase.ahead` muted with a dashed border. `.phase-loop` is a pipeline column's loop and last run under its heading.
-- **Notice** (`.warning`, `.notice`): warn pair, 1px line, 8px radius.
+- **Notice**: the shared Forge notice (`.notice`; Leptos `Notice`), drawn by the notice tokens in `kiln.css`: information in `surface-2` and text, a warning (`NoticeTone::Warning`) in the warn pair, an error in the stop pair, each with a 1px line and 8px radius. `.warning` is the app's own stale-data line, in the warn pair.
 - **Field** (`.field`) and **Tap** (`.tap`): surface, text, 1px line (field) or accent (tap), 44px high. Forge: `.btn--secondary` is the nearest; Tap is a candidate to align with it.
 - **Report** (`.report`): surface, 1px line, mono, 16px padding.
 - **Facts and limits** (`.facts`, `.limits`): definition lists, `dt` muted. **Now** (`.now`), **Waiting** (`.waiting`), **Cards** and **Columns** (`.cards`, `.columns`, `.column`, `.stack`): layout of the dashboard, spaced in `space-3`.

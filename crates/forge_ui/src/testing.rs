@@ -252,3 +252,46 @@ pub fn assert_loader_is_whole(css: &str, brand: &str) {
         }
     }
 }
+
+/// One theme's form fields, notices and confirm question: the `grounds` they sit on (`bg`, `surface`), the colours of a
+/// field's hint, edge and error, the `danger` fill of a confirm's button, and each notice's text and background, in the
+/// order info, warning, error. A confirm is drawn in the warning notice's colours.
+pub struct Feedback<'a> {
+    pub theme: &'a str,
+    pub grounds: &'a [&'a str],
+    pub hint: &'a str,
+    pub field_line: &'a str,
+    pub field_error: &'a str,
+    pub danger: &'a str,
+    pub notices: &'a [(&'a str, &'a str); 3],
+}
+
+/// Checks a theme's [`Feedback`]: text reaches 4.5:1 (WCAG 1.4.3); a field's edge, and the danger button in a confirm,
+/// reach 3:1 (WCAG 1.4.11). It names all that fall short at once.
+pub fn assert_feedback_shows(f: &Feedback) {
+    let mut pairs = vec![("danger in a confirm", f.danger, f.notices[1].1, 3.0)];
+    for ground in f.grounds {
+        pairs.extend([
+            ("hint", f.hint, *ground, 4.5),
+            ("field error", f.field_error, *ground, 4.5),
+            ("field edge", f.field_line, *ground, 3.0),
+            ("invalid field edge", f.field_error, *ground, 3.0),
+        ]);
+    }
+    for (name, (text, bg)) in ["info", "warning", "error"].into_iter().zip(f.notices) {
+        pairs.push((name, *text, *bg, 4.5));
+    }
+    let short: Vec<String> = pairs
+        .into_iter()
+        .filter_map(|(name, fg, bg, least)| {
+            let ratio = contrast(fg, bg);
+            (ratio < least).then(|| {
+                format!(
+                    "{}: {name} {fg} on {bg} is {ratio:.2}:1, under {least}:1",
+                    f.theme
+                )
+            })
+        })
+        .collect();
+    assert!(short.is_empty(), "\n{}", short.join("\n"));
+}

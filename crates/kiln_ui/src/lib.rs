@@ -46,12 +46,6 @@ pub fn Chip(children: Children) -> impl IntoView {
     view! { <span class="chip">{children()}</span> }
 }
 
-/// A warning in the warn pair of colours. It is for notices, not decoration.
-#[component]
-pub fn Notice(children: Children) -> impl IntoView {
-    view! { <p class="notice" role="status">{children()}</p> }
-}
-
 /// One label and value of [`Facts`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Fact {
@@ -145,12 +139,44 @@ mod tests {
     }
 
     #[test]
-    fn a_notice_is_announced_politely() {
-        let h = html(|| view! { <Notice>"Rate limited"</Notice> }.into_any());
-        assert!(
-            h.contains(r#"class="notice""#) && h.contains(r#"role="status""#),
-            "{h}"
-        );
+    fn the_notice_is_the_shared_one_in_kilns_pairs() {
+        use forge_ui::testing::{Feedback, assert_feedback_shows};
+        assert!(!BRAND_CSS.contains(".notice"));
+        for token in [
+            "--notice-info-bg: var(--surface-2);",
+            "--notice-warning-bg: var(--warn-bg);",
+            "--notice-warning-text: var(--warn-text);",
+            "--notice-error-bg: var(--stop-bg);",
+            "--notice-error-text: var(--stop-text);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
+        assert_feedback_shows(&Feedback {
+            theme: "kiln dark",
+            grounds: &["#0b0e13", "#121821"],
+            hint: "#9ba6b5",
+            field_line: "#9ba6b5",
+            field_error: "#ff9b9b",
+            danger: "#ff9b9b",
+            notices: &[
+                ("#e8ebf0", "#1a222d"),
+                ("#f0c869", "#2b2210"),
+                ("#ff9b9b", "#2e1517"),
+            ],
+        });
+        assert_feedback_shows(&Feedback {
+            theme: "kiln light",
+            grounds: &["#f6f7f9", "#ffffff"],
+            hint: "#556070",
+            field_line: "#556070",
+            field_error: "#9b1c1c",
+            danger: "#9b1c1c",
+            notices: &[
+                ("#12161d", "#eef1f5"),
+                ("#7a4e00", "#fff3d6"),
+                ("#9b1c1c", "#fde8e8"),
+            ],
+        });
     }
 
     #[test]
@@ -251,7 +277,7 @@ mod tests {
             ".cards",
             ".card--chosen",
             ".issue-link",
-            ".notice",
+            ".warning",
             ".tap",
             ".chip.wait",
             ".chip.stop",

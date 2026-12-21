@@ -9,7 +9,7 @@ export const HeaderAndNotice = {
   render: () => `
 <header class="site-header"><a class="brand" href="#">Kiln</a>
   <nav class="site-nav" aria-label="Main"><a href="#" aria-current="page">Now</a><a href="#">Pull requests</a><a href="#">Report</a></nav></header>
-<main><h1>Now</h1><p class="freshness">Updated 2 minutes ago</p><p class="notice">Linear is rate limited; showing the last answer.</p></main>`,
+<main><h1>Now</h1><p class="freshness">Updated 2 minutes ago</p><p class="notice notice--warning" role="status">Linear is rate limited; showing the last answer.</p></main>`,
 };
 
 export const CardsAndFacts = {
