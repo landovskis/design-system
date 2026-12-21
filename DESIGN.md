@@ -15,6 +15,8 @@ colors:
   blue: "#5aa2ff"
   red: "#ff5d5d"
   green: "#4cc38a"
+  danger: "#ff5d5d"
+  danger-ink: "#0b0e13"
   blue-wash: "rgb(90 162 255 / 0.14)"
   red-wash: "rgb(255 93 93 / 0.14)"
   green-wash: "rgb(76 195 138 / 0.14)"
@@ -56,6 +58,11 @@ components:
     textColor: "{colors.text}"
     rounded: "{rounded.base}"
     height: "44px"
+  button-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.danger-ink}"
+    rounded: "{rounded.base}"
+    height: "44px"
   tag:
     backgroundColor: "{colors.surface-2}"
     textColor: "{colors.muted}"
@@ -79,7 +86,7 @@ This file is the **shared layer**. It defines the tokens and the common componen
 
 Rules:
 - A brand file **extends** this one. It lists only the tokens it overrides plus app-only tokens; everything else is inherited.
-- **Brandable tokens:** `accent`, `accent-ink`, `bg`, `surface`, `surface-2`, `line`, `text`, `muted` (as a full set, light or dark), `rounded.base`, and the display face.
+- **Brandable tokens:** `accent`, `accent-ink`, `bg`, `surface`, `surface-2`, `line`, `text`, `muted` (as a full set, light or dark), `danger` and `danger-ink` (light and dark), `rounded.base`, and the display face.
 - **Not brandable:** token names, the 44px touch target, contrast floors, the wrap and gutter, focus visibility, EN/FR parity, reduced-motion behaviour.
 - App-only tokens use an app prefix (for example `cl-` for CityLoom) so they never collide with core names.
 - A component used by two or more apps moves up into this file.
@@ -91,10 +98,10 @@ All values are the Forge brand. Apps override via their brand file.
 - **bg** `#0b0e13`: page background.
 - **surface** `#11161d`: cards and header panels.
 - **surface-2** `#171d26`: raised or nested surfaces, tags, window chrome.
-- **line** `#263040`: every border and divider; 1px.
+- **line** `#263040`: every border and divider except a card's edge (`accent-2`, or `accent` when chosen); 1px.
 - **text** `#e6eaf0`: primary text.
 - **muted** `#9aa5b5`: secondary text, meta.
-- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
+- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code, the 1px border of a chosen card. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons, and the 1px border of a card that is not chosen. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
 
 Rules:
 - One accent per app. Never add a second accent hue.
@@ -114,6 +121,15 @@ Four hues, tuned to the same brightness as the accent so they sit evenly on `bg`
 `orange` always equals `accent` in core. A brand that changes `accent` keeps `orange` as the warning hue. Each hue must reach 4.5:1 on `bg` and `surface`; check any change.
 Contrast is checked in CI (`just check`). Do not add a colour pair that fails it.
 
+### Destructive actions
+
+A control that destroys or discards (delete, remove, discard changes, start over) is coloured with the brand's error colour, `danger`, and **never the accent**, so it reads as danger in every app. `danger-ink` is text on a `danger` fill.
+
+- In core, `danger` is the same hue as `red`. A brand may set its own error colour, in both modes, but a destructive control always takes it from `danger`.
+- `danger-ink` on `danger` reaches 4.5:1, also in the hover state; `danger` reaches 3:1 on `bg` and `surface` (WCAG 1.4.11); if a brand shows `danger` as text at rest, it reaches 4.5:1 there too. Each brand crate's tests measure its pairs (`cargo test`).
+- The accent never marks a destructive action, and `danger` never decorates or marks a plain primary action.
+- The words still say what will be lost; colour is never the only sign.
+
 ### Light and dark modes
 
 Every app supports both modes. Dark is the default and the Forge signature; light is a full set under the same token names, so components never change.
@@ -130,6 +146,8 @@ Every app supports both modes. Dark is the default and the Forge signature; ligh
 | **accent-ink** | `#0b0e13` | `#ffffff` |
 | **blue** | `#5aa2ff` | `#1d5fd0` |
 | **red** | `#ff5d5d` | `#c0272d` |
+| **danger** | `#ff5d5d` | `#c0272d` |
+| **danger-ink** | `#0b0e13` | `#ffffff` |
 | **green** | `#4cc38a` | `#17784a` |
 
 Light washes use 12% alpha (dark uses 14%). Light accent and palette hues are darkened so they keep 4.5:1 on white.
@@ -161,7 +179,7 @@ An app brand may set its own display face for headlines; body and controls stay 
 
 ## 6. Elevation and shape
 
-- Flat. No box shadows. Depth is a hairline `line` border plus a step from `surface` to `surface-2`.
+- Flat. No box shadows. Depth is a hairline border (`line`, or the accent pair round a card) plus a step from `surface` to `surface-2`.
 - One radius, `0.5rem`, for the site header, cards, buttons, tags, windows and inputs. Only a pill (`999px`) may differ, and only for status chips an app defines.
 
 ## 7. Common components
@@ -173,9 +191,10 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
   - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover deepens it to 24% accent.
-- **Card** (`.card`): `surface`, 1px `line`, 0.5rem radius, 1rem to 1.5rem padding.
+- **Card** (`.card`): `surface`, 1px `accent-2` border, 0.5rem radius, 1rem to 1.5rem padding. A chosen card (`.card--chosen`) takes the full `accent` border. Both come from the brand's own accent, so they follow any brand and theme. The `accent-2` edge is faint on purpose (it is a 12 to 14% mix); the `surface` step still separates the card. Contrast of the chosen edge: the accent reaches 3:1 against `surface` and `bg` in every brand and theme except ShovelsUp light (#f97316 is 2.8:1 on white, 2.5:1 on paper). The chosen state must also be told in text or ARIA (`aria-current`, `aria-selected`), never by the border alone.
 - **Tag** (`.tag`, `.tags`): mono, small, `surface-2`, muted text, 1px line.
 - **Window** (`.window`): a framed screenshot with a `surface-2` bar; images keep an `alt` and their intrinsic ratio.
+- **Danger button** (`.btn--danger`, `ButtonKind::Danger`): a `.btn` for a destructive action: `danger` fill, `danger-ink` text, hover `brightness(1.1)`. Never the accent (see Destructive actions).
 - **Eyebrow** and **Lede**: see Typography.
 - **Prose** (`.prose`, `.prose-body`): reading column, 3rem vertical padding, `h2` top margin 2rem.
 - **Visually hidden** (`.visually-hidden`): screen-reader-only text.
@@ -204,6 +223,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Don't** rename or fork a common component inside an app; restyle it with tokens.
 - **Don't** hard-code strings in one language.
 - **Don't** let a brand lower the accessibility floor.
+- **Don't** colour a destructive button with the accent; it takes the brand's `danger`.
 
 ## 10. Brands
 

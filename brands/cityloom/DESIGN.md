@@ -19,6 +19,7 @@ colors:
   ok: "#166534"
   ok-wash: "#dcfce7"
   danger: "#b8231a"
+  danger-ink: "#ffffff"
   casing: "#7d8996"
   map-ok: "#4b6b8a"
   map-changed: "#2563eb"
@@ -66,6 +67,7 @@ colors:
   dark-ok: "#86efac"
   dark-ok-wash: "rgb(34 197 94 / 0.16)"
   dark-danger: "#ff8073"
+  dark-danger-ink: "#1b2127"
   dark-casing: "#6a7886"
   dark-road: "#3a4550"
   dark-k-sidewalk: "#27303a"
@@ -269,7 +271,7 @@ A cool, near-neutral grey-blue ground with white cards, a single saturated blue,
 
 ### Tertiary
 - **Pass Green** (`ok` #166534 on `ok-wash`; dark `dark-ok` #86efac): only the "it works" state: the status chip text and the checker's tick. Never a decorative or brand colour.
-- **Destructive Red** (`danger` #b8231a; dark #ff8073): only the hover fill of destructive controls (delete, start over) in the editors. It is not a second warning colour.
+- **Destructive Red** (`danger` #b8231a; dark #ff8073): CityLoom's error colour, and the only colour of destructive controls (delete, start over), never the accent: their text at rest (6.4:1 on the panel, 6.6:1 dark) and their fill on hover, with `danger-ink` text (the panel colour: white, dark #1b2127). It is not a second warning colour. It lives in `cityloom.css` with the map's tokens, so every page has it, not only the editors.
 
 ### Neutral
 - **Land** (`land` #e2e7ec; dark #0f1317): the page ground, the map ground, the search field at rest.
@@ -369,7 +371,7 @@ Two linked junction rings, the "oo" of Loom: the left ring blue (`--logo-a`, def
 - **Corner Style:** 16px.
 - **Background:** `panel` white (dark #1b2127).
 - **Shadow:** Float over a map, Soft on the page (see Elevation).
-- **Border:** none; separation is shadow plus hairline `rule` dividers inside.
+- **Border:** 1px `accent-2` (a light mix of the blue), and the full `accent` blue when the card is the chosen one (`.cl-card--chosen`), as in Forge. Blue still means chosen: only the chosen card has the full blue edge. The shadow still gives the depth, and hairline `rule` dividers separate what is inside. In the design system only so far; `web/app.css` in the app still has no card border.
 - **Padding:** 18 to 20px in a panel head and body, 10px/20px in the title card, 12 to 16px in tray cards, 32px/40px in a read card.
 
 ### The Bar
@@ -380,7 +382,7 @@ A single floating 64px card (grid: logo, centred search up to 640px or the switc
 - **Default:** white on `ink`, hover `fill`.
 - **Quiet:** transparent, `ink-2`; hover `fill`; open or pressed uses accent wash and blue text.
 - **Filled blue:** Add a piece (editor tools), Search (home and map search): `accent` fill, `accent-ink` text, hover darkens with `brightness(0.94)`. Only one per screen.
-- **Danger:** on hover only, red fill with panel-coloured text.
+- **Danger** (`.cl-btn--danger`, `ClButtonKind::Danger`): the default shape with `danger` text; on hover a red fill and border with `danger-ink` (panel-coloured) text. Never blue.
 - **Icon button:** 32px (38px stepper) square, 10px radius, 14px stroke icons at 1.6 to 1.7 width, round caps. Icons are inline SVG strokes in `currentColor`, never glyphs.
 - **Disabled:** `ink-3`, 60% opacity.
 

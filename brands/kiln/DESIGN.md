@@ -28,6 +28,10 @@ colors:
   kiln-stop-text: "#ff9b9b"
   light-kiln-stop-bg: "#fde8e8"
   light-kiln-stop-text: "#9b1c1c"
+  danger: "#ff9b9b"
+  danger-ink: "#0b0e13"
+  light-danger: "#9b1c1c"
+  light-danger-ink: "#ffffff"
 typography:
   sans:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -93,7 +97,7 @@ components:
 
 ## 1. Overview
 
-Kiln is the factory's console: it lists the work in flight, the pull requests, their checks and the report of each pass. The page is a dense, calm bench. A single green accent marks the current page, the actionable control and the border of a card that is live. Everything else is surface, hairline and text.
+Kiln is the factory's console: it lists the work in flight, the pull requests, their checks and the report of each pass. The page is a dense, calm bench. A single green accent marks the current page, the actionable control and the border of the chosen card; other cards have the lighter `accent-2` edge. Everything else is surface, hairline and text.
 
 ## 2. Colors
 
@@ -105,17 +109,20 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 | **text** | `#e8ebf0` | `#12161d` | Primary text |
 | **muted** | `#9ba6b5` | `#556070` | Secondary text, nav links, freshness, table heads |
 | **line** | `#28303c` | `#d3d9e1` | Every border and divider; 1px |
-| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, live card border, tap buttons |
+| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, chosen card border, tap buttons |
 | **accent-ink** | `#0b0e13` | `#ffffff` | Text on an accent fill |
 | **focus** | `#8ccf4d` | `#3d7a1c` | Focus ring (equals accent) |
 | **kiln-warn-bg** | `#2b2210` | `#fff3d6` | Warning and notice fill |
 | **kiln-warn-text** | `#f0c869` | `#7a4e00` | Warning and notice text |
 | **kiln-stop-bg** | `#2e1517` | `#fde8e8` | Fill of a run that stopped (failed, refused, handed back) |
 | **kiln-stop-text** | `#ff9b9b` | `#9b1c1c` | Text of a run that stopped (8.4:1 dark, 6.9:1 light) |
+| **danger** | `#ff9b9b` | `#9b1c1c` | Kiln's error colour: the fill of a destructive button (`.btn--danger`); the stop pair's red |
+| **danger-ink** | `#0b0e13` | `#ffffff` | Text on a `danger` fill (9.6:1 dark, 8.2:1 light) |
 
 Rules:
 - Dark is the default; the light set applies under `prefers-color-scheme: light`. In Forge terms this is the same as `data-theme`: Kiln follows the system unless a user choice overrides it.
 - One accent. The warning pair and the stop pair are the only other colours: the warning pair for notices and runs that wait, the stop pair for runs that stopped; never decoration, and never the only sign of a state (the words say it too).
+- A destructive action (delete, discard, cancel a run) uses the Forge danger button: `danger` fill, never the accent. `danger` is the stop pair's red, so Kiln keeps one red. It is not in Kiln's `theme.css` yet; the design system adds it. A re-brand sets `danger` and `danger-ink` with the rest of its colour set.
 - `surface-2` is not in Kiln's `theme.css`; the design system adds it as one step above `surface` (dark) or below it (light) so shared Forge components (tag, window bar) work. Kiln itself does not use it yet.
 
 ## 3. Typography
@@ -133,14 +140,14 @@ Rules:
 
 ## 5. Elevation and shape
 
-Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, taps, the table wrap and the report. A live card swaps its border to `accent`.
+Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, taps, the table wrap and the report. A card's border is `accent-2`, and `accent` when chosen, as in Forge.
 
 ## 6. Components
 
 Class names are Kiln's own today; each maps to a Forge common component where one exists.
 
 - **Bar** (`.bar`, `.brand`, `.nav`, `.nav-link`): surface, bottom hairline. `.nav-link` is muted, 44px, with a 2px transparent bottom border; `aria-current="page"` shows text colour, bold and an accent bottom border. Forge: `.site-header`, `.site-nav`.
-- **Card** (`.card`): surface, 1px **accent** border (live item), 8px radius, 16px padding. Differs from the Forge card, which uses `line`.
+- **Card** (`.card`): surface, 1px `accent-2` border, 8px radius, 16px padding; `.card--chosen` takes the full accent border. Forge: `.card`, `.card--chosen`.
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
 - **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
 - **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.

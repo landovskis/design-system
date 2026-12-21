@@ -23,6 +23,8 @@ pub enum ClButtonKind {
     Quiet,
     /// The one filled blue button of a screen.
     Add,
+    /// Delete or start over: `danger` text, and a `danger` fill on hover. Never the accent.
+    Danger,
 }
 
 impl ClButtonKind {
@@ -31,6 +33,7 @@ impl ClButtonKind {
             Self::Default => "cl-btn",
             Self::Quiet => "cl-btn cl-btn--quiet",
             Self::Add => "cl-btn cl-btn--add",
+            Self::Danger => "cl-btn cl-btn--danger",
         }
     }
 }
@@ -55,10 +58,22 @@ pub fn ClButton(
     }
 }
 
-/// A white card with a soft shadow, or the floating shadow over a map.
+/// A white card with a 1px `accent-2` border (the full accent when `chosen`) and a soft shadow, or the floating
+/// shadow over a map.
 #[component]
-pub fn ClCard(#[prop(optional)] float: bool, children: Children) -> impl IntoView {
-    view! { <div class=if float { "cl-card cl-card--float" } else { "cl-card" }>{children()}</div> }
+pub fn ClCard(
+    #[prop(optional)] float: bool,
+    #[prop(optional)] chosen: bool,
+    children: Children,
+) -> impl IntoView {
+    let mut class = String::from("cl-card");
+    if float {
+        class.push_str(" cl-card--float");
+    }
+    if chosen {
+        class.push_str(" cl-card--chosen");
+    }
+    view! { <div class=class>{children()}</div> }
 }
 
 /// What a [`Pill`] says: blue is normal, amber needs attention, green passes.
@@ -146,6 +161,12 @@ mod tests {
     }
 
     #[test]
+    fn a_chosen_card_has_the_chosen_class() {
+        let h = html(|| view! { <ClCard chosen=true>"x"</ClCard> }.into_any());
+        assert!(h.contains(r#"class="cl-card cl-card--chosen""#), "{h}");
+    }
+
+    #[test]
     fn a_pill_takes_its_tone_from_the_prop() {
         let h = html(|| view! { <Pill tone=Tone::Warn>"2 checks"</Pill> }.into_any());
         assert!(h.contains(r#"class="cl-pill cl-pill--warn""#), "{h}");
@@ -174,15 +195,57 @@ mod tests {
     }
 
     #[test]
+    fn a_danger_button_uses_the_danger_class() {
+        let h = html(|| {
+            view! { <ClButton kind=ClButtonKind::Danger>"Start over"</ClButton> }.into_any()
+        });
+        assert!(h.contains(r#"class="cl-btn cl-btn--danger""#), "{h}");
+    }
+
+    #[test]
+    fn the_danger_colours_meet_aa_in_both_themes() {
+        use forge_ui::testing::{Danger, assert_danger_meets_aa, contrast};
+        assert!(BRAND_CSS.contains("--danger: light-dark(#b8231a, #ff8073);"));
+        assert!(BRAND_CSS.contains("--danger-ink: light-dark(#ffffff, #1b2127);"));
+        // Land and panel; the danger text sits on the panel at rest, so it must reach 4.5:1 there too.
+        for (d, panel) in [
+            (
+                Danger {
+                    theme: "light",
+                    fill: "#b8231a",
+                    ink: "#ffffff",
+                    grounds: &["#e2e7ec", "#ffffff"],
+                },
+                "#ffffff",
+            ),
+            (
+                Danger {
+                    theme: "dark",
+                    fill: "#ff8073",
+                    ink: "#1b2127",
+                    grounds: &["#0f1317", "#1b2127"],
+                },
+                "#1b2127",
+            ),
+        ] {
+            assert_danger_meets_aa(&d, 1.0);
+            assert!(contrast(d.fill, panel) >= 4.5, "{}", d.theme);
+        }
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_tokens_and_components() {
         for needle in [
             "--land:",
             "--panel:",
             ".cl-btn",
+            ".cl-btn--danger",
+            "--danger:",
             ".cl-pill",
             ".cl-tabs",
             ".cl-field",
             ".cl-card",
+            ".cl-card--chosen",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }

@@ -1,9 +1,5 @@
-// Kiln brand: pick Brand > kiln. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
+// Kiln brand: pick Brand > kiln. Colours are in Kiln/Palette. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
 export default { title: 'Kiln/Brand' };
-
-const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
-
-export const Tokens = { render: () => sw(['bg', 'surface', 'surface-2', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text', 'stop-bg', 'stop-text']) };
 
 export const BarAndNav = {
   render: () => `
@@ -16,7 +12,7 @@ export const CardsAndFacts = {
   render: () => `
 <ul class="cards">
   <li class="card"><h3>CLM-106</h3><dl class="facts"><dt>State</dt><dd>In review</dd><dt>PR</dt><dd>#412</dd></dl><span class="chip">green</span></li>
-  <li class="card"><h3>CLM-112</h3><dl class="limits"><dt>Rounds</dt><dd>1 of 3</dd></dl><span class="chip">building</span></li>
+  <li class="card card--chosen" aria-current="true"><h3>CLM-112</h3><dl class="limits"><dt>Rounds</dt><dd>1 of 3</dd></dl><span class="chip">building</span></li>
 </ul>`,
 };
 

@@ -18,6 +18,8 @@
   --warn-text: #f0c869;
   --stop-bg: #2e1517;
   --stop-text: #ff9b9b;
+  --danger: #ff9b9b;
+  --danger-ink: #0b0e13;
   --target: 44px;
   --space-1: 4px;
   --space-2: 8px;
@@ -49,6 +51,8 @@
   --warn-text: #7a4e00;
   --stop-bg: #fde8e8;
   --stop-text: #9b1c1c;
+  --danger: #9b1c1c;
+  --danger-ink: #ffffff;
 }
 /* tokens:end */
 /* tokens:start */
@@ -68,6 +72,8 @@
   --warn-text: #7a4e00;
   --stop-bg: #fde8e8;
   --stop-text: #9b1c1c;
+  --danger: #9b1c1c;
+  --danger-ink: #ffffff;
   }
 }
 /* tokens:end */
@@ -187,10 +193,14 @@
   
   .card {
     background: var(--surface);
-    border: var(--hair) solid var(--accent);
+    border: var(--hair) solid var(--accent-2);
     border-radius: var(--radius);
     padding: var(--space-3);
     min-width: 0;
+  }
+
+  .card--chosen {
+    border-color: var(--accent);
   }
   
   .card h3 {

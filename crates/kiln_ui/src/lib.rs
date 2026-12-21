@@ -8,10 +8,10 @@ pub use forge_ui::*;
 /// `styles/brands/kiln.css`: Kiln's tokens (dark by default, light by `prefers-color-scheme` or `data-theme`) and its rules.
 pub const BRAND_CSS: &str = include_str!("../../../styles/brands/kiln.css");
 
-/// A live item: `surface`, an accent border.
+/// An item: `surface`, an `accent-2` border; a `chosen` item takes the full accent.
 #[component]
-pub fn KilnCard(children: Children) -> impl IntoView {
-    view! { <li class="card">{children()}</li> }
+pub fn KilnCard(#[prop(optional)] chosen: bool, children: Children) -> impl IntoView {
+    view! { <li class=if chosen { "card card--chosen" } else { "card" }>{children()}</li> }
 }
 
 /// A grid of [`KilnCard`]s.
@@ -151,6 +151,39 @@ mod tests {
             h.contains(r#"<ul class="cards"><li class="card">x</li></ul>"#),
             "{h}"
         );
+        let c = html(|| view! { <KilnCard chosen=true>"x"</KilnCard> }.into_any());
+        assert!(c.contains(r#"class="card card--chosen""#), "{c}");
+    }
+
+    #[test]
+    fn the_danger_colours_meet_aa_in_both_themes() {
+        use forge_ui::testing::{Danger, assert_danger_meets_aa};
+        for d in [
+            Danger {
+                theme: "dark",
+                fill: "#ff9b9b",
+                ink: "#0b0e13",
+                grounds: &["#0b0e13", "#121821"],
+            },
+            Danger {
+                theme: "light",
+                fill: "#9b1c1c",
+                ink: "#ffffff",
+                grounds: &["#f6f7f9", "#ffffff"],
+            },
+        ] {
+            assert!(
+                BRAND_CSS.contains(&format!("--danger: {};", d.fill)),
+                "{}",
+                d.theme
+            );
+            assert!(
+                BRAND_CSS.contains(&format!("--danger-ink: {};", d.ink)),
+                "{}",
+                d.theme
+            );
+            assert_danger_meets_aa(&d, 1.1);
+        }
     }
 
     #[test]
@@ -159,6 +192,7 @@ mod tests {
             "--accent: #8ccf4d",
             "--surface-2:",
             ".cards",
+            ".card--chosen",
             ".issue-link",
             ".notice",
             ".tap",

@@ -16,6 +16,9 @@
   --blue: #5aa2ff;
   --red: #ff5d5d;
   --green: #4cc38a;
+  /* Destructive controls (delete, discard): the brand's error colour, never the accent. danger-ink is text on it. */
+  --danger: #ff5d5d;
+  --danger-ink: #0b0e13;
   --orange-wash: rgb(255 138 61 / 0.14);
   --blue-wash: rgb(90 162 255 / 0.14);
   --red-wash: rgb(255 93 93 / 0.14);
@@ -42,6 +45,8 @@
   --blue: #1d5fd0;
   --red: #c0272d;
   --green: #17784a;
+  --danger: #c0272d;
+  --danger-ink: #ffffff;
   --orange-wash: rgb(194 65 12 / 0.12);
   --blue-wash: rgb(29 95 208 / 0.12);
   --red-wash: rgb(192 39 45 / 0.12);
@@ -59,6 +64,8 @@
   --muted: #a7a196;
   --accent: #ff6a2b;
   --accent-ink: #14110e;
+  --danger: #ff5d5d;
+  --danger-ink: #14110e;
 }
 :root[data-brand='shovelsup']:not([data-theme='dark']) {
   --bg: #f4f1ea;
@@ -69,6 +76,8 @@
   --muted: #676b6e;
   --accent: #f97316;
   --accent-ink: #1b1f22;
+  --danger: #c0272d;
+  --danger-ink: #ffffff;
 }
 
 body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; margin: 0; }
@@ -95,7 +104,13 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .btn--secondary { background: var(--accent-2); color: var(--text); border-color: transparent; }
 .btn--secondary:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
+/* A destructive action: the brand's error colour, never the accent. */
+.btn--danger { background: var(--danger); color: var(--danger-ink); }
+.btn--danger:hover { filter: brightness(1.1); }
+
+/* Every card has an accent-2 edge; a chosen card (.card--chosen) takes the full accent. */
+.card { background: var(--surface); border: 1px solid var(--accent-2); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
+.card--chosen { border-color: var(--accent); }
 .card h3 { margin: 0 0 0.5rem; }
 .card p { margin: 0 0 1rem; color: var(--muted); }
 
