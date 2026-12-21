@@ -40,6 +40,7 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 - Say the state in words every time; colour and chips only support it.
 - Green marks what is current or actionable, never success. A finished run is a plain chip; the accent never means pass or fail.
 - Times are exact (UTC with date) and in mono.
+- **Bilingual.** Alex confirmed Kiln will eventually ship in English and French (fr-CA), as Forge requires. Write every new string in both, and keep source names, issue keys and log text ("deploy-failed: 502") as they come.
 - No alarm theatre: a stop is shown clearly but without red banners or sirens.
 
 ## Anti-references
@@ -60,6 +61,5 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 
 - What will the coworkers' brand be called, and does it live in this repo as `brands/<name>/` with its own `DESIGN.md` and `PRODUCT.md`, or as a second theme of Kiln?
 - Will coworkers share one factory with you or run their own, and does sign-in need to become per-person?
-- Should it ship in French too? Forge requires EN/FR, and with coworkers using it that matters more.
 - Is it read-only, or does it act (approve, retry, hand back)? The Tap control and token form suggest some actions.
 - When GitLab is the source, should the UI say "merge request" there and "pull request" for GitHub, or one neutral word everywhere?
