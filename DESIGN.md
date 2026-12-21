@@ -8,7 +8,7 @@ colors:
   line: "#263040"
   text: "#e6eaf0"
   muted: "#9aa5b5"
-  accent: "#ff8a3d"
+  accent: "#cd7f32"
   accent-ink: "#0b0e13"
   accent-2: "color-mix(in srgb, {colors.accent} 14%, transparent)"
   orange: "#ff8a3d"
@@ -73,7 +73,7 @@ components:
 
 ## 1. Overview
 
-**Creative north star: "The Workshop at Night."** A calm dark bench with one warm glowing ember. Content sits on near-black surfaces separated by hairlines; the single orange accent marks what is interactive or important. Type is a mono voice for labels, navigation and metadata, and plain system sans for reading.
+**Creative north star: "The Workshop at Night."** A calm dark bench with one warm bronze glint. Content sits on near-black surfaces separated by hairlines; the single bronze accent marks what is interactive or important. Type is a mono voice for labels, navigation and metadata, and plain system sans for reading.
 
 This file is the **shared layer**. It defines the tokens and the common components every Forge app reuses. An app's own look lives in `brands/<app>/` and may override only what this document marks as brandable.
 
@@ -101,7 +101,7 @@ All values are the Forge brand. Apps override via their brand file.
 - **line** `#263040`: every border and divider except a card's edge (`accent-2`, or `accent` when chosen); 1px.
 - **text** `#e6eaf0`: primary text.
 - **muted** `#9aa5b5`: secondary text, meta.
-- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code, the 1px border of a chosen card. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons, and the 1px border of a card that is not chosen. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
+- **accent** `#cd7f32` (bronze): links, primary buttons, brand mark, inline code, the 1px border of a chosen card. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons, and the 1px border of a card that is not chosen. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
 
 Rules:
 - One accent per app. Never add a second accent hue.
@@ -113,12 +113,12 @@ Four hues, tuned to the same brightness as the accent so they sit evenly on `bg`
 
 | Token | Value | Meaning | Wash |
 |-------|-------|---------|------|
-| **orange** | `#ff8a3d` | Brand accent, warning | `orange-wash` |
+| **orange** | `#ff8a3d` | Warning | `orange-wash` |
 | **blue** | `#5aa2ff` | Info, selected | `blue-wash` |
 | **red** | `#ff5d5d` | Danger, error | `red-wash` |
 | **green** | `#4cc38a` | Success, passes | `green-wash` |
 
-`orange` always equals `accent` in core. A brand that changes `accent` keeps `orange` as the warning hue. Each hue must reach 4.5:1 on `bg` and `surface`; check any change.
+`orange` is the warning hue and is not the accent: the core accent is bronze, and a brand that changes `accent` keeps `orange` as the warning hue too. Each hue must reach 4.5:1 on `bg` and `surface`; check any change.
 Contrast is checked in CI (`just check`). Do not add a colour pair that fails it.
 
 ### Destructive actions
@@ -142,7 +142,8 @@ Every app supports both modes. Dark is the default and the Forge signature; ligh
 | **line** | `#263040` | `#d5dbe4` |
 | **text** | `#e6eaf0` | `#11161d` |
 | **muted** | `#9aa5b5` | `#4f5b6b` |
-| **accent** / **orange** | `#ff8a3d` | `#c2410c` |
+| **accent** | `#cd7f32` | `#8c5a2b` |
+| **orange** | `#ff8a3d` | `#c2410c` |
 | **accent-ink** | `#0b0e13` | `#ffffff` |
 | **blue** | `#5aa2ff` | `#1d5fd0` |
 | **red** | `#ff5d5d` | `#c0272d` |
@@ -230,7 +231,7 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 
 | App | Brand file | Character |
 |-----|------------|-----------|
-| Landovskis Forge site | this file | Dark by default, light supported; mono, orange |
+| Landovskis Forge site | this file | Dark by default, light supported; mono, bronze |
 | CityLoom | `brands/cityloom/DESIGN.md` | Light by default, dark supported; map-first, blue |
 | ShovelsUp | `brands/shovelsup/DESIGN.md` | Light warm paper by default, dark supported (proposed); civic records, orange `#F97316`; iOS, Android, web |
 | Kiln | `brands/kiln/DESIGN.md` | Dark by default, light follows the system; calm ops console, green `#8ccf4d` |

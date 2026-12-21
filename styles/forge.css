@@ -8,7 +8,8 @@
   --line: #263040;
   --text: #e6eaf0;
   --muted: #9aa5b5;
-  --accent: #ff8a3d;
+  /* Bronze. orange stays the warning hue, apart from the accent. */
+  --accent: #cd7f32;
   --accent-ink: #0b0e13;
   /* A lighter fill of the accent, mixed from it so a brand that changes accent gets a matching accent-2. */
   --accent-2: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -38,7 +39,7 @@
   --line: #d5dbe4;
   --text: #11161d;
   --muted: #4f5b6b;
-  --accent: #c2410c;
+  --accent: #8c5a2b;
   --accent-ink: #ffffff;
   --accent-2: color-mix(in srgb, var(--accent) 12%, transparent);
   --orange: #c2410c;
