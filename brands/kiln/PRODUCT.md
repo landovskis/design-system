@@ -13,7 +13,8 @@ The console of the software factory: what work is in flight, where each piece is
 
 ## Who it is for
 
-- **The operator of the factory, most likely Alex alone** *(guess)*. Sign-in is a single token field and the views read like a personal bench, not a team tool.
+- **Alex today, as the operator of the factory.** Sign-in is a single token field and the views read like a personal bench.
+- **Alex's coworkers later, under a different brand.** Alex confirmed that coworkers will eventually use Kiln with another brand on it. So this brief describes the product, and the green-on-dark look in `DESIGN.md` is this brand's skin, not the only one. Keep product decisions (what is shown, how states are worded, what needs a person) brand-neutral, and keep brand literals in the token block so a second brand can replace them.
 - **Someone checking in, not watching all day** *(guess)*. The freshness line ("Updated 2 minutes ago"), the Now page and the Waiting list suggest short visits to see what changed and what is blocked.
 - **Technical.** Issue keys, pull request numbers, CI, gates and runs are shown as they are, without translation.
 
@@ -48,6 +49,7 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 
 ## Design principles
 
+0. **Product first, brand second.** Every rule in this brief should still hold when Kiln wears the coworkers' brand.
 1. **Dense but calm.** Lots of facts per screen, one accent, hairlines, no shadows.
 2. **What needs a person comes first.**
 3. **Truth over freshness.** When a source is stale, say so and show the last answer.
@@ -55,7 +57,8 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 
 ## Open questions for Alex
 
-- Is Kiln used only by you, or will others (clients, collaborators) see it?
-- Should it ship in French too? Forge requires EN/FR, but a personal ops tool may be an exception.
+- What will the coworkers' brand be called, and does it live in this repo as `brands/<name>/` with its own `DESIGN.md` and `PRODUCT.md`, or as a second theme of Kiln?
+- Will coworkers share one factory with you or run their own, and does sign-in need to become per-person?
+- Should it ship in French too? Forge requires EN/FR, and with coworkers using it that matters more.
 - Is it read-only, or does it act (approve, retry, hand back)? The Tap control and token form suggest some actions.
 - Which tools does it read besides Linear and GitHub?
