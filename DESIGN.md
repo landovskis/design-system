@@ -187,7 +187,6 @@ An app brand may set its own display face for headlines; body and controls stay 
 
 Reusable across all apps. Class names are the contract; a brand restyles through tokens, not by renaming.
 
-- **Skip link** (`.skip-link`): first focusable element, appears on focus.
 - **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`; Leptos `SiteHeader`, `Brand`, `BrandMark`, `SiteNav`, `NavLink`, `LangSwitch`): one markup for every brand, `header.site-header > a.brand + nav.site-nav[aria-label] > a`, with `aria-current="page"` on the current page's link. Nav links are at least 44px high. The language switch is muted and last. A brand never renames these classes or adds its own header rules; it sets the header tokens on its `:root[data-brand]` block:
   - Bar: `--header-bg`, `--header-line`, `--header-line-width` (one or four widths), `--header-radius`, `--header-inset` (margin; 0 runs edge to edge), `--header-pad`, `--header-height`, `--header-shadow`, `--header-justify`, `--header-gap`.
   - Brand: `--brand-font`, `--brand-color`.

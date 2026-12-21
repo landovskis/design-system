@@ -4,7 +4,7 @@ Leptos 0.8 components of the design system, one crate per layer. They hold no wo
 
 | Crate | Holds | Stylesheet |
 |-------|-------|------------|
-| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SkipLink`, `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose` | `forge_ui::CSS` (`styles/forge.css`) |
+| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose` | `forge_ui::CSS` (`styles/forge.css`) |
 | `cityloom_ui` | `ClButton`, `ClCard`, `Pill`, `Tabs`/`Tab`, `ClField`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/cityloom.css`), `EDITOR_CSS` (`styles/brands/cityloom-editor.css`, for the editor pages) |
 | `shovelsup_ui` | `PermitCard`, `DecisionCard`, `StatusIndicator`, `CategoryChips`/`CategoryChip`, `SortToggles`/`SortToggle`, `ProjectTypeBadge`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/shovelsup.css`) |
 | `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Notice`, `Facts`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |

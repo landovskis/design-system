@@ -23,12 +23,6 @@ impl ButtonKind {
     }
 }
 
-/// The first focusable element of a page; it shows on focus and jumps to `target` (an id, with its `#`).
-#[component]
-pub fn SkipLink(#[prop(into)] target: String, children: Children) -> impl IntoView {
-    view! { <a class="skip-link" href=target>{children()}</a> }
-}
-
 /// The site header, the same markup in every brand: a `<header>` landmark holding a [`Brand`] and a [`SiteNav`]. Each
 /// brand styles it through the `--header-*`, `--brand-*` and `--nav-*` tokens of `forge.css`; set `data-brand` on the
 /// root and load the brand's stylesheet. Put the page's content in a `<main>` after it, so the page has header, nav and
@@ -173,15 +167,6 @@ mod tests {
         let h = html(|| view! { <Tags><Tag>"rust"</Tag></Tags> }.into_any());
         assert!(
             h.contains(r#"<ul class="tags"><li class="tag">rust</li></ul>"#),
-            "{h}"
-        );
-    }
-
-    #[test]
-    fn a_skip_link_points_at_its_target() {
-        let h = html(|| view! { <SkipLink target="#main">"Skip"</SkipLink> }.into_any());
-        assert!(
-            h.contains(r##"href="#main""##) && h.contains(r#"class="skip-link""#),
             "{h}"
         );
     }
@@ -396,7 +381,6 @@ mod tests {
             ".eyebrow",
             ".lede",
             ".prose",
-            ".skip-link",
             ".site-header",
             ".brand",
             ".brand__mark",
