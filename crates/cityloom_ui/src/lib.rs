@@ -319,6 +319,50 @@ mod tests {
     }
 
     #[test]
+    fn fields_and_notices_are_readable_in_both_themes() {
+        use forge_ui::testing::{Feedback, assert_feedback_shows, over};
+        for token in [
+            "--field-error: var(--warn);",
+            "--notice-warning-bg: var(--warn-wash);",
+            "--field-line: light-dark(#7f8a96, #6b7783);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
+        // The dark washes are see-through; they are measured over the panel.
+        let panel = "#1b2127";
+        let (info, warning) = (over("#8ab4ff", 0.16, panel), over("#f59e0b", 0.18, panel));
+        let error = over("#ff8073", 0.14, panel);
+        assert_feedback_shows(&Feedback {
+            theme: "cityloom dark",
+            grounds: &["#0f1317", panel],
+            hint: "#9aa6b2",
+            field_line: "#6b7783",
+            field_error: "#fcd34d",
+            danger: "#ff8073",
+            notices: &[
+                ("#e8edf2", &info),
+                ("#e8edf2", &warning),
+                ("#e8edf2", &error),
+            ],
+        });
+        let error = over("#b8231a", 0.14, "#ffffff");
+        // The field's edge is measured against the field's own fill, the panel.
+        assert_feedback_shows(&Feedback {
+            theme: "cityloom light",
+            grounds: &["#ffffff"],
+            hint: "#536070",
+            field_line: "#7f8a96",
+            field_error: "#92400e",
+            danger: "#b8231a",
+            notices: &[
+                ("#111827", "#e8effd"),
+                ("#111827", "#fef3c7"),
+                ("#111827", &error),
+            ],
+        });
+    }
+
+    #[test]
     fn the_stylesheet_sets_its_own_typography() {
         forge_ui::testing::assert_sets_typography(BRAND_CSS);
     }
