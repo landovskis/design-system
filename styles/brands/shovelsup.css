@@ -12,6 +12,29 @@
   --color-success: #276A4D;
   --font-sans: system-ui, -apple-system, sans-serif;
   --radius: 0.5rem;
+  /* Typography: native faces only (DESIGN.md: no custom typefaces), so mono is the system mono, not Forge's
+     JetBrains Mono. Civic-record voice: heavy, tightly set headlines and heavy, widely tracked caps labels. */
+  --sans: var(--font-sans);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+  --font-label: var(--font-sans);
+  --text-display: clamp(2.25rem, 5vw, 3.5rem); /* guess */
+  --text-title: clamp(1.6rem, 2.8vw, 2.5rem);  /* the permit card's h2 */
+  --text-lede: clamp(1.1rem, 2.4vw, 1.35rem);
+  --text-body: 1rem;
+  --text-control: 0.95rem;
+  --text-label: 0.75rem;                       /* the eyebrow */
+  --text-small: 0.7rem;                        /* badges */
+  --weight-display: 800;                       /* guess */
+  --weight-title: 700;
+  --weight-control: 700;                       /* guess */
+  --weight-label: 800;
+  --leading-display: 1.1;
+  --leading-body: 1.5;
+  --tracking-display: -0.045em;
+  --tracking-title: -0.045em;
+  --tracking-label: 0.15em;
+  --case-label: uppercase;
 }
 /* Dark: the proposed set in forge.css; ShovelsUp's own names follow it. */
 :root[data-brand='shovelsup'][data-theme='dark'] {

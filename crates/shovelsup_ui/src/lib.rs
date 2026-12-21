@@ -278,4 +278,9 @@ mod tests {
             assert!(BRAND_CSS.contains(token), "{token}");
         }
     }
+
+    #[test]
+    fn the_stylesheet_sets_its_own_typography() {
+        forge_ui::testing::assert_sets_typography(BRAND_CSS);
+    }
 }

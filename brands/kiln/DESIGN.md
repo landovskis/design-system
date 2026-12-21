@@ -130,6 +130,7 @@ Rules:
 - **Sans** (system stack, 1.5 line height): body and controls.
 - **Mono** (system monospace; Kiln does not self-host JetBrains Mono): the `.mono` class, the report block, issue keys, freshness line. Forge's core mono is JetBrains Mono; Kiln keeps the system mono to ship no font files.
 - Chips and meta text are 0.875rem; fields are 1rem.
+- Typography tokens (`styles/brands/kiln.css`): display and title in the sans, labels in mono caps at 0.875rem, body and controls 1rem at weight 400. Display, title and lede sizes are guesses (Kiln has no headline yet). System faces only, so a re-brand for coworkers changes these tokens and nothing else; system stacks carry French accents for fr-CA.
 
 ## 4. Layout
 

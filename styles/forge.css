@@ -30,6 +30,28 @@
   --touch: 44px;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Typography: each brand sets its own (brands/<app>/DESIGN.md). Families by role: --sans for body and controls,
+     --mono for code, --font-display for headlines, --font-label for eyebrows, tags and small keys. Every face must
+     carry French accents (Kiln goes bilingual); system stacks and JetBrains Mono do. */
+  --font-display: var(--sans);
+  --font-label: var(--mono);
+  --text-display: clamp(2rem, 5vw, 3rem);
+  --text-title: 1.5rem;
+  --text-lede: clamp(1.1rem, 2.4vw, 1.35rem);
+  --text-body: 1rem;
+  --text-control: 0.95rem;
+  --text-label: 0.8rem;
+  --text-small: 0.75rem;
+  --weight-display: 700;
+  --weight-title: 700;
+  --weight-control: 600;
+  --weight-label: 400;
+  --leading-display: 1.1;
+  --leading-body: 1.5;
+  --tracking-display: -0.01em;
+  --tracking-title: -0.01em;
+  --tracking-label: 0.08em;
+  --case-label: uppercase;
 }
 
 /* Forge light: complete set under the same names. */
@@ -87,7 +109,7 @@
   --danger-ink: #ffffff;
 }
 
-body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: var(--text-body); line-height: var(--leading-body); margin: 0; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
@@ -108,9 +130,9 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
   --header-shadow: none;
   --header-justify: space-between;     /* brand left, nav right; flex-start puts the nav just after the brand */
   --header-gap: 0.5rem 1.5rem;
-  --brand-font: var(--mono);
+  --brand-font: var(--font-label);
   --brand-color: var(--text);
-  --nav-font: var(--mono);
+  --nav-font: var(--font-label);
   --nav-size: 0.9rem;
   --nav-weight: 400;
   --nav-gap: 0 1.25rem;
@@ -137,7 +159,7 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .link-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 .link-list a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--muted); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius); font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius); font: var(--weight-control) var(--text-control) var(--sans); text-decoration: none; cursor: pointer; }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { filter: brightness(1.1); }
 .btn--secondary { background: var(--accent-2); color: var(--text); border-color: transparent; }
@@ -150,21 +172,26 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 /* Every card has an accent-2 edge; a chosen card (.card--chosen) takes the full accent. */
 .card { background: var(--surface); border: 1px solid var(--accent-2); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
 .card--chosen { border-color: var(--accent); }
-.card h3 { margin: 0 0 0.5rem; }
+.card h3 { margin: 0 0 0.5rem; font-family: var(--font-display); font-weight: var(--weight-title); }
 .card p { margin: 0 0 1rem; color: var(--muted); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
-.tag { font-family: var(--mono); font-size: 0.8rem; padding: 0.15rem 0.6rem; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); }
+.tag { font-family: var(--font-label); font-size: var(--text-label); padding: 0.15rem 0.6rem; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); }
 
 .window { max-width: 32rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .window__bar { display: flex; gap: 0.4rem; padding: 0.5rem 0.75rem; background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .window__bar span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--line); }
 .window__body { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
 
-.eyebrow { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 0.5rem; }
-.lede { color: var(--muted); font-size: clamp(1.1rem, 2.4vw, 1.35rem); max-width: 56ch; margin: 0; }
+.eyebrow { font-family: var(--font-label); font-size: var(--text-label); font-weight: var(--weight-label); text-transform: var(--case-label); letter-spacing: var(--tracking-label); color: var(--accent); margin: 0 0 0.5rem; }
+.lede { color: var(--muted); font-size: var(--text-lede); max-width: 56ch; margin: 0; }
 .prose { max-width: 68ch; padding: 3rem 0; }
 .prose h2 { margin-top: 2rem; }
+.prose :is(h1, h2, h3) { font-family: var(--font-display); }
 
-.swatch { display: inline-flex; flex-direction: column; gap: 0.25rem; margin: 0 0.75rem 0.75rem 0; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+/* Headline styles: the page's one display line, and a title (a place, a project, a card's subject). */
+.display { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+.title { margin: 0; font-family: var(--font-display); font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.2; letter-spacing: var(--tracking-title); }
+
+.swatch { display: inline-flex; flex-direction: column; gap: 0.25rem; margin: 0 0.75rem 0.75rem 0; font-family: var(--font-label); font-size: var(--text-small); color: var(--muted); }
 .swatch i { display: block; width: 6rem; height: 3rem; border: 1px solid var(--line); border-radius: var(--radius); }

@@ -82,6 +82,8 @@ Each platform uses its native system font stack. No custom typefaces.
 
 The logo wordmark uses Helvetica Neue — this is **display only**, not used in UI.
 
+Web typography tokens (`styles/brands/shovelsup.css`): every role in the system sans, mono is the system mono. Headlines are heavy and tight (-0.045em, from the permit card's title); labels are heavy, widely tracked caps (800, 0.75rem, 0.15em, from the eyebrow). Guessed: the display size and weight (800) and control weight (700).
+
 ## Cards
 
 Cards present one project, permit, decision, or compact group of related facts. They should feel like civic records: structured, direct, and slightly editorial rather than soft or decorative.

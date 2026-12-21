@@ -390,4 +390,9 @@ mod tests {
             assert!(crate::CSS.contains(class), "{class}");
         }
     }
+
+    #[test]
+    fn the_stylesheet_sets_its_own_typography() {
+        crate::testing::assert_sets_typography(crate::CSS);
+    }
 }

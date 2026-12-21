@@ -81,6 +81,30 @@
 }
 /* tokens:end */
 
+/* Typography, added by the design system (Kiln's theme.css names only the two families). Brand-neutral on purpose:
+   system faces only, so a re-brand changes these tokens and nothing else. Labels are mono caps, as Kiln's h2 and h4. */
+:root[data-brand='kiln'] {
+  --font-display: var(--font-sans);
+  --font-label: var(--font-mono);
+  --text-display: clamp(1.75rem, 4vw, 2.5rem); /* guess: Kiln has no display line yet */
+  --text-title: 1.25rem;                       /* guess */
+  --text-lede: 1.125rem;                       /* guess */
+  --text-body: 1rem;
+  --text-control: 1rem;
+  --text-label: 0.875rem;
+  --text-small: 0.875rem;
+  --weight-display: 700;
+  --weight-title: 700;
+  --weight-control: 400;                       /* .tap inherits body text */
+  --weight-label: 400;
+  --leading-display: 1.25;
+  --leading-body: 1.5;
+  --tracking-display: normal;
+  --tracking-title: normal;
+  --tracking-label: 0;
+  --case-label: uppercase;
+}
+
 :root[data-brand='kiln'] {
   /* The shared site header (forge.css), Kiln's way: edge to edge on surface with a bottom hairline, brand then nav,
      sans muted links with an 8px radius, the current page in text colour, bold, with an accent underline. */

@@ -139,6 +139,27 @@
   --muted: var(--ink-3);
   --radius: var(--r-card);
   --sans: var(--font);
+  /* Typography (DESIGN.md, Typography): one native family for every role, weight does the work. */
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font);
+  --font-label: var(--font);
+  --text-display: clamp(34px, 5vw, 56px);
+  --text-title: 24px;
+  --text-lede: 18px;
+  --text-body: 15px;
+  --text-control: 14px;
+  --text-label: 13px;
+  --text-small: 12px;
+  --weight-display: 700;
+  --weight-title: 700;
+  --weight-control: 600;
+  --weight-label: 600;
+  --leading-display: 1.04;
+  --leading-body: 1.45;
+  --tracking-display: -0.03em;
+  --tracking-title: -0.015em;
+  --tracking-label: 0;
+  --case-label: none;
   --blue: var(--accent);
   --blue-wash: var(--accent-wash);
   --orange: var(--warn);

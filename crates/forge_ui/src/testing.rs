@@ -131,3 +131,36 @@ pub fn assert_accents_show(themes: &[Accents]) {
     let short: Vec<String> = themes.iter().flat_map(accent_shortfalls).collect();
     assert!(short.is_empty(), "\n{}", short.join("\n"));
 }
+
+/// The typography tokens of `styles/forge.css`: the family of each role, then the size scale, weights, line heights,
+/// tracking and the label's case. Every brand sets all of them, so its type never falls back to Forge's.
+pub const TYPOGRAPHY_TOKENS: &[&str] = &[
+    "--font-display",
+    "--font-label",
+    "--text-display",
+    "--text-title",
+    "--text-lede",
+    "--text-body",
+    "--text-control",
+    "--text-label",
+    "--text-small",
+    "--weight-display",
+    "--weight-title",
+    "--weight-control",
+    "--weight-label",
+    "--leading-display",
+    "--leading-body",
+    "--tracking-display",
+    "--tracking-title",
+    "--tracking-label",
+    "--case-label",
+];
+
+/// Checks that a stylesheet sets every typography token, and that it names no web font: brands ship no font files,
+/// so every face is a system stack (which carries French accents, for the bilingual apps).
+pub fn assert_sets_typography(css: &str) {
+    for token in TYPOGRAPHY_TOKENS {
+        assert!(css.contains(&format!("{token}:")), "{token} is not set");
+    }
+    assert!(!css.contains("@font-face"), "a brand loads no web font");
+}

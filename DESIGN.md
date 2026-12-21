@@ -86,7 +86,7 @@ This file is the **shared layer**. It defines the tokens and the common componen
 
 Rules:
 - A brand file **extends** this one. It lists only the tokens it overrides plus app-only tokens; everything else is inherited.
-- **Brandable tokens:** `accent`, `accent-ink`, `bg`, `surface`, `surface-2`, `line`, `text`, `muted` (as a full set, light or dark), `danger` and `danger-ink` (light and dark), `rounded.base`, and the display face.
+- **Brandable tokens:** `accent`, `accent-ink`, `bg`, `surface`, `surface-2`, `line`, `text`, `muted` (as a full set, light or dark), `danger` and `danger-ink` (light and dark), `rounded.base`, and the typography tokens (section 4).
 - **Not brandable:** token names, the 44px touch target, contrast floors, the wrap and gutter, focus visibility, EN/FR parity, reduced-motion behaviour.
 - App-only tokens use an app prefix (for example `cl-` for CityLoom) so they never collide with core names.
 - A component used by two or more apps moves up into this file.
@@ -169,6 +169,8 @@ Rules:
 - Inline `code` is mono at 0.92em and uses the accent colour.
 
 An app brand may set its own display face for headlines; body and controls stay on the core roles.
+
+**Typography tokens.** Every brand sets its own type through these tokens in its stylesheet, and the shared components read only them (Storybook: `<Brand>/Typography`). Families by role: `--sans` (body, controls), `--mono` (code), `--font-display` (headlines), `--font-label` (eyebrows, tags, small keys; the header's `--brand-font` and `--nav-font` default to it). Scale: `--text-display`, `--text-title`, `--text-lede`, `--text-body`, `--text-control`, `--text-label`, `--text-small`. Weights: `--weight-display`, `--weight-title`, `--weight-control`, `--weight-label`. Line heights `--leading-display`, `--leading-body`; tracking `--tracking-display`, `--tracking-title`, `--tracking-label`; and `--case-label`. Utility classes `.display` and `.title` draw the two headline roles. Every face must carry French accents (Kiln goes bilingual). A test in each brand crate checks that the brand sets every token and loads no `@font-face`.
 
 ## 5. Layout
 

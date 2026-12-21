@@ -314,7 +314,7 @@ Every CSS variable of `web/app.css` is in `styles/brands/cityloom.css` (every pa
 - Drawing text uses the same stack: 13px/600 labels, 15px dimensions and marks, with a panel-coloured halo where it crosses linework.
 
 ### Named Rules
-**The Native Type Rule.** No web fonts and no second family. If a surface needs more voice, change weight or size, not face.
+**The Native Type Rule.** No web fonts and no second family. If a surface needs more voice, change weight or size, not face. In the design system the hierarchy above is CityLoom's typography tokens (`styles/brands/cityloom.css`): labels are the sans, not Forge's mono, and are not in caps.
 
 **The Legible Floor Rule.** Nothing smaller than 12px, and 12px only for pills and table-like cells. Body and controls are 14 to 16px so the interface reads on a phone and on a projector.
 
