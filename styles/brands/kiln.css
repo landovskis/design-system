@@ -94,24 +94,6 @@
     color: var(--muted);
   }
   
-  .skip {
-    position: absolute;
-    left: var(--space-2);
-    top: calc(-1 * var(--target) - var(--space-3));
-    min-height: var(--target);
-    display: inline-flex;
-    align-items: center;
-    padding: 0 var(--space-3);
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-radius: var(--radius);
-    z-index: 10;
-  }
-  
-  .skip:focus {
-    top: var(--space-2);
-  }
-  
   .bar {
     display: flex;
     flex-wrap: wrap;

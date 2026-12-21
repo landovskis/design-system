@@ -23,12 +23,6 @@ impl ButtonKind {
     }
 }
 
-/// The first focusable element of a page; it shows on focus and jumps to `target` (an id, with its `#`).
-#[component]
-pub fn SkipLink(#[prop(into)] target: String, children: Children) -> impl IntoView {
-    view! { <a class="skip-link" href=target>{children()}</a> }
-}
-
 /// A button, or a link that looks like one when `href` is given. 44px high, brand radius.
 #[component]
 pub fn Button(
@@ -123,15 +117,6 @@ mod tests {
         let h = html(|| view! { <Tags><Tag>"rust"</Tag></Tags> }.into_any());
         assert!(
             h.contains(r#"<ul class="tags"><li class="tag">rust</li></ul>"#),
-            "{h}"
-        );
-    }
-
-    #[test]
-    fn a_skip_link_points_at_its_target() {
-        let h = html(|| view! { <SkipLink target="#main">"Skip"</SkipLink> }.into_any());
-        assert!(
-            h.contains(r##"href="#main""##) && h.contains(r#"class="skip-link""#),
             "{h}"
         );
     }
@@ -283,7 +268,6 @@ mod tests {
             ".eyebrow",
             ".lede",
             ".prose",
-            ".skip-link",
         ] {
             assert!(crate::CSS.contains(class), "{class}");
         }
