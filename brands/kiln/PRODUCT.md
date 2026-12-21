@@ -25,11 +25,12 @@ The console of the software factory: what work is in flight, where each piece is
 - **Runs.** A loop run's end is a chip linked to the run with its time: finished (plain), waiting on a gate (warning pair) or stopped (stop pair).
 - **Pull requests and checks**, and a **report** of each pass in mono ("pass 14: 2 merged, 1 waiting").
 - **Notices** when a source is degraded, such as Linear being rate limited.
+- **Sources.** Today it reads Linear and GitHub. Alex confirmed it will eventually read GitLab and Jira too, so screens and copy should name things generically (issue, pull or merge request, check, source) and show which source a fact came from, rather than assume Linear or GitHub.
 - The issues it tracks are for the other Forge apps (keys like `CLM-` for CityLoom) *(guess)*.
 
 ## Why it exists *(guess)*
 
-Autonomous agents do most of the work; a person still needs to know, quickly and calmly, what is moving, what is stuck and where to step in. Kiln is that one place, instead of jumping between Linear, GitHub and CI.
+Autonomous agents do most of the work; a person still needs to know, quickly and calmly, what is moving, what is stuck and where to step in. Kiln is that one place, instead of jumping between the issue tracker, the code host and CI.
 
 ## Personality and tone
 
@@ -61,4 +62,4 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 - Will coworkers share one factory with you or run their own, and does sign-in need to become per-person?
 - Should it ship in French too? Forge requires EN/FR, and with coworkers using it that matters more.
 - Is it read-only, or does it act (approve, retry, hand back)? The Tap control and token form suggest some actions.
-- Which tools does it read besides Linear and GitHub?
+- When GitLab is the source, should the UI say "merge request" there and "pull request" for GitHub, or one neutral word everywhere?
