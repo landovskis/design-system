@@ -156,13 +156,13 @@ An app brand may set its own display face for headlines; body and controls stay 
 - **Wrap:** `min(100% - 2 * gutter, 72rem)`, centred. Gutter is `clamp(1rem, 4vw, 2rem)`.
 - **Sections:** `clamp(2.5rem, 7vw, 4.5rem)` vertical padding, separated by a 1px `line` top border.
 - **Rhythm:** use rem steps of 0.25, 0.5, 0.75, 1, 1.5, 2, 3.
-- **Header:** 1px bottom border; brand mark left, mono nav right, wraps on narrow screens.
+- **Header:** inset 0.5rem from the viewport edges, 1px `line` border all round, `0.5rem` radius; brand mark left, mono nav right, wraps on narrow screens.
 - **Reflow:** content must work at 320 CSS px without horizontal scroll.
 
 ## 6. Elevation and shape
 
 - Flat. No box shadows. Depth is a hairline `line` border plus a step from `surface` to `surface-2`.
-- One radius, `0.5rem`, for cards, buttons, tags, windows and inputs. Only a pill (`999px`) may differ, and only for status chips an app defines.
+- One radius, `0.5rem`, for the site header, cards, buttons, tags, windows and inputs. Only a pill (`999px`) may differ, and only for status chips an app defines.
 
 ## 7. Common components
 
