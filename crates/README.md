@@ -16,3 +16,23 @@ Set the brand and theme on the root element (`data-brand="kiln" data-theme="dark
 `cargo test --workspace` draws each component to HTML on the host and checks the markup and that its stylesheet holds the classes it uses.
 
 The site header is one component for every brand: `forge_ui::SiteHeader` and its parts. A brand styles it through the header tokens it sets in its stylesheet (`DESIGN.md`, section 7), never with header rules of its own.
+
+## Use a release in an app
+
+The crates are not on a registry: GitHub Packages does not host Rust crates. Each merge to `main` is tagged and has a [GitHub release](https://github.com/landovskis/design-system/releases) with notes instead, and an app pins the tag:
+
+```toml
+[dependencies]
+kiln_ui = { git = "https://github.com/landovskis/design-system", tag = "v0.2.0" }
+```
+
+To upgrade, change the tag, run `cargo check`, and commit `Cargo.toml` and `Cargo.lock` together. An app that uses more than one of the crates must give them all the same tag, or Cargo builds a separate copy of `forge_ui` for each.
+
+## Raise the version in each pull request
+
+All crates share the one version in the root `Cargo.toml` (`[workspace.package]`). Every pull request raises it, and CI fails one that does not:
+
+1. Set the new version. Before 1.0, raise the minor number (`0.2.0` to `0.3.0`) when an app has to change something to upgrade, such as a renamed prop, class or token. Otherwise raise the patch number (`0.2.0` to `0.2.1`).
+2. Run `cargo update --workspace` to write it to `Cargo.lock`, and commit both files.
+
+When the pull request merges and the tests pass on `main`, CI tags the merge commit `v<version>` and creates the release. If another pull request took the same version first, merge `main` and raise the version again: a version that is already tagged is not released twice.

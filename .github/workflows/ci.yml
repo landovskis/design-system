@@ -5,14 +5,29 @@ on:
   push:
     branches: [main]
 
+# A new push to a pull request replaces its older run. Each merge to main keeps
+# its own run, so that none of them loses its release.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  version:
+    name: Version bump
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # The base branch as it is now, so a re-run sees a version that another
+      # pull request has taken since.
+      - run: git fetch --no-tags --depth=1 origin "$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - run: scripts/check-version-bump.sh FETCH_HEAD
+
   test:
     name: cargo test
     runs-on: ubuntu-latest
@@ -33,3 +48,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build-storybook
+
+  release:
+    name: Tag and release
+    if: github.event_name == 'push'
+    needs: [test, storybook]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tag the merge commit and create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(scripts/crate-version.sh <Cargo.toml)"
+          git fetch --tags --depth=1 origin
+          if tagged=$(git rev-parse --verify --quiet "refs/tags/$tag^{commit}"); then
+            if [ "$tagged" != "$GITHUB_SHA" ]; then
+              echo "::error::$tag is already released from $tagged. Raise the version in a new pull request to release this commit."
+              exit 1
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag is already released from this commit."
+              exit 0
+            fi
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes
