@@ -34,9 +34,6 @@ typography:
   nav:
     fontFamily: "'JetBrains Mono', ui-monospace, monospace"
     fontSize: "0.9rem"
-  footer:
-    fontFamily: "'JetBrains Mono', ui-monospace, monospace"
-    fontSize: "0.85rem"
 rounded:
   base: "0.5rem"
 spacing:
@@ -91,11 +88,11 @@ Rules:
 All values are the Forge brand. Apps override via their brand file.
 
 - **bg** `#0b0e13`: page background.
-- **surface** `#11161d`: cards, header, footer panels.
+- **surface** `#11161d`: cards and header panels.
 - **surface-2** `#171d26`: raised or nested surfaces, tags, window chrome.
 - **line** `#263040`: every border and divider; 1px.
 - **text** `#e6eaf0`: primary text.
-- **muted** `#9aa5b5`: secondary text, meta, footer.
+- **muted** `#9aa5b5`: secondary text, meta.
 - **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill.
 
 Rules:
@@ -144,7 +141,7 @@ Rules:
 
 ## 4. Typography
 
-- **Mono** (JetBrains Mono 400 and 700, self-hosted woff2, `font-display: swap`): brand mark, navigation, eyebrows, tags, footer, code.
+- **Mono** (JetBrains Mono 400 and 700, self-hosted woff2, `font-display: swap`): brand mark, navigation, eyebrows, tags, code.
 - **Sans** (system stack): headings and body. No web font for sans.
 - **Lede:** muted, `clamp(1.1rem, 2.4vw, 1.35rem)`, max 56ch.
 - **Body paragraphs:** max 68ch.
@@ -159,7 +156,6 @@ An app brand may set its own display face for headlines; body and controls stay 
 - **Sections:** `clamp(2.5rem, 7vw, 4.5rem)` vertical padding, separated by a 1px `line` top border.
 - **Rhythm:** use rem steps of 0.25, 0.5, 0.75, 1, 1.5, 2, 3.
 - **Header:** 1px bottom border; brand mark left, mono nav right, wraps on narrow screens.
-- **Footer:** 1px top border, muted mono text, 5rem top margin.
 - **Reflow:** content must work at 320 CSS px without horizontal scroll.
 
 ## 6. Elevation and shape
@@ -173,7 +169,6 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 
 - **Skip link** (`.skip-link`): first focusable element, appears on focus.
 - **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`): nav links are mono 0.9rem, min height 44px. The language switch is muted and always present (EN and FR).
-- **Site footer** (`.site-footer`): muted mono, link list, 44px link targets.
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
