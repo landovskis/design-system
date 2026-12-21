@@ -8,6 +8,9 @@ pub enum ButtonKind {
     Primary,
     /// Transparent, `line` border; the border turns accent on hover.
     Secondary,
+    /// For an action that destroys or discards (delete, remove, start over): the brand's error colour (`danger`
+    /// fill, `danger-ink` text), never the accent.
+    Danger,
 }
 
 impl ButtonKind {
@@ -15,6 +18,7 @@ impl ButtonKind {
         match self {
             Self::Primary => "btn btn--primary",
             Self::Secondary => "btn btn--secondary",
+            Self::Danger => "btn btn--danger",
         }
     }
 }
@@ -143,9 +147,71 @@ mod tests {
     }
 
     #[test]
+    fn a_danger_button_uses_the_danger_class() {
+        let h = html(|| view! { <Button kind=ButtonKind::Danger>"Delete"</Button> }.into_any());
+        assert!(h.contains(r#"class="btn btn--danger""#), "{h}");
+    }
+
+    #[test]
+    fn the_danger_button_never_uses_the_accent() {
+        let rules: Vec<&str> = crate::CSS
+            .lines()
+            .filter(|l| l.starts_with(".btn--danger"))
+            .collect();
+        assert!(!rules.is_empty());
+        for rule in rules {
+            assert!(!rule.contains("accent"), "{rule}");
+        }
+    }
+
+    #[test]
+    fn the_danger_colours_meet_aa_in_every_theme() {
+        use crate::testing::{Danger, assert_danger_meets_aa};
+        for d in [
+            Danger {
+                theme: "forge dark",
+                fill: "#ff5d5d",
+                ink: "#0b0e13",
+                grounds: &["#0b0e13", "#11161d"],
+            },
+            Danger {
+                theme: "forge light",
+                fill: "#c0272d",
+                ink: "#ffffff",
+                grounds: &["#f6f7f9", "#ffffff"],
+            },
+            Danger {
+                theme: "shovelsup dark",
+                fill: "#ff5d5d",
+                ink: "#14110e",
+                grounds: &["#14110e", "#1d1914"],
+            },
+            Danger {
+                theme: "shovelsup light",
+                fill: "#c0272d",
+                ink: "#ffffff",
+                grounds: &["#f4f1ea", "#ffffff"],
+            },
+        ] {
+            assert!(
+                crate::CSS.contains(&format!("--danger: {};", d.fill)),
+                "{}",
+                d.theme
+            );
+            assert!(
+                crate::CSS.contains(&format!("--danger-ink: {};", d.ink)),
+                "{}",
+                d.theme
+            );
+            assert_danger_meets_aa(&d, 1.1);
+        }
+    }
+
+    #[test]
     fn the_stylesheet_holds_the_components_classes() {
         for class in [
             ".btn--primary",
+            ".btn--danger",
             ".card",
             ".tag",
             ".window__bar",

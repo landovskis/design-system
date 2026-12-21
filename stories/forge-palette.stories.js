@@ -9,3 +9,4 @@ export const Meaning = {
   render: () => `<div>${sw(['orange', 'blue', 'red', 'green'])}</div>
 <div>${sw(['orange-wash', 'blue-wash', 'red-wash', 'green-wash'])}</div>`,
 };
+export const Destructive = { render: () => sw(['danger', 'danger-ink']) };

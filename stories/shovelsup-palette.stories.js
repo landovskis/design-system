@@ -8,3 +8,4 @@ export const BrandColours = {
   render: () => sw(['color-bg', 'color-surface', 'color-map', 'color-line', 'color-text', 'color-text-muted', 'color-primary', 'color-success']),
 };
 export const ForgeTokens = { render: () => sw(['bg', 'surface', 'surface-2', 'line', 'text', 'muted', 'accent', 'accent-ink', 'accent-2']) };
+export const Destructive = { render: () => sw(['danger', 'danger-ink']) };

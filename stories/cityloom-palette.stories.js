@@ -7,7 +7,7 @@ const names = (prefix, list) => list.map((n) => `${prefix}${n}`);
 
 export const Surfaces = { render: () => sw(['land', 'panel', 'ink', 'ink-2', 'ink-3', 'rule', 'fill', 'field-line']) };
 export const Meaning = {
-  render: () => sw(['accent', 'accent-wash', 'warn', 'warn-wash', 'warn-line', 'ok', 'ok-wash', 'danger', 'map-ok', 'map-changed', 'map-bad', 'map-conflict']),
+  render: () => sw(['accent', 'accent-wash', 'warn', 'warn-wash', 'warn-line', 'ok', 'ok-wash', 'danger', 'danger-ink', 'map-ok', 'map-changed', 'map-bad', 'map-conflict']),
 };
 export const DrawingTints = {
   render: () => sw(['casing', 'road', ...names('k-', ['sidewalk', 'planting', 'bike', 'travel', 'bus', 'parking', 'median', 'loading', 'shoulder', 'bikerack', 'bikeshare', 'pole', 'busshelter', 'busstation', 'bench', 'terrace', 'buffer', 'streetlamp']), 'sky', 's-tree', 's-car', 's-bus', 's-van', 's-coat-0', 's-coat-1']),

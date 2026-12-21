@@ -8,7 +8,7 @@ export const Shadows = {
 export const Buttons = {
   render: () => `<p style="display:flex;gap:.75rem;flex-wrap:wrap"><button class="cl-btn">Default</button>
 <button class="cl-btn cl-btn--quiet">Quiet</button><button class="cl-btn cl-btn--quiet" aria-expanded="true">Quiet, open</button>
-<button class="cl-btn cl-btn--add">Add a piece</button><button class="cl-btn" disabled>Disabled</button></p>`,
+<button class="cl-btn cl-btn--add">Add a piece</button><button class="cl-btn cl-btn--danger">Start over</button><button class="cl-btn" disabled>Disabled</button></p>`,
 };
 export const PillsTabsFields = {
   render: () => `<p><span class="cl-pill">Normal</span> <span class="cl-pill cl-pill--warn">Needs attention</span> <span class="cl-pill cl-pill--ok">Passes</span></p>

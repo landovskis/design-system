@@ -4,7 +4,7 @@
 //! The stylesheet is [`CSS`] (`styles/forge.css`); a brand crate adds its own on top.
 
 mod components;
-#[cfg(feature = "testing")]
+#[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
 pub use components::*;
