@@ -28,6 +28,10 @@ colors:
   kiln-stop-text: "#ff9b9b"
   light-kiln-stop-bg: "#fde8e8"
   light-kiln-stop-text: "#9b1c1c"
+  danger: "#ff9b9b"
+  danger-ink: "#0b0e13"
+  light-danger: "#9b1c1c"
+  light-danger-ink: "#ffffff"
 typography:
   sans:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -112,10 +116,13 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 | **kiln-warn-text** | `#f0c869` | `#7a4e00` | Warning and notice text |
 | **kiln-stop-bg** | `#2e1517` | `#fde8e8` | Fill of a run that stopped (failed, refused, handed back) |
 | **kiln-stop-text** | `#ff9b9b` | `#9b1c1c` | Text of a run that stopped (8.4:1 dark, 6.9:1 light) |
+| **danger** | `#ff9b9b` | `#9b1c1c` | Kiln's error colour: the fill of a destructive button (`.btn--danger`); the stop pair's red |
+| **danger-ink** | `#0b0e13` | `#ffffff` | Text on a `danger` fill (9.6:1 dark, 8.2:1 light) |
 
 Rules:
 - Dark is the default; the light set applies under `prefers-color-scheme: light`. In Forge terms this is the same as `data-theme`: Kiln follows the system unless a user choice overrides it.
 - One accent. The warning pair and the stop pair are the only other colours: the warning pair for notices and runs that wait, the stop pair for runs that stopped; never decoration, and never the only sign of a state (the words say it too).
+- A destructive action (delete, discard, cancel a run) uses the Forge danger button: `danger` fill, never the accent. `danger` is the stop pair's red, so Kiln keeps one red. It is not in Kiln's `theme.css` yet; the design system adds it. A re-brand sets `danger` and `danger-ink` with the rest of its colour set.
 - `surface-2` is not in Kiln's `theme.css`; the design system adds it as one step above `surface` (dark) or below it (light) so shared Forge components (tag, window bar) work. Kiln itself does not use it yet.
 
 ## 3. Typography
