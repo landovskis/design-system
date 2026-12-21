@@ -26,6 +26,9 @@
   --warn-line: #f59e0b;
   --ok: light-dark(#166534, #86efac);
   --ok-wash: light-dark(#dcfce7, rgb(34 197 94 / 0.16));
+  /* Destructive controls (delete, start over): red text at rest, a red fill with panel-coloured text on hover. */
+  --danger: light-dark(#b8231a, #ff8073);
+  --danger-ink: light-dark(#ffffff, #1b2127);
   /* The map's place colours, the same in both themes: src/map/vm/style.rs paints them in
      MapLibre, where a CSS variable cannot reach, so the key repeats them here. */
   --map-ok: #4b6b8a;
@@ -154,6 +157,8 @@
 .cl-btn--quiet[aria-expanded='true'] { background: var(--accent-wash); color: var(--accent); }
 .cl-btn--add { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); padding: 0 18px; }
 .cl-btn--add:hover:not(:disabled) { background: var(--accent); filter: brightness(0.94); }
+.cl-btn--danger { color: var(--danger); }
+.cl-btn--danger:hover:not(:disabled) { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
 .cl-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 12px/1.45 var(--font); background: var(--accent-wash); color: var(--accent); }
 .cl-pill--warn { background: var(--warn-wash); color: var(--warn); }
 .cl-pill--ok { background: var(--ok-wash); color: var(--ok); }

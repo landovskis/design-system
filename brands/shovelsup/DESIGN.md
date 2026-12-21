@@ -11,6 +11,8 @@ colors:
   accent: "#F97316"
   su-map: "#E8E3D9"
   su-success: "#276A4D"
+  danger: "#C0272D"
+  danger-ink: "#FFFFFF"
 rounded:
   base: "0.5rem"
 ---
@@ -32,6 +34,7 @@ Two brand colors, sourced from `logo.svg` and the Android theme, plus the design
 | Brand Primary | `#F97316` | Primary actions, links, highlights |
 | Foreground Primary | `#1B1F22` | Body text, headings |
 | Surface 2 | `#EBE7DD` (dark, proposed: `#27221B`) | Raised or nested step: tags, window chrome. A design-system token; not in ShovelsUp's own code |
+| Danger | `#C0272D`, text on it `#FFFFFF` (dark, proposed: `#FF5D5D`, text `#14110E`) | Destructive actions (delete, withdraw): the Forge `danger` button, never Brand Primary. Forge's light red, 5.2:1 on the paper; ShovelsUp's own code has no error colour yet |
 
 ### iOS
 
