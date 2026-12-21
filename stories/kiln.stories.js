@@ -1,5 +1,9 @@
 // Kiln brand: pick Brand > kiln. Colours are in Kiln/Palette. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
+import { kilnHeader } from './site-header.js';
 export default { title: 'Kiln/Brand' };
+
+// The shared site header, in this brand's styling (Forge/Site header shows every brand side by side).
+export const SiteHeader = { globals: { brand: 'kiln' }, parameters: { layout: 'fullscreen' }, render: kilnHeader };
 
 export const HeaderAndNotice = {
   render: () => `
