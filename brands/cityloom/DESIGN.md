@@ -235,7 +235,7 @@ components:
     height: "36px"
 ---
 
-> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the brandable tokens (the full colour set, `rounded.base`, display type) and defines CityLoom-only tokens (map tints `k-*`, scene colours `s-*`, panels, search). Anything not listed here is inherited from Forge core: touch targets, accessibility floor, EN/FR parity, wrap and gutter, and the common components (button, card, tag, header, footer). In Forge terms, CityLoom's `panel` is `surface`, `ink` is `text`, `ink-2`/`ink-3` are `muted`, `rule` is `line`, `fill` is `surface-2` and `accent` is `accent`.
+> **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the brandable tokens (the full colour set, `rounded.base`, display type) and defines CityLoom-only tokens (map tints `k-*`, scene colours `s-*`, panels, search). Anything not listed here is inherited from Forge core: touch targets, accessibility floor, EN/FR parity, wrap and gutter, and the common components (button, card, tag, header). In Forge terms, CityLoom's `panel` is `surface`, `ink` is `text`, `ink-2`/`ink-3` are `muted`, `rule` is `line`, `fill` is `surface-2` and `accent` is `accent`.
 
 # Design System: CityLoom
 
