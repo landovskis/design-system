@@ -10,6 +10,8 @@
   --muted: #9aa5b5;
   --accent: #ff8a3d;
   --accent-ink: #0b0e13;
+  /* A lighter fill of the accent, mixed from it so a brand that changes accent gets a matching accent-2. */
+  --accent-2: color-mix(in srgb, var(--accent) 14%, transparent);
   --orange: #ff8a3d;
   --blue: #5aa2ff;
   --red: #ff5d5d;
@@ -35,6 +37,7 @@
   --muted: #4f5b6b;
   --accent: #c2410c;
   --accent-ink: #ffffff;
+  --accent-2: color-mix(in srgb, var(--accent) 12%, transparent);
   --orange: #c2410c;
   --blue: #1d5fd0;
   --red: #c0272d;
@@ -85,15 +88,14 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .site-nav a:hover { color: var(--accent); }
 .lang-switch { color: var(--muted); }
 
-.site-footer { padding: 1rem; background: var(--surface); border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
 .link-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 .link-list a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--muted); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius); font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { filter: brightness(1.1); }
-.btn--secondary { background: transparent; color: var(--text); border-color: var(--line); }
-.btn--secondary:hover { border-color: var(--accent); }
+.btn--secondary { background: var(--accent-2); color: var(--text); border-color: transparent; }
+.btn--secondary:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; max-width: 28rem; }
 .card h3 { margin: 0 0 0.5rem; }

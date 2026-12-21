@@ -15,14 +15,6 @@ export const SiteHeader = {
 </header>`,
 };
 
-export const SiteFooter = {
-  render: () => `
-<footer class="site-footer">
-  <ul class="link-list"><li><a href="#">Privacy</a></li><li><a href="#">Source</a></li><li><a href="#">Contact</a></li></ul>
-  <p>© Landovskis Forge</p>
-</footer>`,
-};
-
 export const Buttons = {
   render: () => `
 <p style="display:flex;gap:1rem;flex-wrap:wrap">

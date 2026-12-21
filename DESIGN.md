@@ -10,6 +10,7 @@ colors:
   muted: "#9aa5b5"
   accent: "#ff8a3d"
   accent-ink: "#0b0e13"
+  accent-2: "color-mix(in srgb, {colors.accent} 14%, transparent)"
   orange: "#ff8a3d"
   blue: "#5aa2ff"
   red: "#ff5d5d"
@@ -34,9 +35,6 @@ typography:
   nav:
     fontFamily: "'JetBrains Mono', ui-monospace, monospace"
     fontSize: "0.9rem"
-  footer:
-    fontFamily: "'JetBrains Mono', ui-monospace, monospace"
-    fontSize: "0.85rem"
 rounded:
   base: "0.5rem"
 spacing:
@@ -54,7 +52,7 @@ components:
     rounded: "{rounded.base}"
     height: "44px"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.accent-2}"
     textColor: "{colors.text}"
     rounded: "{rounded.base}"
     height: "44px"
@@ -91,12 +89,12 @@ Rules:
 All values are the Forge brand. Apps override via their brand file.
 
 - **bg** `#0b0e13`: page background.
-- **surface** `#11161d`: cards, header, footer panels.
+- **surface** `#11161d`: cards and header panels.
 - **surface-2** `#171d26`: raised or nested surfaces, tags, window chrome.
 - **line** `#263040`: every border and divider; 1px.
 - **text** `#e6eaf0`: primary text.
-- **muted** `#9aa5b5`: secondary text, meta, footer.
-- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill.
+- **muted** `#9aa5b5`: secondary text, meta.
+- **accent** `#ff8a3d`: links, primary buttons, brand mark, inline code. **accent-ink** `#0b0e13` is text on an accent fill. **accent-2** is the accent mixed at 14% (12% in light) over whatever is behind it: the lighter accent fill used by secondary buttons. It is derived from `accent`, so a brand that overrides `accent` gets a matching `accent-2` without listing it.
 
 Rules:
 - One accent per app. Never add a second accent hue.
@@ -144,7 +142,7 @@ Rules:
 
 ## 4. Typography
 
-- **Mono** (JetBrains Mono 400 and 700, self-hosted woff2, `font-display: swap`): brand mark, navigation, eyebrows, tags, footer, code.
+- **Mono** (JetBrains Mono 400 and 700, self-hosted woff2, `font-display: swap`): brand mark, navigation, eyebrows, tags, code.
 - **Sans** (system stack): headings and body. No web font for sans.
 - **Lede:** muted, `clamp(1.1rem, 2.4vw, 1.35rem)`, max 56ch.
 - **Body paragraphs:** max 68ch.
@@ -159,7 +157,6 @@ An app brand may set its own display face for headlines; body and controls stay 
 - **Sections:** `clamp(2.5rem, 7vw, 4.5rem)` vertical padding, separated by a 1px `line` top border.
 - **Rhythm:** use rem steps of 0.25, 0.5, 0.75, 1, 1.5, 2, 3.
 - **Header:** inset 0.5rem from the viewport edges, 1px `line` border all round, `0.5rem` radius; brand mark left, mono nav right, wraps on narrow screens.
-- **Footer:** 1px top border, muted mono text, 5rem top margin.
 - **Reflow:** content must work at 320 CSS px without horizontal scroll.
 
 ## 6. Elevation and shape
@@ -173,11 +170,10 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 
 - **Skip link** (`.skip-link`): first focusable element, appears on focus.
 - **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`): nav links are mono 0.9rem, min height 44px. The language switch is muted and always present (EN and FR).
-- **Site footer** (`.site-footer`): muted mono, link list, 44px link targets.
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.
-  - Secondary: transparent, `line` border, `text` colour; hover raises border to accent.
+  - Secondary: `accent-2` fill (a lighter fill of the accent), no border, `text` colour; hover deepens it to 24% accent.
 - **Card** (`.card`): `surface`, 1px `line`, 0.5rem radius, 1rem to 1.5rem padding.
 - **Tag** (`.tag`, `.tags`): mono, small, `surface-2`, muted text, 1px line.
 - **Window** (`.window`): a framed screenshot with a `surface-2` bar; images keep an `alt` and their intrinsic ratio.
