@@ -242,4 +242,22 @@ mod tests {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }
     }
+
+    #[test]
+    fn the_header_is_the_shared_site_header_restyled_by_tokens() {
+        // Kiln's own bar classes are gone: the app uses Forge's .site-header and .site-nav.
+        for gone in [".bar {", ".nav {", ".nav-link", ".brand {"] {
+            assert!(!BRAND_CSS.contains(gone), "{gone}");
+        }
+        for token in [
+            "--header-line-width: 0 0 var(--hair);",
+            "--header-inset: 0;",
+            "--header-justify: flex-start;",
+            "--nav-link: var(--muted);",
+            "--nav-current: var(--text);",
+            "--nav-current-edge: var(--accent);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
+    }
 }

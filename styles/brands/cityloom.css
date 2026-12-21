@@ -148,6 +148,33 @@
   --red: var(--danger);
 }
 
+/* The shared site header (forge.css), CityLoom's way: the bar of app.css, a white Float card 64px tall, 16px in from the
+   edges, no border; links in the label type, the current page in the accent wash (DESIGN.md, Layout). The app still
+   places the bar itself (position: fixed, and data-covers on the map). */
+:root[data-brand='cityloom'] {
+  --header-bg: var(--panel);
+  --header-line-width: 0;
+  --header-radius: var(--r-card);
+  --header-inset: var(--pad);
+  --header-pad: 0 12px;
+  --header-height: var(--bar-h);
+  --header-shadow: var(--shadow);
+  --header-gap: 8px 12px;
+  --brand-font: var(--font);
+  --nav-font: var(--font);
+  --nav-size: 14px;
+  --nav-weight: 600;
+  --nav-gap: 4px;
+  --nav-link-pad: 0 14px;
+  --nav-link-radius: var(--r-ctl);
+  --nav-link: var(--ink-2);
+  --nav-link-hover: var(--ink);
+  --nav-link-hover-bg: var(--fill);
+  --nav-current: var(--accent);
+  --nav-current-bg: var(--accent-wash);
+  --nav-current-weight: 600;
+}
+
 /* Components (class names prefixed cl-; values from app.css) */
 .cl-card { background: var(--panel); color: var(--ink); border: 1px solid var(--accent-2); border-radius: var(--r-card); box-shadow: var(--shadow-soft); padding: 18px 20px; max-width: 28rem; }
 .cl-card--float { box-shadow: var(--shadow); }

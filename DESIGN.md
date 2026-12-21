@@ -175,7 +175,7 @@ An app brand may set its own display face for headlines; body and controls stay 
 - **Wrap:** `min(100% - 2 * gutter, 72rem)`, centred. Gutter is `clamp(1rem, 4vw, 2rem)`.
 - **Sections:** `clamp(2.5rem, 7vw, 4.5rem)` vertical padding, separated by a 1px `line` top border.
 - **Rhythm:** use rem steps of 0.25, 0.5, 0.75, 1, 1.5, 2, 3.
-- **Header:** inset 0.5rem from the viewport edges, 1px `line` border all round, `0.5rem` radius; brand mark left, mono nav right, wraps on narrow screens.
+- **Header:** inset 0.5rem from the viewport edges, 1px `line` border all round, `0.5rem` radius; brand mark left, mono nav right, wraps on narrow screens. Other brands change this only through the header tokens (section 7).
 - **Reflow:** content must work at 320 CSS px without horizontal scroll.
 
 ## 6. Elevation and shape
@@ -188,7 +188,12 @@ An app brand may set its own display face for headlines; body and controls stay 
 Reusable across all apps. Class names are the contract; a brand restyles through tokens, not by renaming.
 
 - **Skip link** (`.skip-link`): first focusable element, appears on focus.
-- **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`): nav links are mono 0.9rem, min height 44px. The language switch is muted and always present (EN and FR).
+- **Site header** (`.site-header`, `.brand`, `.brand__mark`, `.site-nav`, `.lang-switch`; Leptos `SiteHeader`, `Brand`, `BrandMark`, `SiteNav`, `NavLink`, `LangSwitch`): one markup for every brand, `header.site-header > a.brand + nav.site-nav[aria-label] > a`, with `aria-current="page"` on the current page's link. Nav links are at least 44px high. The language switch is muted and last. A brand never renames these classes or adds its own header rules; it sets the header tokens on its `:root[data-brand]` block:
+  - Bar: `--header-bg`, `--header-line`, `--header-line-width` (one or four widths), `--header-radius`, `--header-inset` (margin; 0 runs edge to edge), `--header-pad`, `--header-height`, `--header-shadow`, `--header-justify`, `--header-gap`.
+  - Brand: `--brand-font`, `--brand-color`.
+  - Nav: `--nav-font`, `--nav-size`, `--nav-weight`, `--nav-gap`, `--nav-link-pad`, `--nav-link-radius`, `--nav-link`, `--nav-link-hover`, `--nav-link-hover-bg`, `--nav-current`, `--nav-current-bg`, `--nav-current-weight`, `--nav-current-edge` (a 2px underline).
+  - Forge's values: a rounded `surface` bar inset 0.5rem with a 1px `line` border, mono 0.9rem nav in `text`, accent on hover, the current page in the accent and bold. CityLoom: a 64px white Float bar 16px in, no border, label-type links, the current page in the accent wash. ShovelsUp: Forge's bar in the UI sans with an accent underline on the current page (a first guess). Kiln: edge to edge with a bottom hairline, brand then nav, muted sans links, the current page in `text`, bold, with an accent underline.
+  - Landmarks: the page has a `header` (this), a named `nav` (this) and one `main` after it, so assistive tech can move between them.
 - **Link list** (`.link-list`): wrapping row, 1.5rem column gap, 44px targets.
 - **Button** (`.btn`): 44px minimum height, `0.5rem` radius.
   - Primary: accent fill, `accent-ink` text.

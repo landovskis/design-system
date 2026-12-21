@@ -4,17 +4,6 @@ export const SkipLink = {
   render: () => `<a class="skip-link" href="#main">Skip to content</a><p>Press Tab to reveal the skip link.</p>`,
 };
 
-export const SiteHeader = {
-  render: () => `
-<header class="site-header">
-  <a class="brand" href="#"><span class="brand__mark">&gt;_</span> Forge</a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="#">Apps</a><a href="#">About</a><a href="#">Contact</a>
-    <a class="lang-switch" href="#" lang="fr" hreflang="fr">Français</a>
-  </nav>
-</header>`,
-};
-
 export const Buttons = {
   render: () => `
 <p style="display:flex;gap:1rem;flex-wrap:wrap">

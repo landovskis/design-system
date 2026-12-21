@@ -82,10 +82,33 @@
 /* tokens:end */
 
 :root[data-brand='kiln'] {
+  /* The shared site header (forge.css), Kiln's way: edge to edge on surface with a bottom hairline, brand then nav,
+     sans muted links with an 8px radius, the current page in text colour, bold, with an accent underline. */
+  --header-line-width: 0 0 var(--hair);
+  --header-radius: 0;
+  --header-inset: 0;
+  --header-pad: var(--space-2) var(--space-3);
+  --header-justify: flex-start;
+  --header-gap: var(--space-3);
+  --brand-font: var(--font-sans);
+  --nav-font: var(--font-sans);
+  --nav-size: 1rem;
+  --nav-gap: var(--space-1);
+  --nav-link-pad: 0 var(--space-3);
+  --nav-link-radius: var(--radius);
+  --nav-link: var(--muted);
+  --nav-link-hover: var(--text);
+  --nav-current: var(--text);
+  --nav-current-edge: var(--accent);
+}
+
+/* Outside the nesting and under :where() so it never outranks a component's own link colour (the header's nav). */
+:where(:root[data-brand='kiln']) a { color: var(--text); }
+
+:root[data-brand='kiln'] {
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  a { color: var(--text); }
   .mono {
     font-family: var(--font-mono);
   }
@@ -110,52 +133,6 @@
   
   .skip:focus {
     top: var(--space-2);
-  }
-  
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-2) var(--space-3);
-    border-bottom: var(--hair) solid var(--line);
-    background: var(--surface);
-  }
-  
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--target);
-    text-decoration: none;
-    font-weight: 700;
-  }
-  
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-  }
-  
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target);
-    padding: 0 var(--space-3);
-    border-radius: var(--radius);
-    border-bottom: 2px solid transparent;
-    text-decoration: none;
-    color: var(--muted);
-  }
-  
-  .nav-link:hover {
-    color: var(--text);
-  }
-  
-  .nav-link[aria-current="page"] {
-    color: var(--text);
-    border-bottom-color: var(--accent);
-    font-weight: 700;
   }
   
   main {
