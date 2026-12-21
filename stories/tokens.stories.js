@@ -3,7 +3,7 @@ export default { title: 'Forge/Tokens' };
 const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
 
 export const Colors = {
-  render: () => `<div>${sw(['bg', 'surface', 'surface-2', 'line', 'text', 'muted', 'accent', 'accent-ink'])}</div>
+  render: () => `<div>${sw(['bg', 'surface', 'surface-2', 'line', 'text', 'muted', 'accent', 'accent-ink', 'accent-2'])}</div>
 <h3>Palette</h3>
 <div>${sw(['orange', 'blue', 'red', 'green'])}</div>
 <div>${sw(['orange-wash', 'blue-wash', 'red-wash', 'green-wash'])}</div>
