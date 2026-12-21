@@ -161,6 +161,10 @@ border-color: var(--color-line);
 
 The landing-page `.permit-card` is the reference Record card and `.decision-card` is the reference Decision card. New card styles must reuse tokens; never hardcode color literals in templates or component styles.
 
+## Loader
+
+The shared Forge loader (`.loader`, web), drawn by the loader tokens in `shovelsup.css`: a shovel digs, lifts and tosses earth onto a heap, 2.4s a cycle. The shovel is `text`, the ground `muted`, and only the earth being moved is orange. A design guess; iOS and Android have none yet.
+
 ## Logo
 
 `logo.svg` in the repo root is the source of truth. Use it as-is; do not recolor or modify.

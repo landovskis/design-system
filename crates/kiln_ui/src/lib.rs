@@ -260,4 +260,25 @@ mod tests {
             assert!(BRAND_CSS.contains(token), "{token}");
         }
     }
+
+    #[test]
+    fn the_loader_is_the_shared_one_drawn_by_tokens_and_shows_in_both_themes() {
+        use forge_ui::testing::{Loader, assert_loader_is_whole, assert_loader_shows};
+        assert_loader_is_whole(BRAND_CSS, "kiln");
+        assert!(!BRAND_CSS.contains(".loader"));
+        assert_loader_shows(&[
+            Loader {
+                theme: "kiln dark",
+                fills: &["#9ba6b5", "#8ccf4d"],
+                accent_2: Some(("#8ccf4d", 0.48)),
+                grounds: &["#0b0e13", "#121821", "#1a222d"],
+            },
+            Loader {
+                theme: "kiln light",
+                fills: &["#556070", "#3d7a1c"],
+                accent_2: Some(("#3d7a1c", 0.76)),
+                grounds: &["#f6f7f9", "#ffffff", "#eef1f5"],
+            },
+        ]);
+    }
 }
