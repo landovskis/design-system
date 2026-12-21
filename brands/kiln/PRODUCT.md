@@ -49,11 +49,11 @@ Autonomous agents do most of the work; a person still needs to know, quickly and
 
 ## Design principles
 
-0. **Product first, brand second.** Every rule in this brief should still hold when Kiln wears the coworkers' brand.
-1. **Dense but calm.** Lots of facts per screen, one accent, hairlines, no shadows.
-2. **What needs a person comes first.**
-3. **Truth over freshness.** When a source is stale, say so and show the last answer.
-4. **Words carry the state.** Colour is never the only signal.
+1. **Product first, brand second.** Every rule in this brief should still hold when Kiln wears the coworkers' brand.
+2. **Dense but calm.** Lots of facts per screen, one accent, hairlines, no shadows.
+3. **What needs a person comes first.**
+4. **Truth over freshness.** When a source is stale, say so and show the last answer.
+5. **Words carry the state.** Colour is never the only signal.
 
 ## Open questions for Alex
 
