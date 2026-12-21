@@ -1,3 +1,7 @@
+import '../styles/fonts/forge.css';
+import '../styles/fonts/cityloom.css';
+import '../styles/fonts/shovelsup.css';
+import '../styles/fonts/kiln.css';
 import '../styles/forge.css';
 import '../styles/brands/cityloom.css';
 import '../styles/brands/cityloom-editor.css';

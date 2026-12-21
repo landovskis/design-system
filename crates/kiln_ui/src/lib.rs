@@ -8,6 +8,26 @@ pub use forge_ui::*;
 /// `styles/brands/kiln.css`: Kiln's tokens (dark by default, light by `prefers-color-scheme` or `data-theme`) and its rules.
 pub const BRAND_CSS: &str = include_str!("../../../styles/brands/kiln.css");
 
+/// `styles/fonts/kiln.css`: the `@font-face` rules of this brand's typefaces (Latin subset, French included). Load it
+/// before the stylesheet, and serve [`BRAND_FONT_FILES`] beside it, since its `url()`s are relative.
+pub const BRAND_FONTS_CSS: &str = include_str!("../../../styles/fonts/kiln.css");
+
+/// The font files [`BRAND_FONTS_CSS`] names: each file name with its woff2 bytes (SIL OFL 1.1, `styles/fonts/licenses/`).
+pub const BRAND_FONT_FILES: &[(&str, &[u8])] = &[
+    (
+        "ibm-plex-sans.woff2",
+        include_bytes!("../../../styles/fonts/ibm-plex-sans.woff2"),
+    ),
+    (
+        "ibm-plex-mono-400.woff2",
+        include_bytes!("../../../styles/fonts/ibm-plex-mono-400.woff2"),
+    ),
+    (
+        "ibm-plex-mono-700.woff2",
+        include_bytes!("../../../styles/fonts/ibm-plex-mono-700.woff2"),
+    ),
+];
+
 /// An item: `surface`, an `accent-2` border; a `chosen` item takes the full accent.
 #[component]
 pub fn KilnCard(#[prop(optional)] chosen: bool, children: Children) -> impl IntoView {
@@ -259,6 +279,16 @@ mod tests {
         ] {
             assert!(BRAND_CSS.contains(token), "{token}");
         }
+    }
+
+    #[test]
+    fn the_stylesheet_sets_its_own_typography() {
+        forge_ui::testing::assert_sets_typography(BRAND_CSS);
+    }
+
+    #[test]
+    fn the_fonts_stylesheet_serves_its_files_and_the_brand_uses_its_faces() {
+        forge_ui::testing::assert_fonts_resolve(BRAND_FONTS_CSS, BRAND_FONT_FILES, BRAND_CSS);
     }
 
     #[test]

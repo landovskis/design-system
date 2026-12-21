@@ -11,3 +11,19 @@ pub use components::*;
 
 /// `styles/forge.css`: the Forge tokens, every brand's overrides and the common components.
 pub const CSS: &str = include_str!("../../../styles/forge.css");
+
+/// `styles/fonts/forge.css`: the `@font-face` rules of this brand's typefaces (Latin subset, French included). Load it
+/// before the stylesheet, and serve [`FONT_FILES`] beside it, since its `url()`s are relative.
+pub const FONTS_CSS: &str = include_str!("../../../styles/fonts/forge.css");
+
+/// The font files [`FONTS_CSS`] names: each file name with its woff2 bytes (SIL OFL 1.1, `styles/fonts/licenses/`).
+pub const FONT_FILES: &[(&str, &[u8])] = &[
+    (
+        "space-grotesk.woff2",
+        include_bytes!("../../../styles/fonts/space-grotesk.woff2"),
+    ),
+    (
+        "jetbrains-mono.woff2",
+        include_bytes!("../../../styles/fonts/jetbrains-mono.woff2"),
+    ),
+];

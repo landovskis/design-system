@@ -9,6 +9,8 @@ Leptos 0.8 components of the design system, one crate per layer. They hold no wo
 | `shovelsup_ui` | `PermitCard`, `DecisionCard`, `StatusIndicator`, `CategoryChips`/`CategoryChip`, `SortToggles`/`SortToggle`, `ProjectTypeBadge`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/shovelsup.css`) |
 | `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Notice`, `Facts`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
 
+Each crate also exports its typefaces: `forge_ui::FONTS_CSS` and `FONT_FILES`, and a brand's `BRAND_FONTS_CSS` and `BRAND_FONT_FILES` (`styles/fonts/`). Load the fonts stylesheet first and serve its woff2 files beside it (its `url()`s are relative); without them every role falls back to a system stack.
+
 Set the brand and theme on the root element (`data-brand="kiln" data-theme="dark"`), as the Storybook toolbar does. Load `forge_ui::CSS` and the brand's `BRAND_CSS`.
 
 `cargo test --workspace` draws each component to HTML on the host and checks the markup and that its stylesheet holds the classes it uses.

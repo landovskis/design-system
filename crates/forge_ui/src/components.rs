@@ -456,4 +456,14 @@ mod tests {
             assert!(crate::CSS.contains(class), "{class}");
         }
     }
+
+    #[test]
+    fn the_stylesheet_sets_its_own_typography() {
+        crate::testing::assert_sets_typography(crate::CSS);
+    }
+
+    #[test]
+    fn the_fonts_stylesheet_serves_its_files_and_the_brand_uses_its_faces() {
+        crate::testing::assert_fonts_resolve(crate::FONTS_CSS, crate::FONT_FILES, crate::CSS);
+    }
 }

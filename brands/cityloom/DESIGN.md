@@ -96,61 +96,61 @@ colors:
   dark-s-coat-1: "#5590c4"
 typography:
   display:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "clamp(34px, 5vw, 56px)"
     fontWeight: 700
     lineHeight: 1.04
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "36px"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.45
     fontFeature: "tnum"
   label:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "13px"
     fontWeight: 600
     lineHeight: 1.45
   control:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.45
   lead:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.45
   section:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "17px"
     fontWeight: 700
     lineHeight: 1.3
   reading-lead:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.45
   name:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "20px"
     fontWeight: 700
     lineHeight: 1.15
   chip:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "12px"
     fontWeight: 600
     lineHeight: 1.45
@@ -298,10 +298,10 @@ Every CSS variable of `web/app.css` is in `styles/brands/cityloom.css` (every pa
 
 ## Typography
 
-**Display, Body and Label Font:** the system UI stack (`ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`). One family throughout.
-**Logotype:** Overpass, outlined to paths in `brand.svg` and the logo files (SIL OFL 1.1, credited on the credits page). It is never loaded as a font and never used for page text.
+**Display, Body and Label Font:** Overpass (variable, self-hosted from `styles/fonts/cityloom.css`), falling back to the system UI stack (`ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`). One family throughout; code is Overpass Mono. Proposed 2026-12-21 (Alex chose a distinct typeface per brand); the CityLoom app still uses the system stack until it loads the fonts file.
+**Logotype:** Overpass, outlined to paths in `brand.svg` and the logo files (SIL OFL 1.1, credited on the credits page). The page text now shares the logotype's face.
 
-**Character:** the plain, native type of the operating system. Weight does the work: 700 for titles, 600 for names and controls, 400 for reading. Tabular figures are on globally so widths and counts line up.
+**Character:** Overpass, the plain highway-signage grotesque of the logotype. Weight does the work: 700 for titles, 600 for names and controls, 400 for reading. Tabular figures are on globally so widths and counts line up.
 
 ### Hierarchy
 - **Display** (700, clamp(34px, 5vw, 56px), 1.04, -0.03em): the home headline only.
@@ -314,7 +314,7 @@ Every CSS variable of `web/app.css` is in `styles/brands/cityloom.css` (every pa
 - Drawing text uses the same stack: 13px/600 labels, 15px dimensions and marks, with a panel-coloured halo where it crosses linework.
 
 ### Named Rules
-**The Native Type Rule.** No web fonts and no second family. If a surface needs more voice, change weight or size, not face.
+**The One Family Rule.** Overpass and nothing else (Overpass Mono only for code). If a surface needs more voice, change weight or size, not face. In the design system the hierarchy above is CityLoom's typography tokens (`styles/brands/cityloom.css`): labels are Overpass, not Forge's mono, and are not in caps.
 
 **The Legible Floor Rule.** Nothing smaller than 12px, and 12px only for pills and table-like cells. Body and controls are 14 to 16px so the interface reads on a phone and on a projector.
 
@@ -430,7 +430,7 @@ A page to read (credits) is one white 16px card, 720px wide, on the land, with a
 ### Don't:
 - **Don't** return to the drafting-sheet look: bond-paper ink, condensed type, heavy hatch, hard offset shadows.
 - **Don't** add a second accent hue, a decorative green or a gradient brand colour.
-- **Don't** add a web font or any text in a second family.
+- **Don't** add a second family beside Overpass.
 - **Don't** hard-code a layout for the editors' tool strip; it wraps, and the junction and street arrangements follow from that.
 - **Don't** put a card over the part of the city or plan a person is working on.
 - **Don't** colour a drawing in blue washes wall-to-wall; lane arrows and turns are blue wash, never solid blue blocks.
