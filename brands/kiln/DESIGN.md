@@ -135,7 +135,7 @@ Rules:
 
 - Spacing steps are 4, 8, 16 and 24px (`space-1` to `space-4`); borders are 1px (`hair`).
 - Measure `72rem`, the same as the Forge wrap.
-- The bar wraps: brand left, nav after it, 16px gap, bottom hairline.
+- The header wraps: brand left, nav after it, 16px gap, bottom hairline.
 - Every interactive element is at least 44px high (`target`, Forge `touch`).
 
 ## 5. Elevation and shape
@@ -146,7 +146,7 @@ Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step fr
 
 Class names are Kiln's own today; each maps to a Forge common component where one exists.
 
-- **Bar** (`.bar`, `.brand`, `.nav`, `.nav-link`): surface, bottom hairline. `.nav-link` is muted, 44px, with a 2px transparent bottom border; `aria-current="page"` shows text colour, bold and an accent bottom border. Forge: `.site-header`, `.site-nav`.
+- **Header**: the shared Forge site header (`.site-header`, `.brand`, `.site-nav`, `aria-current="page"`; Leptos `SiteHeader`). Kiln sets the header tokens in `kiln.css`: surface, edge to edge, bottom hairline, brand then nav with a 16px gap; links muted sans, 44px, 0 16px padding, 8px radius; the current page in text colour, bold, with a 2px accent underline. Kiln's old `.bar`, `.nav` and `.nav-link` classes are gone. A re-brand changes these tokens, not the markup.
 - **Card** (`.card`): surface, 1px `accent-2` border, 8px radius, 16px padding; `.card--chosen` takes the full accent border. Forge: `.card`, `.card--chosen`.
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
 - **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).

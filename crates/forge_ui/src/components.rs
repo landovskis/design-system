@@ -23,6 +23,56 @@ impl ButtonKind {
     }
 }
 
+/// The site header, the same markup in every brand: a `<header>` landmark holding a [`Brand`] and a [`SiteNav`]. Each
+/// brand styles it through the `--header-*`, `--brand-*` and `--nav-*` tokens of `forge.css`; set `data-brand` on the
+/// root and load the brand's stylesheet. Put the page's content in a `<main>` after it, so the page has header, nav and
+/// main landmarks to move between.
+#[component]
+pub fn SiteHeader(children: Children) -> impl IntoView {
+    view! { <header class="site-header">{children()}</header> }
+}
+
+/// The brand at the start of a [`SiteHeader`]: a link home holding the caller's wordmark, logo or [`BrandMark`].
+#[component]
+pub fn Brand(#[prop(into)] href: String, children: Children) -> impl IntoView {
+    view! { <a class="brand" href=href>{children()}</a> }
+}
+
+/// A decorative glyph in a [`Brand`] (Forge's `>_`), in the accent and hidden from a screen reader.
+#[component]
+pub fn BrandMark(children: Children) -> impl IntoView {
+    view! { <span class="brand__mark" aria-hidden="true">{children()}</span> }
+}
+
+/// The site's main navigation, in a [`SiteHeader`]: a `<nav>` landmark named by `label` (the caller's word, e.g.
+/// "Main"), holding [`NavLink`]s and an optional [`LangSwitch`].
+#[component]
+pub fn SiteNav(#[prop(into)] label: String, children: Children) -> impl IntoView {
+    view! { <nav class="site-nav" aria-label=label>{children()}</nav> }
+}
+
+/// One link of a [`SiteNav`]. The link to the page being shown is `current`: it carries `aria-current="page"`, which
+/// is what the brands style, so the current page is told to a screen reader too, never by colour alone.
+#[component]
+pub fn NavLink(
+    #[prop(into)] href: String,
+    #[prop(optional)] current: bool,
+    children: Children,
+) -> impl IntoView {
+    view! { <a href=href aria-current=current.then_some("page")>{children()}</a> }
+}
+
+/// The link to the same page in the other language, last in a [`SiteNav`]; muted. `lang` is that language's tag
+/// (`fr`, `en`) and names both the link's own language and the page it goes to.
+#[component]
+pub fn LangSwitch(
+    #[prop(into)] href: String,
+    #[prop(into)] lang: String,
+    children: Children,
+) -> impl IntoView {
+    view! { <a class="lang-switch" href=href lang=lang.clone() hreflang=lang>{children()}</a> }
+}
+
 /// A button, or a link that looks like one when `href` is given. 44px high, brand radius.
 #[component]
 pub fn Button(
@@ -129,6 +179,69 @@ mod tests {
             "{h}"
         );
         assert!(h.ends_with("<p>Body</p></figure>"), "{h}");
+    }
+
+    #[test]
+    fn a_site_header_is_a_header_landmark_with_a_named_nav() {
+        let h = html(|| {
+            view! {
+                <SiteHeader>
+                    <Brand href="/"><BrandMark>">_"</BrandMark>" Forge"</Brand>
+                    <SiteNav label="Main">
+                        <NavLink href="/apps" current=true>"Apps"</NavLink>
+                        <NavLink href="/about">"About"</NavLink>
+                        <LangSwitch href="/fr/" lang="fr">"Français"</LangSwitch>
+                    </SiteNav>
+                </SiteHeader>
+            }
+            .into_any()
+        });
+        assert!(
+            h.starts_with(r#"<header class="site-header">"#) && h.ends_with("</nav></header>"),
+            "{h}"
+        );
+        assert!(h.contains(r#"<a href="/" class="brand">"#), "{h}");
+        assert!(
+            h.contains(r#"<span aria-hidden="true" class="brand__mark">"#),
+            "{h}"
+        );
+        assert!(
+            h.contains(r#"<nav aria-label="Main" class="site-nav">"#),
+            "{h}"
+        );
+        assert!(
+            h.contains(r#"<a href="/apps" aria-current="page">Apps</a>"#),
+            "{h}"
+        );
+        assert!(h.contains(r#"<a href="/about">About</a>"#), "{h}");
+        assert!(
+            h.contains(
+                r#"<a href="/fr/" lang="fr" hreflang="fr" class="lang-switch">Français</a>"#
+            ),
+            "{h}"
+        );
+    }
+
+    #[test]
+    fn the_site_header_is_styled_only_through_tokens() {
+        // Every brand restyles the header by setting tokens, so the shared rules hold no colour or size of their own
+        // beyond the 44px target and the 2px current underline.
+        for line in crate::CSS.lines().filter(|l| {
+            [".site-header", ".brand", ".site-nav"]
+                .iter()
+                .any(|c| l.starts_with(c))
+        }) {
+            assert!(!line.contains('#'), "{line}");
+        }
+        for token in [
+            "--header-bg:",
+            "--header-inset:",
+            "--nav-link:",
+            "--nav-current:",
+            "--nav-current-edge:",
+        ] {
+            assert!(crate::CSS.contains(token), "{token}");
+        }
     }
 
     #[test]
@@ -268,6 +381,11 @@ mod tests {
             ".eyebrow",
             ".lede",
             ".prose",
+            ".site-header",
+            ".brand",
+            ".brand__mark",
+            ".site-nav",
+            ".lang-switch",
         ] {
             assert!(crate::CSS.contains(class), "{class}");
         }

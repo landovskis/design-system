@@ -289,4 +289,16 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn the_header_is_the_shared_site_header_restyled_by_tokens() {
+        for token in [
+            "--header-height: var(--bar-h);",
+            "--header-shadow: var(--shadow);",
+            "--header-line-width: 0;",
+            "--nav-current-bg: var(--accent-wash);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
+    }
 }

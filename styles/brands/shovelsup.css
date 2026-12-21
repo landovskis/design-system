@@ -25,6 +25,16 @@
   --color-success: var(--green); /* proposed, not from ShovelsUp */
 }
 
+/* The shared site header (forge.css), ShovelsUp's way: Forge's floating bar on the warm surface, in the UI sans; the
+   current page in the accent with an accent underline. A first guess: the web app's own header is not extracted yet. */
+:root[data-brand='shovelsup'] {
+  --brand-font: var(--font-sans);
+  --nav-font: var(--font-sans);
+  --nav-size: 0.95rem;
+  --nav-weight: 500;
+  --nav-current-edge: var(--accent);
+}
+
 :root[data-brand='shovelsup'] {
 .civic-stamp {
       position: absolute;

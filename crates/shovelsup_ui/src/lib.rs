@@ -268,4 +268,14 @@ mod tests {
             assert!(BRAND_CSS.contains(c), "{c}");
         }
     }
+
+    #[test]
+    fn the_header_is_the_shared_site_header_restyled_by_tokens() {
+        for token in [
+            "--nav-font: var(--font-sans);",
+            "--nav-current-edge: var(--accent);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
+    }
 }

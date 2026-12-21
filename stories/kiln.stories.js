@@ -1,10 +1,10 @@
 // Kiln brand: pick Brand > kiln. Colours are in Kiln/Palette. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
 export default { title: 'Kiln/Brand' };
 
-export const BarAndNav = {
+export const HeaderAndNotice = {
   render: () => `
-<header class="bar"><a class="brand" href="#">Kiln</a>
-  <nav class="nav" aria-label="Main"><a class="nav-link" href="#" aria-current="page">Now</a><a class="nav-link" href="#">Pull requests</a><a class="nav-link" href="#">Report</a></nav></header>
+<header class="site-header"><a class="brand" href="#">Kiln</a>
+  <nav class="site-nav" aria-label="Main"><a href="#" aria-current="page">Now</a><a href="#">Pull requests</a><a href="#">Report</a></nav></header>
 <main><h1>Now</h1><p class="freshness">Updated 2 minutes ago</p><p class="notice">Linear is rate limited; showing the last answer.</p></main>`,
 };
 
