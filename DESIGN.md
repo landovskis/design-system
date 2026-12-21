@@ -216,6 +216,10 @@ Reusable across all apps. Class names are the contract; a brand restyles through
 - **Danger button** (`.btn--danger`, `ButtonKind::Danger`): a `.btn` for a destructive action: `danger` fill, `danger-ink` text, hover `brightness(1.1)`. Never the accent (see Destructive actions).
 - **Eyebrow** and **Lede**: see Typography.
 - **Prose** (`.prose`, `.prose-body`): reading column, 3rem vertical padding, `h2` top margin 2rem.
+- **Loader** (`.loader`, `.loader__art`, `.loader__label`; Leptos `Loader`): one markup for every brand, `div.loader[role=status] > span.loader__art[aria-hidden] > 4 spans`, then `span.loader__label`. The label is always written under the art ("Loading…", "Chargement…"), so the state never rests on motion or colour. Each brand has its own animation:
+  - Forge: a hammer striking a hot bronze bar on an anvil. CityLoom: a route finding its way through city blocks. Kiln: a pot firing in a kiln. ShovelsUp: a shovel lifting earth onto a heap. All four are design guesses to confirm.
+  - A brand never adds loader rules. It sets, on its `:root[data-brand]` block, `--loader-shape-1` to `-4` (SVG masks on a 64 by 64 grid), `--loader-fill-1` to `-4` (colour tokens only), `--loader-motion-1` to `-4` (an animation, or `none`), and where needed `--loader-origin-1` to `-4`, `--loader-size` (4rem) and `--loader-font`; its keyframes are named `<brand>-loader-*`. It sets all four layers.
+  - The shapes as drawn are the still picture: under `prefers-reduced-motion` nothing moves and the art must still read. Every colour of the art reaches 3:1 on `bg`, `surface` and `surface-2`; a test in each brand crate checks it. A part may fade only as it comes and goes.
 - **Visually hidden** (`.visually-hidden`): screen-reader-only text.
 - **Reveal** (`.reveal`): 0.6s rise-in on load, only when the user has not asked for reduced motion.
 

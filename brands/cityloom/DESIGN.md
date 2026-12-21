@@ -377,6 +377,9 @@ Two linked junction rings, the "oo" of Loom: the left ring blue (`--logo-a`, def
 ### The Bar
 A single floating 64px card (grid: logo, centred search up to 640px or the switcher, end controls). The surface switcher is a row of 10px-radius links; the current page has the accent wash with blue text. Quiet toggles (Piece details, Notes) show an accent wash when their panel is open. Under 900px it becomes a sticky card with the search on a second row and the switcher on a third; toggle labels drop to icons.
 
+### Loader
+The shared Forge loader (`.loader`), drawn by the loader tokens in `cityloom.css`: a blue route finding its way through the blocks of a street plan to a marker, 2.8s a cycle. Blocks in `ink-3`, route and marker in the blue; no amber and no green, which mean trouble and a pass. A design guess.
+
 ### Buttons
 - **Shape:** 12px radius, 40px minimum height (44px on coarse pointers), 14px/600 text, white fill, 1px `field-line` border, 8px icon gap.
 - **Default:** white on `ink`, hover `fill`.

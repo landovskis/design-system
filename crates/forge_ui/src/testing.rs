@@ -201,3 +201,54 @@ pub fn assert_fonts_resolve(fonts_css: &str, files: &[(&str, &[u8])], brand_css:
         );
     }
 }
+
+/// One theme's loader: the opaque colours its art is painted with, the accent and share of any `accent-2` part, and the
+/// grounds it may sit on (`bg`, `surface`, `surface-2`).
+pub struct Loader<'a> {
+    pub theme: &'a str,
+    pub fills: &'a [&'a str],
+    pub accent_2: Option<(&'a str, f64)>,
+    pub grounds: &'a [&'a str],
+}
+
+/// Checks that every colour of the loader's art reaches 3:1 on every ground (WCAG 1.4.11).
+pub fn assert_loader_shows(themes: &[Loader]) {
+    let mut short = Vec::new();
+    for l in themes {
+        for ground in l.grounds {
+            let mixed = l
+                .accent_2
+                .map(|(accent, share)| over(accent, share, ground));
+            for fill in l.fills.iter().copied().chain(mixed.as_deref()) {
+                let ratio = contrast(fill, ground);
+                if ratio < 3.0 {
+                    short.push(format!("{}: {fill} on {ground} is {ratio:.2}:1", l.theme));
+                }
+            }
+        }
+    }
+    assert!(short.is_empty(), "\n{}", short.join("\n"));
+}
+
+/// Checks that a brand's stylesheet sets the shape, fill and motion of all four loader layers, so none is left with
+/// Forge's drawing, and that every animation it names, all prefixed `<brand>-loader-`, has its keyframes there.
+pub fn assert_loader_is_whole(css: &str, brand: &str) {
+    for i in 1..=4 {
+        for part in ["shape", "fill"] {
+            assert!(
+                css.contains(&format!("--loader-{part}-{i}: ")),
+                "{part} {i}"
+            );
+        }
+        let token = format!("  --loader-motion-{i}: ");
+        let motion = css
+            .lines()
+            .find_map(|l| l.strip_prefix(token.as_str()))
+            .unwrap_or_else(|| panic!("motion {i}"));
+        let name = motion.trim_end_matches(';').split(' ').next().unwrap();
+        if name != "none" {
+            assert!(name.starts_with(&format!("{brand}-loader-")), "{name}");
+            assert!(css.contains(&format!("@keyframes {name} {{")), "{name}");
+        }
+    }
+}

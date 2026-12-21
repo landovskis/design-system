@@ -327,4 +327,25 @@ mod tests {
     fn the_fonts_stylesheet_serves_its_files_and_the_brand_uses_its_faces() {
         forge_ui::testing::assert_fonts_resolve(BRAND_FONTS_CSS, BRAND_FONT_FILES, BRAND_CSS);
     }
+
+    #[test]
+    fn the_loader_is_the_shared_one_drawn_by_tokens_and_shows_in_both_themes() {
+        use forge_ui::testing::{Loader, assert_loader_is_whole, assert_loader_shows};
+        assert_loader_is_whole(BRAND_CSS, "cityloom");
+        assert!(!BRAND_CSS.contains(".loader"));
+        assert_loader_shows(&[
+            Loader {
+                theme: "cityloom dark",
+                fills: &["#9aa6b2", "#8ab4ff"],
+                accent_2: None,
+                grounds: &["#0f1317", "#1b2127", "#252d35"],
+            },
+            Loader {
+                theme: "cityloom light",
+                fills: &["#536070", "#1f5ee0"],
+                accent_2: None,
+                grounds: &["#e2e7ec", "#ffffff", "#f1f3f5"],
+            },
+        ]);
+    }
 }

@@ -157,6 +157,70 @@ code { font-family: var(--mono); font-size: 0.92em; color: var(--accent); }
 .site-nav a[aria-current='page'] { color: var(--nav-current); background: var(--nav-current-bg); font-weight: var(--nav-current-weight); box-shadow: inset 0 -2px 0 var(--nav-current-edge); }
 .site-nav .lang-switch { color: var(--muted); }
 
+/* Loader: one markup for every brand (div.loader[role=status] > span.loader__art > 4 spans + span.loader__label). The art
+   is four layers, each a shape (an SVG used as a mask) filled with a colour token and moved by an animation. A brand
+   draws its own only through these tokens, set on its own :root[data-brand] block, plus @keyframes of its own; it sets
+   all four layers. The shapes as drawn are the still picture shown under reduced motion, so they must read on their own.
+   The defaults are Forge's: a hammer striking a hot bronze bar on an anvil. */
+:root {
+  --loader-size: 4rem;
+  --loader-font: var(--font-label);
+  /* 1 anvil, 2 hot bar, 3 hammer, 4 sparks */
+  --loader-shape-1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 38h48v6c-8 0-13 3-14 8h5v6H17v-6h5c-1-4-6-8-14-8z'/></svg>");
+  --loader-shape-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M20 32h24v6H20z'/></svg>");
+  --loader-shape-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M26 14h12v18H26zM38 20h22v5H38z'/></svg>");
+  --loader-shape-4: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M17 29l-6-4M16 34H8M47 29l6-4M48 34h8' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --loader-fill-1: var(--muted);
+  --loader-fill-2: var(--accent);
+  --loader-fill-3: var(--text);
+  --loader-fill-4: var(--accent);
+  --loader-origin-1: center;
+  --loader-origin-2: center;
+  --loader-origin-3: 94% 35%;
+  --loader-origin-4: 50% 52%;
+  --loader-motion-1: none;
+  --loader-motion-2: forge-loader-heat 1.6s linear infinite;
+  --loader-motion-3: forge-loader-hammer 1.6s infinite;
+  --loader-motion-4: forge-loader-sparks 1.6s linear infinite;
+}
+
+.loader { display: inline-grid; justify-items: center; gap: 0.75rem; color: var(--muted); font-family: var(--loader-font); font-size: 0.9rem; }
+.loader__art { display: grid; width: var(--loader-size); height: var(--loader-size); }
+.loader__art span { grid-area: 1 / 1; mask: var(--loader-shape) center / 100% 100% no-repeat; background: var(--loader-fill); transform-origin: var(--loader-origin); }
+.loader__art span:nth-child(1) { --loader-shape: var(--loader-shape-1); --loader-fill: var(--loader-fill-1); --loader-origin: var(--loader-origin-1); --loader-motion: var(--loader-motion-1); }
+.loader__art span:nth-child(2) { --loader-shape: var(--loader-shape-2); --loader-fill: var(--loader-fill-2); --loader-origin: var(--loader-origin-2); --loader-motion: var(--loader-motion-2); }
+.loader__art span:nth-child(3) { --loader-shape: var(--loader-shape-3); --loader-fill: var(--loader-fill-3); --loader-origin: var(--loader-origin-3); --loader-motion: var(--loader-motion-3); }
+.loader__art span:nth-child(4) { --loader-shape: var(--loader-shape-4); --loader-fill: var(--loader-fill-4); --loader-origin: var(--loader-origin-4); --loader-motion: var(--loader-motion-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .loader__art span { animation: var(--loader-motion); }
+}
+/* Forced colours drop backgrounds, which are what the art is painted with. */
+@media (forced-colors: active) {
+  .loader__art span { forced-color-adjust: none; background: CanvasText; }
+}
+
+/* Forge's loader: lift, strike, a small rebound. The strike lands at 40%. */
+@keyframes forge-loader-hammer {
+  0%, 100% { transform: rotate(10deg); animation-timing-function: ease-out; }
+  26% { transform: rotate(38deg); animation-timing-function: ease-in; }
+  40% { transform: rotate(0); animation-timing-function: ease-out; }
+  50% { transform: rotate(8deg); animation-timing-function: ease-in; }
+  60% { transform: rotate(0); }
+  74% { transform: rotate(0); animation-timing-function: ease-in-out; }
+}
+@keyframes forge-loader-sparks {
+  0%, 39% { opacity: 0; transform: scale(0.6); }
+  41% { opacity: 1; transform: scale(0.75); }
+  58% { opacity: 1; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(1.12); }
+}
+/* The bar cools to accent-2 between strikes; both colours keep 3:1. */
+@keyframes forge-loader-heat {
+  0%, 38% { background: var(--accent-2); }
+  42%, 60% { background: var(--accent); }
+  100% { background: var(--accent-2); }
+}
+
 .link-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 .link-list a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--muted); }
 

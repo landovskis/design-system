@@ -304,4 +304,25 @@ mod tests {
     fn the_fonts_stylesheet_serves_its_files_and_the_brand_uses_its_faces() {
         forge_ui::testing::assert_fonts_resolve(BRAND_FONTS_CSS, BRAND_FONT_FILES, BRAND_CSS);
     }
+
+    #[test]
+    fn the_loader_is_the_shared_one_drawn_by_tokens_and_shows_in_both_themes() {
+        use forge_ui::testing::{Loader, assert_loader_is_whole, assert_loader_shows};
+        assert_loader_is_whole(BRAND_CSS, "shovelsup");
+        assert!(!BRAND_CSS.contains(".loader"));
+        assert_loader_shows(&[
+            Loader {
+                theme: "shovelsup dark",
+                fills: &["#a7a196", "#f1ede4", "#ff6a2b"],
+                accent_2: None,
+                grounds: &["#14110e", "#1d1914", "#27221b"],
+            },
+            Loader {
+                theme: "shovelsup light",
+                fills: &["#676b6e", "#1b1f22", "#af4b04"],
+                accent_2: None,
+                grounds: &["#f4f1ea", "#ffffff", "#ebe7dd"],
+            },
+        ]);
+    }
 }

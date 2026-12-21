@@ -133,6 +133,22 @@ pub fn Prose(children: Children) -> impl IntoView {
     view! { <div class="prose">{children()}</div> }
 }
 
+/// Says that something is loading: the brand's own animation over a written `label` (the caller's words, e.g. "Loading…",
+/// "Chargement…"). The markup is the same in every brand; each draws its animation with the `--loader-*` tokens and
+/// keyframes of its stylesheet. Under `prefers-reduced-motion` the drawing stands still and the label still tells.
+///
+/// It is a `role="status"` region, so a change of `label` while it is shown is read out politely. Set `aria-busy="true"`
+/// on the part of the page being loaded.
+#[component]
+pub fn Loader(#[prop(into)] label: Signal<String>) -> impl IntoView {
+    view! {
+        <div class="loader" role="status">
+            <span class="loader__art" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="loader__label">{move || label.get()}</span>
+        </div>
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -242,6 +258,54 @@ mod tests {
         ] {
             assert!(crate::CSS.contains(token), "{token}");
         }
+    }
+
+    #[test]
+    fn a_loader_is_a_status_with_a_written_label_and_hidden_art() {
+        let h = html(|| view! { <Loader label="Chargement…"/> }.into_any());
+        assert!(
+            h.starts_with("<div ") && h.contains(r#"role="status""#),
+            "{h}"
+        );
+        assert!(
+            h.contains(r#"<span class="loader__art" aria-hidden="true"><span></span><span></span><span></span><span></span></span>"#),
+            "{h}"
+        );
+        assert!(h.contains(r#"class="loader__label">Chargement…"#), "{h}");
+    }
+
+    #[test]
+    fn the_loader_moves_only_when_motion_is_welcome() {
+        let rules: Vec<&str> = crate::CSS
+            .lines()
+            .filter(|l| l.contains(".loader") && l.contains("animation"))
+            .collect();
+        assert_eq!(rules.len(), 1, "{rules:?}");
+        assert!(crate::CSS.contains(&format!(
+            "@media (prefers-reduced-motion: no-preference) {{\n{}",
+            rules[0]
+        )));
+    }
+
+    #[test]
+    fn the_loader_is_drawn_and_shows_in_every_theme() {
+        use crate::testing::{Loader, assert_loader_is_whole, assert_loader_shows};
+        assert_loader_is_whole(crate::CSS, "forge");
+        // The accent-2 fills are the bar as it cools.
+        assert_loader_shows(&[
+            Loader {
+                theme: "forge dark",
+                fills: &["#9aa5b5", "#e6eaf0", "#cd7f32"],
+                accent_2: Some(("#cd7f32", 0.65)),
+                grounds: &["#0b0e13", "#11161d", "#171d26"],
+            },
+            Loader {
+                theme: "forge light",
+                fills: &["#4f5b6b", "#11161d", "#8c5a2b"],
+                accent_2: Some(("#8c5a2b", 0.72)),
+                grounds: &["#f6f7f9", "#ffffff", "#eef1f5"],
+            },
+        ]);
     }
 
     #[test]
@@ -386,6 +450,8 @@ mod tests {
             ".brand__mark",
             ".site-nav",
             ".lang-switch",
+            ".loader",
+            ".loader__art",
         ] {
             assert!(crate::CSS.contains(class), "{class}");
         }
