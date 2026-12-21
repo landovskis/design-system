@@ -1,9 +1,5 @@
-// Kiln brand: pick Brand > kiln. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
+// Kiln brand: pick Brand > kiln. Colours are in Kiln/Palette. Styles are styles/brands/kiln.css, extracted from kiln-gui's theme.css.
 export default { title: 'Kiln/Brand' };
-
-const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
-
-export const Tokens = { render: () => sw(['bg', 'surface', 'surface-2', 'text', 'muted', 'line', 'accent', 'accent-ink', 'focus', 'warn-bg', 'warn-text', 'stop-bg', 'stop-text']) };
 
 export const BarAndNav = {
   render: () => `
