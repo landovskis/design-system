@@ -28,6 +28,9 @@ typography:
   mono-bold:
     fontFamily: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
     fontWeight: 700
+  display:
+    fontFamily: "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontWeight: 700
   sans:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontWeight: 400
@@ -73,7 +76,7 @@ components:
 
 ## 1. Overview
 
-**Creative north star: "The Workshop at Night."** A calm dark bench with one warm bronze glint. Content sits on near-black surfaces separated by hairlines; the single bronze accent marks what is interactive or important. Type is a mono voice for labels, navigation and metadata, and plain system sans for reading.
+**Creative north star: "The Workshop at Night."** A calm dark bench with one warm bronze glint. Content sits on near-black surfaces separated by hairlines; the single bronze accent marks what is interactive or important. Type is a mono voice (JetBrains Mono) for labels, navigation and metadata, Space Grotesk for headlines, and plain system sans for reading.
 
 This file is the **shared layer**. It defines the tokens and the common components every Forge app reuses. An app's own look lives in `brands/<app>/` and may override only what this document marks as brandable.
 
@@ -161,8 +164,9 @@ Rules:
 
 ## 4. Typography
 
-- **Mono** (JetBrains Mono 400 and 700, self-hosted woff2, `font-display: swap`): brand mark, navigation, eyebrows, tags, code.
-- **Sans** (system stack): headings and body. No web font for sans.
+- **Mono** (JetBrains Mono, variable, self-hosted woff2 from `styles/fonts/forge.css`, `font-display: swap`): brand mark, navigation, eyebrows, tags, code.
+- **Display** (Space Grotesk, variable, self-hosted the same way): headlines and titles. Proposed 2026-12-21 when each brand got its own faces.
+- **Sans** (system stack): body and controls. No web font for sans.
 - **Lede:** muted, `clamp(1.1rem, 2.4vw, 1.35rem)`, max 56ch.
 - **Body paragraphs:** max 68ch.
 - **Eyebrow:** small mono caps-style label above a heading, in muted or accent.
@@ -170,7 +174,14 @@ Rules:
 
 An app brand may set its own display face for headlines; body and controls stay on the core roles.
 
-**Typography tokens.** Every brand sets its own type through these tokens in its stylesheet, and the shared components read only them (Storybook: `<Brand>/Typography`). Families by role: `--sans` (body, controls), `--mono` (code), `--font-display` (headlines), `--font-label` (eyebrows, tags, small keys; the header's `--brand-font` and `--nav-font` default to it). Scale: `--text-display`, `--text-title`, `--text-lede`, `--text-body`, `--text-control`, `--text-label`, `--text-small`. Weights: `--weight-display`, `--weight-title`, `--weight-control`, `--weight-label`. Line heights `--leading-display`, `--leading-body`; tracking `--tracking-display`, `--tracking-title`, `--tracking-label`; and `--case-label`. Utility classes `.display` and `.title` draw the two headline roles. Every face must carry French accents (Kiln goes bilingual). A test in each brand crate checks that the brand sets every token and loads no `@font-face`.
+**Typography tokens.** Every brand sets its own type through these tokens in its stylesheet, and the shared components read only them (Storybook: `<Brand>/Typography`). Families by role: `--sans` (body, controls), `--mono` (code), `--font-display` (headlines), `--font-label` (eyebrows, tags, small keys; the header's `--brand-font` and `--nav-font` default to it). Scale: `--text-display`, `--text-title`, `--text-lede`, `--text-body`, `--text-control`, `--text-label`, `--text-small`. Weights: `--weight-display`, `--weight-title`, `--weight-control`, `--weight-label`. Line heights `--leading-display`, `--leading-body`; tracking `--tracking-display`, `--tracking-title`, `--tracking-label`; and `--case-label`. Utility classes `.display` and `.title` draw the two headline roles. Each brand's typefaces are self-hosted (Latin subset, SIL OFL 1.1) in `styles/fonts/`: `<brand>.css` holds the `@font-face` rules, loaded before the brand stylesheet, with the woff2 files beside it. Every face must carry French accents (Kiln goes bilingual) and is always followed by a system fallback. Tests in each crate check that the brand sets every token, that its fonts file names only files the crate serves, and that the brand uses each face with a fallback.
+
+| Brand | Display | Body and controls | Labels | Code |
+|---|---|---|---|---|
+| Forge | Space Grotesk | system sans | JetBrains Mono | JetBrains Mono |
+| CityLoom | Overpass | Overpass | Overpass | Overpass Mono |
+| ShovelsUp | Archivo | Public Sans | Public Sans | system mono |
+| Kiln | IBM Plex Sans | IBM Plex Sans | IBM Plex Mono | IBM Plex Mono |
 
 ## 5. Layout
 

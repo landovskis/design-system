@@ -31,9 +31,10 @@
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* Typography: each brand sets its own (brands/<app>/DESIGN.md). Families by role: --sans for body and controls,
-     --mono for code, --font-display for headlines, --font-label for eyebrows, tags and small keys. Every face must
-     carry French accents (Kiln goes bilingual); system stacks and JetBrains Mono do. */
-  --font-display: var(--sans);
+     --mono for code, --font-display for headlines, --font-label for eyebrows, tags and small keys. Each brand has its
+     own faces, self-hosted from styles/fonts/<brand>.css (load it first); every face carries French accents (Kiln goes
+     bilingual) and falls back to a system stack. Forge: Space Grotesk headlines, JetBrains Mono labels, system sans. */
+  --font-display: 'Space Grotesk', var(--sans);
   --font-label: var(--mono);
   --text-display: clamp(2rem, 5vw, 3rem);
   --text-title: 1.5rem;

@@ -156,11 +156,48 @@ pub const TYPOGRAPHY_TOKENS: &[&str] = &[
     "--case-label",
 ];
 
-/// Checks that a stylesheet sets every typography token, and that it names no web font: brands ship no font files,
-/// so every face is a system stack (which carries French accents, for the bilingual apps).
+/// Checks that a stylesheet sets every typography token, and keeps its `@font-face` rules out: those live in
+/// `styles/fonts/<brand>.css`, so an app can serve the files beside them.
 pub fn assert_sets_typography(css: &str) {
     for token in TYPOGRAPHY_TOKENS {
         assert!(css.contains(&format!("{token}:")), "{token} is not set");
     }
-    assert!(!css.contains("@font-face"), "a brand loads no web font");
+    assert!(
+        !css.contains("@font-face"),
+        "@font-face belongs in styles/fonts/"
+    );
+}
+
+/// Checks a fonts stylesheet: every `url()` it names is among `files` and every file is named, each file is woff2,
+/// and the brand's stylesheet uses every family it declares, always with a fallback after it.
+pub fn assert_fonts_resolve(fonts_css: &str, files: &[(&str, &[u8])], brand_css: &str) {
+    let urls: Vec<&str> = fonts_css
+        .split("url('./")
+        .skip(1)
+        .map(|rest| rest.split('\'').next().unwrap())
+        .collect();
+    for (name, bytes) in files {
+        assert!(
+            urls.contains(name),
+            "{name} is not named in the fonts stylesheet"
+        );
+        assert_eq!(&bytes[..4], b"wOF2", "{name} is not woff2");
+    }
+    for url in &urls {
+        assert!(
+            files.iter().any(|(name, _)| name == url),
+            "{url} is not served"
+        );
+    }
+    for family in fonts_css
+        .split("font-family: '")
+        .skip(1)
+        .map(|rest| rest.split('\'').next().unwrap())
+    {
+        let used = [format!("'{family}', "), format!("\"{family}\", ")];
+        assert!(
+            used.iter().any(|u| brand_css.contains(u.as_str())),
+            "{family} is declared but the brand never uses it with a fallback"
+        );
+    }
 }

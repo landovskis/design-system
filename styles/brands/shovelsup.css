@@ -10,13 +10,13 @@
   --color-line: #D7D2C8;
   --color-map: #E8E3D9;
   --color-success: #276A4D;
-  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
   --radius: 0.5rem;
-  /* Typography: native faces only (DESIGN.md: no custom typefaces), so mono is the system mono, not Forge's
-     JetBrains Mono. Civic-record voice: heavy, tightly set headlines and heavy, widely tracked caps labels. */
+  /* Typography (fonts: styles/fonts/shovelsup.css): Public Sans for the UI, Archivo for headlines, the system mono.
+     Civic-record voice: heavy, tightly set headlines and heavy, widely tracked caps labels. */
   --sans: var(--font-sans);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-display: var(--font-sans);
+  --font-display: "Archivo", var(--font-sans);
   --font-label: var(--font-sans);
   --text-display: clamp(2.25rem, 5vw, 3.5rem); /* guess */
   --text-title: clamp(1.6rem, 2.8vw, 2.5rem);  /* the permit card's h2 */

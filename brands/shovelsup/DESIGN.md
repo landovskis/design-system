@@ -72,17 +72,17 @@ Never hardcode hex values in templates or component styles.
 
 ## Typography
 
-Each platform uses its native system font stack. No custom typefaces.
+The web uses Public Sans for the UI and Archivo for headlines, self-hosted from `styles/fonts/shovelsup.css` (proposed 2026-12-21, when Alex chose a distinct typeface per brand). iOS and Android keep their native fonts for now.
 
 | Platform | Font |
 |----------|------|
 | iOS | SF Pro (SwiftUI default) |
 | Android | Roboto (Material3 default) |
-| Web | `system-ui, -apple-system, sans-serif` |
+| Web | Public Sans (UI), Archivo (headlines), then `system-ui, -apple-system, sans-serif` |
 
 The logo wordmark uses Helvetica Neue — this is **display only**, not used in UI.
 
-Web typography tokens (`styles/brands/shovelsup.css`): every role in the system sans, mono is the system mono. Headlines are heavy and tight (-0.045em, from the permit card's title); labels are heavy, widely tracked caps (800, 0.75rem, 0.15em, from the eyebrow). Guessed: the display size and weight (800) and control weight (700).
+Web typography tokens (`styles/brands/shovelsup.css`): Archivo for display and title, Public Sans for everything else, mono is the system mono. Headlines are heavy and tight (-0.045em, from the permit card's title); labels are heavy, widely tracked caps (800, 0.75rem, 0.15em, from the eyebrow). Guessed: the display size and weight (800) and control weight (700).
 
 ## Cards
 

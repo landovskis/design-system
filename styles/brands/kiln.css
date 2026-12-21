@@ -81,9 +81,12 @@
 }
 /* tokens:end */
 
-/* Typography, added by the design system (Kiln's theme.css names only the two families). Brand-neutral on purpose:
-   system faces only, so a re-brand changes these tokens and nothing else. Labels are mono caps, as Kiln's h2 and h4. */
+/* Typography, added by the design system (Kiln's theme.css names only the two system families; the app adopts
+   these when it loads styles/fonts/kiln.css). IBM Plex Sans and Mono, a matched pair with full French support.
+   A re-brand for coworkers changes these tokens and the fonts file, nothing else. Labels are mono caps, as h2, h4. */
 :root[data-brand='kiln'] {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-display: var(--font-sans);
   --font-label: var(--font-mono);
   --text-display: clamp(1.75rem, 4vw, 2.5rem); /* guess: Kiln has no display line yet */
