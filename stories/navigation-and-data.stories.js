@@ -81,3 +81,29 @@ export const RecordList = {
   </li>
 </ul>`,
 };
+
+export const Switch = {
+  render: () => `
+<div class="choice-switch" role="group" aria-label="Units"><button class="choice-switch__choice" type="button" aria-pressed="true">Metres</button><button class="choice-switch__choice" type="button" aria-pressed="false">Feet</button></div>`,
+};
+
+export const Pills = {
+  render: () => `
+<div class="choice-switch choice-switch--pills" role="group" aria-label="Category"><a class="choice-switch__choice" href="#all" aria-current="true">All categories</a><a class="choice-switch__choice" href="#housing">Housing</a><a class="choice-switch__choice" href="#roads">Roads</a><a class="choice-switch__choice" href="#parks">Parks</a></div>`,
+};
+
+export const FactList = {
+  render: () => `
+<dl class="fact-list"><div class="fact-list__item"><dt>Category</dt><dd>Housing</dd></div><div class="fact-list__item"><dt>Floor area</dt><dd>1,200 m²</dd></div><div class="fact-list__item"><dt>Reference number</dt><dd>3003456789</dd></div></dl>`,
+};
+
+export const Folds = {
+  render: () => `
+<div><details class="fold"><summary class="fold__summary"><svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg><span class="fold__label">Signals</span> <span class="fold__aside">2 phases</span></summary><div class="fold__body">Body</div></details>
+<details class="fold" open><summary class="fold__summary"><svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg><span class="fold__label">Bicycles</span></summary><div class="fold__body">Bicycles turn with the cars.</div></details></div>`,
+};
+
+export const Events = {
+  render: () => `
+<ol class="event-list" role="list"><li class="event-list__item"><time class="event-list__date" datetime="2026-11-02">2 November 2026</time><div>Proposed</div></li><li class="event-list__item"><time class="event-list__date" datetime="2026-12-07">7 December 2026</time><div>Referred to the planning committee</div></li><li class="event-list__item"><time class="event-list__date" datetime="2026-12-21">21 December 2026</time><div>Approved</div></li></ol>`,
+};

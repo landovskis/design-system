@@ -209,7 +209,7 @@
   --notice-warning-line: var(--warn-line);
 }
 
-/* The shared tabs and menu (forge.css), CityLoom's way: a fill well of flat segments, the chosen one white with a Soft
+/* The shared tabs, switch and menu (forge.css), CityLoom's way: a fill well of flat segments, the chosen one white with a Soft
    shadow and no underline; the menu a Float card with no border. */
 :root[data-brand='cityloom'] {
   --tabs-bg: var(--fill);
@@ -223,6 +223,14 @@
   --tab-current-bg: var(--panel);
   --tab-current-edge: transparent;
   --tab-current-shadow: var(--shadow-soft);
+  --switch-bg: var(--fill);
+  --switch-radius: var(--r-ctl);
+  --switch-pad: 3px;
+  --switch-choice-radius: 9px;
+  --switch-color: var(--ink-2);
+  --switch-chosen: var(--accent);
+  --switch-chosen-bg: var(--panel);
+  --switch-chosen-edge: var(--shadow-soft);
   --menu-line: transparent;
   --menu-shadow: var(--shadow);
 }

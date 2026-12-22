@@ -3,15 +3,17 @@
 //!
 //! The stylesheet is [`CSS`] (`styles/forge.css`); a brand crate adds its own on top.
 
+mod choices;
 mod components;
 mod copy;
+mod details;
 mod menu;
 mod records;
 mod tabs;
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
-pub use {components::*, copy::*, menu::*, records::*, tabs::*};
+pub use {choices::*, components::*, copy::*, details::*, menu::*, records::*, tabs::*};
 
 /// `styles/forge.css`: the Forge tokens, every brand's overrides and the common components.
 pub const CSS: &str = include_str!("../../../styles/forge.css");
