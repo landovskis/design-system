@@ -371,7 +371,7 @@ Two linked junction rings, the "oo" of Loom: the left ring blue (`--logo-a`, def
 - **Corner Style:** 16px.
 - **Background:** `panel` white (dark #1b2127).
 - **Shadow:** Float over a map, Soft on the page (see Elevation).
-- **Border:** 1px `accent-2` (the blue at 71%, 54% in dark, so it keeps 3:1 on `fill`), and the full `accent` blue when the card is the chosen one (`.cl-card--chosen`), as in Forge. Blue still means chosen: only the chosen card has the full blue edge. The shadow still gives the depth, and hairline `rule` dividers separate what is inside. In the design system only so far; `web/app.css` in the app still has no card border.
+- **Border:** 1px `accent-2` (the blue at 71%, 54% in dark, so it keeps 3:1 on `fill`), and the full `accent` blue when the card is the chosen one (`.card--chosen`), as in Forge. Blue still means chosen: only the chosen card has the full blue edge. The shadow still gives the depth, and hairline `rule` dividers separate what is inside. In the design system only so far; `web/app.css` in the app still has no card border.
 - **Padding:** 18 to 20px in a panel head and body, 10px/20px in the title card, 12 to 16px in tray cards, 32px/40px in a read card.
 
 ### The Bar
@@ -404,7 +404,7 @@ A pill in Float: green text on white when it works, amber text on amber wash wit
 A `fill` well with 3px padding holding flat segments; the selected segment is white with blue or ink text and Soft shadow. Used for the Notes tabs (Streets/Width, Checks, Changes, Transit/Measures) and the unit switch (blue text when pressed). The tabs are the shared Forge ones (`.tab-list`; Leptos `TabList`), 44px high, given this look through tokens.
 
 ### Fields
-White, 10px radius, 36px minimum height, 1px `field-line` border. Focus swaps the border to blue with a 3px accent-wash halo. Invalid is an amber border and amber text. Width fields are right-aligned tabular numbers; the stepper pairs two 38px icon buttons around a 20px/600 centred value. Selects match. A form's field with a visible label, hint and error is the shared Forge form field (`.form-field`; Leptos `FormField`), 44px high, with CityLoom's radius, edge and amber error through tokens.
+White, 10px radius, 36px minimum height, 1px `field-line` border. Focus swaps the border to blue with a 3px accent-wash halo. Invalid is an amber border and amber text. Width fields are right-aligned tabular numbers; the stepper pairs two 38px icon buttons around a 20px/600 centred value. Selects match. A form's field with a visible label, hint and error is the shared Forge form field (`.form-field`; Leptos `FormField`), 44px high, with CityLoom's radius, edge and amber error through tokens. The search field is the shared one (`.search-field`; Leptos `SearchField`) with a 14px radius, and a list of explained choices the shared radio choices (`.radio-group`; Leptos `RadioGroup`) at 12px.
 
 ### Tray chips (editors)
 Draggable chips for streets or pieces to add and junctions to start from: 12px radius, white, 1px `field-line` border, a 44px swatch preview on the left, name 14px/600 and a 12.5px sub-line; a 10px grip glyph on the right while they can be dragged; hover `fill`; pressed (plain choice) uses blue border and wash. The drag chip is the same card in Float with a blue border.

@@ -16,22 +16,44 @@ pub fn FactItem(#[prop(into)] label: Signal<String>, children: Children) -> impl
 
 /// A part of the page folded away under its `label`, a native `<details>`: the keyboard, find-in-page and a page without
 /// scripts all work. `aside` says at the end of the line what is set inside, so that a closed one hides nothing that
-/// matters. `open` is only how it starts; `on:toggle` tells when it changes.
+/// matters, and `warning`, after it, what is wrong there (nothing while it is empty). `open` is only how it starts;
+/// `on:toggle` tells when it changes.
+///
+/// With `heading`, a level from 2 to 6, the label is a heading, so that a screen reader's list of headings reaches the
+/// part open or closed. `label_id` is the label's id.
 #[component]
 pub fn Fold(
     #[prop(into)] label: Signal<String>,
     #[prop(optional, into)] aside: Option<Signal<String>>,
+    #[prop(optional, into)] warning: Signal<String>,
+    #[prop(optional)] heading: Option<u8>,
+    #[prop(optional, into)] label_id: Option<String>,
     #[prop(optional)] open: bool,
     children: Children,
 ) -> impl IntoView {
+    let words = move || label.get();
+    let label = match heading {
+        None => view! { <span class="fold__label" id=label_id>{words}</span> }.into_any(),
+        Some(2) => view! { <h2 class="fold__label" id=label_id>{words}</h2> }.into_any(),
+        Some(3) => view! { <h3 class="fold__label" id=label_id>{words}</h3> }.into_any(),
+        Some(4) => view! { <h4 class="fold__label" id=label_id>{words}</h4> }.into_any(),
+        Some(5) => view! { <h5 class="fold__label" id=label_id>{words}</h5> }.into_any(),
+        Some(6) => view! { <h6 class="fold__label" id=label_id>{words}</h6> }.into_any(),
+        Some(level) => panic!("a fold's heading is a level from 2 to 6, not {level}"),
+    };
     view! {
         <details class="fold" open=open>
             <summary class="fold__summary">
                 <svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
                     <path d="M4.5 2.5 8 6l-3.5 3.5"></path>
                 </svg>
-                <span class="fold__label">{move || label.get()}</span>
+                {label}
                 {aside.map(|aside| view! { " " <span class="fold__aside">{move || aside.get()}</span> })}
+                {move || {
+                    let warning = warning.get();
+                    (!warning.is_empty())
+                        .then(|| view! { " " <span class="fold__warning status-tag status-tag--warning">{warning}</span> })
+                }}
             </summary>
             <div class="fold__body">{children()}</div>
         </details>
@@ -102,6 +124,29 @@ mod tests {
                 && summary.contains("2 phases")
                 && !summary.contains("Body"),
             "{closed}"
+        );
+    }
+
+    #[test]
+    fn a_fold_can_be_a_heading_and_warn() {
+        let h = html(|| {
+            view! { <Fold label="Signals" heading=3 label_id="h-signals" warning="1 problem">"Body"</Fold> }.into_any()
+        });
+        let summary = h.split("</summary>").next().unwrap();
+        assert!(
+            summary.contains("<h3")
+                && summary.contains(r#"id="h-signals""#)
+                && summary.contains("Signals</h3>"),
+            "{h}"
+        );
+        assert!(
+            summary.contains("status-tag--warning") && summary.contains("1 problem"),
+            "{h}"
+        );
+        let plain = html(|| view! { <Fold label="Signals">"Body"</Fold> }.into_any());
+        assert!(
+            !plain.contains("<h3") && !plain.contains("fold__warning"),
+            "{plain}"
         );
     }
 

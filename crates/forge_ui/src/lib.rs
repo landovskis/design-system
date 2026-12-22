@@ -8,12 +8,13 @@ mod components;
 mod copy;
 mod details;
 mod menu;
+mod radio;
 mod records;
 mod tabs;
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
-pub use {choices::*, components::*, copy::*, details::*, menu::*, records::*, tabs::*};
+pub use {choices::*, components::*, copy::*, details::*, menu::*, radio::*, records::*, tabs::*};
 
 /// `styles/forge.css`: the Forge tokens, every brand's overrides and the common components.
 pub const CSS: &str = include_str!("../../../styles/forge.css");

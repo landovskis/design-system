@@ -1,12 +1,10 @@
-//! CityLoom's components: the floating white cards and the fields of `styles/brands/cityloom.css`
-//! (`brands/cityloom/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
+//! CityLoom's look: the tokens of `styles/brands/cityloom.css` (`brands/cityloom/DESIGN.md`) on the shared components,
+//! which it re-exports from `forge_ui`. It has none of its own.
 //! Colour comes from the tokens, so the same markup follows `data-theme`.
-
-use leptos::prelude::*;
 
 pub use forge_ui::*;
 
-/// `styles/brands/cityloom.css`: CityLoom's tokens (light and dark), the Forge aliases and the `cl-` components.
+/// `styles/brands/cityloom.css`: CityLoom's tokens (light and dark), and the Forge aliases.
 pub const BRAND_CSS: &str = include_str!("../../../styles/brands/cityloom.css");
 
 /// `styles/fonts/cityloom.css`: the `@font-face` rules of this brand's typefaces (Latin subset, French included). Load it
@@ -29,57 +27,9 @@ pub const BRAND_FONT_FILES: &[(&str, &[u8])] = &[
 /// the editors' panel widths). Load it after [`BRAND_CSS`], on the street and junction pages only.
 pub const EDITOR_CSS: &str = include_str!("../../../styles/brands/cityloom-editor.css");
 
-/// A white card with a 1px `accent-2` border (the full accent when `chosen`) and a soft shadow, or the floating
-/// shadow over a map.
-#[component]
-pub fn ClCard(
-    #[prop(optional)] float: bool,
-    #[prop(optional)] chosen: bool,
-    children: Children,
-) -> impl IntoView {
-    let mut class = String::from("cl-card");
-    if float {
-        class.push_str(" cl-card--float");
-    }
-    if chosen {
-        class.push_str(" cl-card--chosen");
-    }
-    view! { <div class=class>{children()}</div> }
-}
-
-/// A text field. `label` is its accessible name; `invalid` is for a value that does not fit.
-#[component]
-pub fn ClField(
-    label: Signal<String>,
-    #[prop(optional, into)] value: Signal<String>,
-    #[prop(optional, into)] invalid: Signal<bool>,
-) -> impl IntoView {
-    view! {
-        <input
-            class="cl-field"
-            aria-label=move || label.get()
-            aria-invalid=move || invalid.get().then_some("true")
-            prop:value=move || value.get()
-        />
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use forge_ui::testing::html;
-
-    #[test]
-    fn a_floating_card_has_the_float_class() {
-        let h = html(|| view! { <ClCard float=true>"x"</ClCard> }.into_any());
-        assert!(h.contains(r#"class="cl-card cl-card--float""#), "{h}");
-    }
-
-    #[test]
-    fn a_chosen_card_has_the_chosen_class() {
-        let h = html(|| view! { <ClCard chosen=true>"x"</ClCard> }.into_any());
-        assert!(h.contains(r#"class="cl-card cl-card--chosen""#), "{h}");
-    }
 
     /// A tag's words are in its tone here, and so are an open quiet button's; the dark washes are see-through.
     #[test]
@@ -123,7 +73,7 @@ mod tests {
 
     #[test]
     fn the_tabs_and_menu_are_the_shared_ones_restyled_by_tokens() {
-        assert!(!BRAND_CSS.contains(".cl-tab"));
+        assert!(!BRAND_CSS.contains(".cl-"));
         for token in [
             "--tabs-bg: var(--fill);",
             "--tab-current-bg: var(--panel);",
@@ -131,15 +81,6 @@ mod tests {
         ] {
             assert!(BRAND_CSS.contains(token), "{token}");
         }
-    }
-
-    #[test]
-    fn a_field_is_named_and_flags_an_invalid_value() {
-        let h = html(|| view! { <ClField label="Width".into() invalid=true/> }.into_any());
-        assert!(
-            h.contains(r#"aria-label="Width""#) && h.contains(r#"aria-invalid="true""#),
-            "{h}"
-        );
     }
 
     #[test]
@@ -211,9 +152,7 @@ mod tests {
             "--land:",
             "--panel:",
             "--danger:",
-            ".cl-field",
-            ".cl-card",
-            ".cl-card--chosen",
+            "--card-shadow: var(--shadow-soft);",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
         }

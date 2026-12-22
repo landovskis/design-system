@@ -258,6 +258,42 @@ pub fn TextInput(#[prop(default = "text".into(), into)] kind: String) -> impl In
     }
 }
 
+/// A search box: an icon, the [`SearchInput`], and what follows it, such as a [`Button`] or your own list of
+/// suggestions. It is the box alone; put it in a `<form role="search">`, and in a [`FormField`] for a visible label.
+#[component]
+pub fn SearchField(children: Children) -> impl IntoView {
+    view! {
+        <div class="search-field">
+            <svg class="search-field__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+                <circle cx="8.5" cy="8.5" r="5.5"></circle>
+                <path d="m12.8 12.8 4 4"></path>
+            </svg>
+            {children()}
+        </div>
+    }
+}
+
+/// The input of a [`SearchField`]. In a [`FormField`] the field's label names it; anywhere else give it a `label`, which
+/// is its accessible name. As with [`TextInput`], attributes and listeners (`attr:name`, `attr:placeholder`,
+/// `prop:value`, `on:input`) go on the input itself.
+#[component]
+pub fn SearchInput(#[prop(optional, into)] label: Option<Signal<String>>) -> impl IntoView {
+    let field = use_context::<FieldContext>();
+    let id = field.as_ref().map(|f| f.id.clone());
+    let described_by = field.as_ref().map(|f| f.described_by);
+    let invalid = field.as_ref().map(|f| f.invalid);
+    view! {
+        <input
+            class="search-field__input"
+            type="search"
+            id=id
+            aria-label=move || label.map(|l| l.get())
+            aria-describedby=move || described_by.and_then(|d| d.get())
+            aria-invalid=move || invalid.is_some_and(|i| i.get()).then_some("true")
+        />
+    }
+}
+
 /// A native select, in a [`FormField`]; its children are the `<option>`s. As with [`TextInput`], attributes and
 /// listeners (`attr:name`, `prop:value`, `on:change`) go on the select itself.
 #[component]
@@ -401,6 +437,26 @@ mod tests {
         let owner = Owner::new();
         owner.set();
         view().to_html()
+    }
+
+    #[test]
+    fn a_search_input_is_named_by_its_own_label_or_by_the_field_s() {
+        let alone = html(|| {
+            view! { <SearchField><SearchInput label="Search places"/></SearchField> }.into_any()
+        });
+        assert!(
+            alone.contains(r#"type="search""#) && alone.contains(r#"aria-label="Search places""#),
+            "{alone}"
+        );
+        assert!(!alone.contains(" id="), "{alone}");
+        let labelled = html(|| {
+            view! { <FormField id="q" label="Address"><SearchField><SearchInput/></SearchField></FormField> }.into_any()
+        });
+        assert!(
+            labelled.contains(r#"for="q""#) && labelled.contains(r#"id="q""#),
+            "{labelled}"
+        );
+        assert!(!labelled.contains("aria-label="), "{labelled}");
     }
 
     #[test]
