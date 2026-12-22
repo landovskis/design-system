@@ -1,4 +1,4 @@
-//! CityLoom's components: the floating white cards, the buttons, pills, tabs and fields of `styles/brands/cityloom.css`
+//! CityLoom's components: the floating white cards, the buttons, pills and fields of `styles/brands/cityloom.css`
 //! (`brands/cityloom/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
 //! Colour comes from the tokens, so the same markup follows `data-theme`.
 
@@ -112,22 +112,6 @@ pub fn Pill(#[prop(optional)] tone: Tone, children: Children) -> impl IntoView {
     view! { <span class=class>{children()}</span> }
 }
 
-/// A well of flat segments; put [`Tab`]s in it. `label` names the group for a screen reader.
-#[component]
-pub fn Tabs(label: Signal<String>, children: Children) -> impl IntoView {
-    view! { <div class="cl-tabs" role="tablist" aria-label=move || label.get()>{children()}</div> }
-}
-
-/// One segment of [`Tabs`].
-#[component]
-pub fn Tab(#[prop(into)] selected: Signal<bool>, children: Children) -> impl IntoView {
-    view! {
-        <button class="cl-tab" type="button" role="tab" aria-selected=move || selected.get().to_string()>
-            {children()}
-        </button>
-    }
-}
-
 /// A text field. `label` is its accessible name; `invalid` is for a value that does not fit.
 #[component]
 pub fn ClField(
@@ -189,16 +173,15 @@ mod tests {
     }
 
     #[test]
-    fn tabs_mark_the_selected_one() {
-        let h = html(|| {
-            view! {
-                <Tabs label="Notes".into()><Tab selected=true>"Streets"</Tab><Tab selected=false>"Checks"</Tab></Tabs>
-            }
-            .into_any()
-        });
-        assert!(h.contains(r#"aria-label="Notes""#), "{h}");
-        assert_eq!(h.matches(r#"aria-selected="true""#).count(), 1, "{h}");
-        assert_eq!(h.matches(r#"aria-selected="false""#).count(), 1, "{h}");
+    fn the_tabs_and_menu_are_the_shared_ones_restyled_by_tokens() {
+        assert!(!BRAND_CSS.contains(".cl-tab"));
+        for token in [
+            "--tabs-bg: var(--fill);",
+            "--tab-current-bg: var(--panel);",
+            "--menu-shadow: var(--shadow);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
     }
 
     #[test]
@@ -290,7 +273,6 @@ mod tests {
             ".cl-btn--danger",
             "--danger:",
             ".cl-pill",
-            ".cl-tabs",
             ".cl-field",
             ".cl-card",
             ".cl-card--chosen",

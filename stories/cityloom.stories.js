@@ -18,8 +18,7 @@ export const Buttons = {
 <button class="cl-btn cl-btn--quiet">Quiet</button><button class="cl-btn cl-btn--quiet" aria-expanded="true">Quiet, open</button>
 <button class="cl-btn cl-btn--add">Add a piece</button><button class="cl-btn cl-btn--danger">Start over</button><button class="cl-btn" disabled>Disabled</button></p>`,
 };
-export const PillsTabsFields = {
+export const PillsAndFields = {
   render: () => `<p><span class="cl-pill">Normal</span> <span class="cl-pill cl-pill--warn">Needs attention</span> <span class="cl-pill cl-pill--ok">Passes</span></p>
-<div class="cl-tabs" role="tablist"><button class="cl-tab" role="tab" aria-selected="true">Streets</button><button class="cl-tab" role="tab" aria-selected="false">Checks</button><button class="cl-tab" role="tab" aria-selected="false">Changes</button></div>
 <p><input class="cl-field" value="3.5 m" aria-label="Width"></p>`,
 };

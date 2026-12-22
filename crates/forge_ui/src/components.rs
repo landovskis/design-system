@@ -16,7 +16,7 @@ pub enum ButtonKind {
 }
 
 impl ButtonKind {
-    fn class(self) -> &'static str {
+    pub(crate) fn class(self) -> &'static str {
         match self {
             Self::Primary => "btn btn--primary",
             Self::Secondary => "btn btn--secondary",
@@ -325,6 +325,30 @@ pub fn Confirm(
 #[component]
 pub fn ConfirmActions(children: Children) -> impl IntoView {
     view! { <div class="confirm__actions">{children()}</div> }
+}
+
+/// A table that scrolls sideways in its own box when it is wider than the page. `caption` names it, and its box, which
+/// takes the focus so that the arrow keys scroll it; `caption_hidden` keeps the caption for screen readers only, where a
+/// heading beside the table already says it. `id` is the caption's id, unique on the page.
+///
+/// The children are the `<thead>` and `<tbody>`. Give each heading a `scope`, and the class `data-table__num` to cells
+/// that hold numbers.
+#[component]
+pub fn DataTable(
+    #[prop(into)] id: String,
+    #[prop(into)] caption: Signal<String>,
+    #[prop(optional)] caption_hidden: bool,
+    children: Children,
+) -> impl IntoView {
+    let named_by = id.clone();
+    view! {
+        <div class="data-table" role="region" tabindex="0" aria-labelledby=named_by>
+            <table>
+                <caption id=id class=caption_hidden.then_some("visually-hidden")>{move || caption.get()}</caption>
+                {children()}
+            </table>
+        </div>
+    }
 }
 
 #[cfg(test)]
@@ -736,6 +760,70 @@ mod tests {
     }
 
     #[test]
+    fn a_data_table_scrolls_in_a_named_box_the_keyboard_reaches() {
+        let table = |hidden: bool| {
+            html(move || {
+                view! {
+                    <DataTable id="t" caption="Attempts" caption_hidden=hidden>
+                        <tbody><tr><td>"1"</td></tr></tbody>
+                    </DataTable>
+                }
+                .into_any()
+            })
+        };
+        let h = table(false);
+        for part in [
+            r#"role="region""#,
+            r#"tabindex="0""#,
+            r#"aria-labelledby="t""#,
+            r#"<caption id="t""#,
+            ">Attempts</caption>",
+        ] {
+            assert!(h.contains(part), "{part}: {h}");
+        }
+        assert!(
+            !h.contains("visually-hidden") && table(true).contains(r#"class="visually-hidden""#)
+        );
+    }
+
+    /// The secondary button is see-through, so in a notice or a confirm it is painted over `bg` first; without that its
+    /// text fell under 4.5:1 on the washes of every dark theme and of ShovelsUp light.
+    #[test]
+    fn a_secondary_button_is_readable_in_a_notice_or_a_confirm() {
+        use crate::testing::{contrast, over};
+        assert!(crate::CSS.contains(
+            ":is(.notice, .confirm) .btn--secondary { background: linear-gradient(var(--accent-2), var(--accent-2)), var(--bg); }"
+        ));
+        for (theme, text, accent, share, bg) in [
+            ("forge dark", "#e6eaf0", "#cd7f32", 0.65, "#0b0e13"),
+            ("forge light", "#11161d", "#8c5a2b", 0.72, "#f6f7f9"),
+            ("shovelsup dark", "#f1ede4", "#ff6a2b", 0.64, "#14110e"),
+            ("shovelsup light", "#1b1f22", "#af4b04", 0.75, "#f4f1ea"),
+            ("kiln dark", "#e8ebf0", "#8ccf4d", 0.48, "#0b0e13"),
+            ("kiln light", "#12161d", "#3d7a1c", 0.76, "#f6f7f9"),
+            ("cityloom dark", "#e8edf2", "#8ab4ff", 0.54, "#0f1317"),
+            ("cityloom light", "#111827", "#1f5ee0", 0.71, "#e2e7ec"),
+        ] {
+            let css = match theme.split(' ').next() {
+                Some("kiln") => include_str!("../../../styles/brands/kiln.css"),
+                Some("cityloom") => include_str!("../../../styles/brands/cityloom.css"),
+                _ => crate::CSS,
+            };
+            // CityLoom writes its share into accent-2 itself; its own crate checks that line.
+            let share_line = format!("--accent-2-share: {}%;", (share * 100.0_f64).round());
+            assert!(
+                theme.starts_with("cityloom") || css.contains(&share_line),
+                "{theme}: {share_line}"
+            );
+            for colour in [text, accent, bg] {
+                assert!(css.contains(colour), "{theme}: {colour}");
+            }
+            let ratio = contrast(text, &over(accent, share, bg));
+            assert!(ratio >= 4.5, "{theme}: {ratio:.2}:1");
+        }
+    }
+
+    #[test]
     fn fields_and_notices_are_readable_in_every_theme() {
         use crate::testing::{Feedback, assert_feedback_shows, over};
         for (token, value) in [
@@ -846,6 +934,17 @@ mod tests {
             ".empty-state__actions",
             ".confirm",
             ".confirm__actions",
+            ".data-table",
+            ".data-table__num",
+            ".tab-list",
+            ".tab-list--vertical",
+            ".tab-list__tab",
+            ".menu-button",
+            ".menu-button__panel",
+            ".menu-button__panel--end",
+            ".menu-button__item",
+            ".copy-button",
+            ".copy-button__outcome",
         ] {
             assert!(crate::CSS.contains(class), "{class}");
         }

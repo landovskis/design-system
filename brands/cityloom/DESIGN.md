@@ -399,7 +399,7 @@ A two-line row (600 name, 13px `ink-2` detail) with a pill at the right; 10px ra
 A pill in Float: green text on white when it works, amber text on amber wash with an inset amber edge when it does not. On pass the checker's tick (a 2px stroke check) draws itself in once. In the editors it sits under the plate, and a separate amber "N checks" pill opens the Checks tab.
 
 ### Tabs and segmented controls
-A `fill` well with 3px padding holding flat segments; the selected segment is white with blue or ink text and Soft shadow. Used for the Notes tabs (Streets/Width, Checks, Changes, Transit/Measures) and the unit switch (blue text when pressed).
+A `fill` well with 3px padding holding flat segments; the selected segment is white with blue or ink text and Soft shadow. Used for the Notes tabs (Streets/Width, Checks, Changes, Transit/Measures) and the unit switch (blue text when pressed). The tabs are the shared Forge ones (`.tab-list`; Leptos `TabList`), 44px high, given this look through tokens.
 
 ### Fields
 White, 10px radius, 36px minimum height, 1px `field-line` border. Focus swaps the border to blue with a 3px accent-wash halo. Invalid is an amber border and amber text. Width fields are right-aligned tabular numbers; the stepper pairs two 38px icon buttons around a 20px/600 centred value. Selects match. A form's field with a visible label, hint and error is the shared Forge form field (`.form-field`; Leptos `FormField`), 44px high, with CityLoom's radius, edge and amber error through tokens.
