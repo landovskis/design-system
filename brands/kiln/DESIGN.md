@@ -72,11 +72,11 @@ components:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.text}"
     rounded: "{rounded.base}"
-  chip-wait:
+  status-tag-warning:
     backgroundColor: "{colors.kiln-warn-bg}"
     textColor: "{colors.kiln-warn-text}"
     rounded: "{rounded.base}"
-  chip-stop:
+  status-tag-stopped:
     backgroundColor: "{colors.kiln-stop-bg}"
     textColor: "{colors.kiln-stop-text}"
     rounded: "{rounded.base}"
@@ -84,11 +84,6 @@ components:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-ink}"
     rounded: "{rounded.base}"
-  tap:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.base}"
-    height: "44px"
 ---
 
 > **Brand layer.** This file extends the shared Landovskis Forge system in `../../DESIGN.md`. It overrides the full colour set, adds `surface-2` (dark, with a light set) and the accent (green instead of orange), and keeps `rounded.base` at 8px (0.5rem). Web tokens map as: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--accent-ink` are the Forge names; Kiln's `--target` is Forge's `--touch`, `--font-mono` and `--font-sans` are `--mono` and `--sans`, and `--warn-bg`, `--warn-text`, `--stop-bg` and `--stop-text` are Kiln-only (`kiln-` prefix here). Source: `crates/kiln-gui/src/shared/theme.css` in `landovskis/kiln`, whose `tokens:start`/`tokens:end` block is the only place a colour or size literal is written.
@@ -109,7 +104,7 @@ Kiln is the factory's console: it lists the work in flight, the pull requests, t
 | **text** | `#e8ebf0` | `#12161d` | Primary text |
 | **muted** | `#9ba6b5` | `#556070` | Secondary text, nav links, freshness, table heads |
 | **line** | `#28303c` | `#d3d9e1` | Every border and divider; 1px |
-| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, chosen card border, tap buttons |
+| **accent** | `#8ccf4d` | `#3d7a1c` | Current nav item underline, chosen card border, outlined buttons |
 | **accent-ink** | `#0b0e13` | `#ffffff` | Text on an accent fill |
 | **focus** | `#8ccf4d` | `#3d7a1c` | Focus ring (equals accent) |
 | **kiln-warn-bg** | `#2b2210` | `#fff3d6` | Warning and notice fill |
@@ -142,7 +137,7 @@ Rules:
 
 ## 5. Elevation and shape
 
-Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, taps, the table wrap and the report. A card's border is `accent-2`, and `accent` when chosen, as in Forge.
+Flat, as in Forge. No shadows. Depth is a hairline `line` border and the step from `bg` to `surface`. One radius, 8px, for bar links, cards, rows, chips, fields, buttons, the data table and the report. A card's border is `accent-2`, and `accent` when chosen, as in Forge.
 
 ## 6. Components
 
@@ -152,21 +147,22 @@ Class names are Kiln's own today; each maps to a Forge common component where on
 - **Card** (`.card`): surface, 1px `accent-2` border, 8px radius, 16px padding; `.card--chosen` takes the full accent border. Forge: `.card`, `.card--chosen`.
 - **Loader**: the shared Forge loader (`.loader`; Leptos `Loader`), drawn by the loader tokens in `kiln.css`: a pot firing in an arched kiln, 3.2s a cycle, `muted` kiln, the heat climbing from `accent-2` to `accent`. A design guess. Kiln ships in both languages: "Loading…" and "Chargement…". A re-brand gets its own accent in it for free, or sets its own loader tokens.
 - **Row** (`.row`): surface, 1px line, 8px radius, 8px by 16px padding; a list item.
-- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. A loop run's end adds a tone: a finished run is a plain chip (the accent never marks pass or fail), `.chip.wait` (blocked on a gate still running or not passed: the warning pair), `.chip.stop` (failed, refused, stopped or handed back: the stop pair).
-- **Run line** (`.run-line`, `.run-link`): a run's end as an underlined chip link to the run, then its time in mono.
+- **Chip** (`.chip`): bg fill, 1px line, 0.875rem. Forge: `.tag`. Used for the phases.
+- **Status tag**: the shared Forge status tag (`.status-tag`; Leptos `StatusTag`), square and inside a hairline by the tag tokens in `kiln.css`. A loop run's end sets its tone: a finished run is plain (`good`; the accent never marks pass or fail), `warning` is blocked on a gate still running or not passed (the warning pair), `stopped` is failed, refused, stopped or handed back (the stop pair).
+- **Run line** (`.run-line`, `.run-link`): a run's end as an underlined status tag link to the run, then its time in mono.
 - **Phases** (`.phases` on a `.row` list of `.chip.phase` items): `.phase.past` plain, `.phase.here` accent fill with accent-ink text (also `aria-current="step"` and strong), `.phase.ahead` muted with a dashed border. `.phase-loop` is a pipeline column's loop and last run under its heading.
-- **Notice**: the shared Forge notice (`.notice`; Leptos `Notice`), drawn by the notice tokens in `kiln.css`: information in `surface-2` and text, a warning (`NoticeTone::Warning`) in the warn pair, an error in the stop pair, each with a 1px line and 8px radius. `.warning` is the app's own stale-data line, in the warn pair.
-- **Field** (`.field`) and **Tap** (`.tap`): surface, text, 1px line (field) or accent (tap), 44px high. Forge: `.btn--secondary` is the nearest; Tap is a candidate to align with it.
+- **Notice**: the shared Forge notice (`.notice`; Leptos `Notice`), drawn by the notice tokens in `kiln.css`: information in `surface-2` and text, a warning (`NoticeTone::Warning`) in the warn pair, an error in the stop pair, each with a 1px line and 8px radius.
+- **Fields and buttons**: the shared Forge form field (`.form-field`; Leptos `FormField`) and buttons (`.btn`; Leptos `Button`), 44px high.
 - **Report** (`.report`): surface, 1px line, mono, 16px padding.
-- **Facts and limits** (`.facts`, `.limits`): definition lists, `dt` muted. **Now** (`.now`), **Waiting** (`.waiting`), **Cards** and **Columns** (`.cards`, `.columns`, `.column`, `.stack`): layout of the dashboard, spaced in `space-3`.
-- **Issue link** (`.issue-link`, with `.key`, `.title`, `.detail`, `.summary`, `.note`): a row's link; the key is mono, the rest text and muted note.
-- **Numbered** (`.numbered`, `.num`): an ordered list with a muted mono number.
-- **Token form** (`.token-form`, `.hidden-panel`): the sign-in field and tap, hidden until needed.
-- **Table wrap** (`.table-wrap`): 1px line, 8px radius, collapsed borders, muted headings.
+- **Facts, limits, what is in flight and what waits**: the shared Forge fact list (`.fact-list`), record list (`.record-list`) and event list (`.event-list`).
+- **Cards** and **Columns** (`.cards`, `.columns`, `.column`, `.stack`): layout of the dashboard, spaced in `space-3`.
+- **Issue link** (`.issue-link`, with `.key`, `.title`, `.detail`, `.note`): a row's link; the key is mono, the rest text and muted note.
+- **Token form** (`.token-form`, `.hidden-panel`): the sign-in field and button, hidden until needed.
+- **Data table**: the shared Forge data table (`.data-table`; Leptos `DataTable`), 1px line, 8px radius, muted headings.
 
 ### Stylesheet
 
-`styles/brands/kiln.css` holds the tokens (Kiln's own names plus the Forge aliases) and every component rule of `theme.css`, nested under `data-brand='kiln'`. Dark is the default; with no `data-theme` the light set follows `prefers-color-scheme`, as in the app. Stories: `stories/kiln.stories.js`.
+`styles/brands/kiln.css` holds the tokens (Kiln's own names plus the Forge aliases) and the component rules Kiln keeps for itself, nested under `data-brand='kiln'`. Dark is the default; with no `data-theme` the light set follows `prefers-color-scheme`, as in the app. Stories: `stories/kiln.stories.js`.
 
 ## 7. Accessibility
 

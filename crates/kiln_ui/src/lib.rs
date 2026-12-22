@@ -73,18 +73,6 @@ pub fn IssueLink(
     }
 }
 
-/// A field, 44px high. `label` is its accessible name.
-#[component]
-pub fn Field(label: Signal<String>, #[prop(optional, into)] kind: Option<String>) -> impl IntoView {
-    view! { <input class="field" type=kind.unwrap_or_else(|| "text".into()) aria-label=move || label.get() /> }
-}
-
-/// A button on the accent border, 44px.
-#[component]
-pub fn Tap(children: Children) -> impl IntoView {
-    view! { <button class="tap" type="button">{children()}</button> }
-}
-
 /// The text of a pass: mono, wrapped.
 #[component]
 pub fn Report(children: Children) -> impl IntoView {
@@ -148,17 +136,6 @@ mod tests {
                 ("#9b1c1c", "#fde8e8"),
             ],
         });
-    }
-
-    #[test]
-    fn a_field_is_named_and_defaults_to_text() {
-        let h = html(|| view! { <Field label="Token".into()/> }.into_any());
-        assert!(
-            h.contains(r#"type="text""#) && h.contains(r#"aria-label="Token""#),
-            "{h}"
-        );
-        let p = html(|| view! { <Field label="Token".into() kind="password"/> }.into_any());
-        assert!(p.contains(r#"type="password""#), "{p}");
     }
 
     #[test]
@@ -248,15 +225,32 @@ mod tests {
             ".cards",
             ".card--chosen",
             ".issue-link",
-            ".warning",
-            ".tap",
-            ".chip.wait",
-            ".chip.stop",
+            ".chip",
             "--stop-text: #9b1c1c",
             ".phase.here",
             ".run-line",
         ] {
             assert!(BRAND_CSS.contains(needle), "{needle}");
+        }
+    }
+
+    #[test]
+    fn the_classes_the_shared_components_replaced_are_gone() {
+        for gone in [
+            ".facts",
+            ".limits",
+            ".now",
+            ".waiting",
+            ".chip.wait",
+            ".chip.stop",
+            ".tap",
+            ".field",
+            ".warning",
+            ".table-wrap",
+            ".numbered",
+            ".summary",
+        ] {
+            assert!(!BRAND_CSS.contains(gone), "{gone}");
         }
     }
 
