@@ -1,5 +1,5 @@
-//! ShovelsUp's components: the civic-record cards, status indicators, chips and toggles of
-//! `styles/brands/shovelsup.css` (`brands/shovelsup/DESIGN.md`). It re-exports `forge_ui`. No wording lives here.
+//! ShovelsUp's components: the civic-record cards of `styles/brands/shovelsup.css`
+//! (`brands/shovelsup/DESIGN.md`). It re-exports `forge_ui`. No wording lives here.
 //! The landing page places `.permit-card` and `.decision-card` absolutely in its hero; elsewhere reset `position`.
 
 use leptos::prelude::*;
@@ -24,35 +24,6 @@ pub const BRAND_FONT_FILES: &[(&str, &[u8])] = &[
         include_bytes!("../../../styles/fonts/archivo.woff2"),
     ),
 ];
-
-/// A council decision's status. Written as text by the caller; the dot and colour only support it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Status {
-    Approved,
-    Proposed,
-    Deferred,
-    Referred,
-    Rejected,
-}
-
-impl Status {
-    /// The modifier class, as in `results_fragment.html`.
-    pub fn class(self) -> &'static str {
-        match self {
-            Self::Approved => "status-indicator status-indicator--approved",
-            Self::Proposed => "status-indicator status-indicator--proposed",
-            Self::Deferred => "status-indicator status-indicator--deferred",
-            Self::Referred => "status-indicator status-indicator--referred",
-            Self::Rejected => "status-indicator status-indicator--rejected",
-        }
-    }
-}
-
-/// A status written as text, with a colour cue.
-#[component]
-pub fn StatusIndicator(status: Status, children: Children) -> impl IntoView {
-    view! { <span class=status.class()>{children()}</span> }
-}
 
 /// One labelled fact of a [`PermitCard`].
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -125,30 +96,10 @@ pub fn DecisionCard(label: Signal<String>, value: Signal<String>) -> impl IntoVi
     }
 }
 
-/// The badge of a project's type.
-#[component]
-pub fn ProjectTypeBadge(children: Children) -> impl IntoView {
-    view! { <span class="project-type-badge">{children()}</span> }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use forge_ui::testing::html;
-
-    #[test]
-    fn a_status_takes_its_modifier_class() {
-        for (s, m) in [
-            (Status::Approved, "approved"),
-            (Status::Deferred, "deferred"),
-            (Status::Rejected, "rejected"),
-        ] {
-            let h = html(move || {
-                view! { <StatusIndicator status=s>"text"</StatusIndicator> }.into_any()
-            });
-            assert!(h.contains(&format!("status-indicator--{m}")), "{h}");
-        }
-    }
 
     #[test]
     fn a_permit_card_has_its_regions_in_order() {
@@ -209,15 +160,17 @@ mod tests {
 
     #[test]
     fn the_stylesheet_holds_the_components_classes() {
-        for c in [
-            ".permit-card",
-            ".decision-card",
-            ".status-indicator--approved",
+        for c in [".permit-card", ".decision-card"] {
+            assert!(BRAND_CSS.contains(c), "{c}");
+        }
+        for gone in [
+            ".status-indicator",
             ".category-chip",
             ".sort-toggle",
             ".project-type-badge",
+            ".search-pagination-prev",
         ] {
-            assert!(BRAND_CSS.contains(c), "{c}");
+            assert!(!BRAND_CSS.contains(gone), "{gone}");
         }
     }
 

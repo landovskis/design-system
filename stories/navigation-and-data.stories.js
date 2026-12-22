@@ -99,7 +99,7 @@ export const FactList = {
 
 export const Folds = {
   render: () => `
-<div><details class="fold"><summary class="fold__summary"><svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg><span class="fold__label">Signals</span> <span class="fold__aside">2 phases</span></summary><div class="fold__body">Body</div></details>
+<div><details class="fold"><summary class="fold__summary"><svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg><h3 class="fold__label">Signals</h3> <span class="fold__aside">2 phases</span> <span class="fold__warning status-tag status-tag--warning">1 problem</span></summary><div class="fold__body">Body</div></details>
 <details class="fold" open><summary class="fold__summary"><svg class="fold__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg><span class="fold__label">Bicycles</span></summary><div class="fold__body">Bicycles turn with the cars.</div></details></div>`,
 };
 

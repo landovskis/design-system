@@ -2,7 +2,7 @@
 // Theme still switches light and dark.
 export default { title: 'CityLoom/Palette', globals: { brand: 'cityloom' } };
 
-const sw = (names) => names.map((n) => `<span class="cl-swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
+const sw = (names) => names.map((n) => `<span class="swatch"><i style="background:var(--${n})"></i>${n}</span>`).join('');
 const names = (prefix, list) => list.map((n) => `${prefix}${n}`);
 
 export const Surfaces = { render: () => sw(['land', 'panel', 'ink', 'ink-2', 'ink-3', 'rule', 'fill', 'field-line']) };

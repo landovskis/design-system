@@ -17,12 +17,3 @@ export const PermitAndDecision = {
 </article>
 <div class="decision-card" style="position:static;max-width:300px"><span class="decision-icon" aria-hidden="true">✓</span><p><span>Decision</span><strong>Approved</strong></p></div>`,
 };
-export const StatusIndicators = {
-  render: () => ['approved', 'proposed', 'deferred', 'referred', 'rejected'].map((s) => `<span class="status-indicator status-indicator--${s}">${s}</span> `).join(''),
-};
-export const ChipsAndToggles = {
-  render: () => `
-<div class="category-chip-row" role="group" aria-label="Category"><a href="#" class="category-chip category-chip-selected" aria-current="true">All categories</a><a href="#" class="category-chip">Housing</a><a href="#" class="category-chip">Roads</a></div>
-<div class="sort-toggle-row" role="group" aria-label="Sort"><a href="#" class="sort-toggle sort-toggle-selected" aria-current="true">Relevance</a><a href="#" class="sort-toggle">Meeting date</a></div>
-<span class="project-type-badge">Residential</span>`,
-};

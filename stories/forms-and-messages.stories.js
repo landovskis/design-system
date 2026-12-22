@@ -1,4 +1,4 @@
-// The shared form field, notice, empty state and confirm question. One markup for every brand: pick a brand in the toolbar.
+// The shared form field, search field, radio choices, notice, empty state and confirm question. One markup for every brand: pick a brand in the toolbar.
 export default { title: 'Forge/Forms and messages' };
 
 const column = (html) => `<div style="display:grid;gap:1.25rem;max-width:32rem">${html}</div>`;
@@ -26,6 +26,36 @@ export const FormFields = {
   <label class="form-field__label" for="f-off">Region</label>
   <input class="form-field__control" id="f-off" type="text" value="Québec" disabled>
 </div>`),
+};
+
+const searchIcon = '<svg class="search-field__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.8 12.8 4 4"></path></svg>';
+
+export const SearchFields = {
+  render: () => column(`
+<form role="search"><div class="search-field">${searchIcon}<input class="search-field__input" type="search" aria-label="Search places" placeholder="Search places"></div></form>
+<form role="search"><div class="form-field">
+  <label class="form-field__label" for="s-address">Address or city</label>
+  <div class="search-field">${searchIcon}<input class="search-field__input" id="s-address" type="search" placeholder="1234 Sherbrooke Street"><button class="btn btn--primary" type="submit">Search</button></div>
+</div></form>`),
+};
+
+// The arrow keys need the Leptos component; here the options only show how they look.
+const radio = (label, { chosen, help, note, off } = {}) => `<div class="radio-group__item"><button class="radio-group__option" type="button" role="radio" aria-checked="${!!chosen}"${off ? ' aria-disabled="true"' : ''} tabindex="${chosen ? 0 : -1}">
+  <span class="radio-group__words"><span class="radio-group__label">${label}</span>${help ? ` <span class="radio-group__help">${help}</span>` : ''}</span>
+  <svg class="radio-group__tick" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"></path></svg></button>${note ? `<p class="radio-group__note">${note}</p>` : ''}</div>`;
+
+export const RadioChoices = {
+  render: () => column(`
+<div class="radio-group" role="radiogroup" aria-label="Where projects are kept">
+  ${radio('On this device', { chosen: true, help: 'Only this browser has them.' })}
+  ${radio('In your account', { help: 'You can open them anywhere you sign in.' })}
+  ${radio('In a shared folder', { off: true, note: 'Your account has no shared folder.' })}
+</div>`),
+};
+
+export const CompactRadioChoices = {
+  render: () => column(`
+<div class="radio-group radio-group--compact" role="radiogroup" aria-label="Surface">${radio('Asphalt')}${radio('Concrete', { chosen: true })}${radio('Brick')}${radio('Grass', { off: true, note: 'Not under a travel lane.' })}</div>`),
 };
 
 export const Notices = {
