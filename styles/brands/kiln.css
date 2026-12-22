@@ -98,7 +98,7 @@
   --text-small: 0.875rem;
   --weight-display: 700;
   --weight-title: 700;
-  --weight-control: 400;                       /* .tap inherits body text */
+  --weight-control: 400;                       /* controls keep the body weight */
   --weight-label: 400;
   --leading-display: 1.25;
   --leading-body: 1.5;
@@ -225,17 +225,7 @@
     margin: 0;
   }
   
-  .warning {
-    margin: var(--space-2) 0;
-    padding: var(--space-2) var(--space-3);
-    background: var(--warn-bg);
-    color: var(--warn-text);
-    border: var(--hair) solid var(--line);
-    border-radius: var(--radius);
-  }
-  
-  .cards,
-  .waiting {
+  .cards {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -261,30 +251,6 @@
   
   .card h3 {
     margin-top: 0;
-  }
-  
-  .facts,
-  .limits {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: var(--space-1) var(--space-3);
-    margin: var(--space-2) 0;
-  }
-  
-  .facts dt,
-  .limits dt {
-    color: var(--muted);
-  }
-  
-  .facts dd,
-  .limits dd {
-    margin: 0;
-    min-width: 0;
-  }
-  
-  .now {
-    margin: 0;
-    padding-left: var(--space-3);
   }
   
   .columns,
@@ -325,18 +291,6 @@
     background: var(--bg);
     color: var(--text);
     font-size: 0.875rem;
-  }
-  
-  /* A loop run's end: finished is a plain chip (the accent never marks pass or fail), waiting takes the warning
-     pair and stopped the stop pair. The chip's words always say which; the colour only repeats them. */
-  .chip.wait {
-    background: var(--warn-bg);
-    color: var(--warn-text);
-  }
-  
-  .chip.stop {
-    background: var(--stop-bg);
-    color: var(--stop-text);
   }
   
   .run-line {
@@ -415,13 +369,6 @@
     color: var(--muted);
   }
   
-  .table-wrap {
-    overflow-x: auto;
-    max-width: 100%;
-    border: var(--hair) solid var(--line);
-    border-radius: var(--radius);
-  }
-  
   table {
     border-collapse: collapse;
     width: 100%;
@@ -458,29 +405,6 @@
     max-width: 28rem;
   }
   
-  .field {
-    min-height: var(--target);
-    width: 100%;
-    padding: 0 var(--space-3);
-    background: var(--surface);
-    color: var(--text);
-    border: var(--hair) solid var(--line);
-    border-radius: var(--radius);
-    font-size: 1rem;
-  }
-  
-  .tap {
-    min-height: var(--target);
-    min-width: var(--target);
-    padding: 0 var(--space-3);
-    background: var(--surface);
-    color: var(--text);
-    border: var(--hair) solid var(--accent);
-    border-radius: var(--radius);
-    font: inherit;
-    cursor: pointer;
-  }
-  
   .report {
     margin: 0;
     width: 100%;
@@ -491,28 +415,6 @@
     font-family: var(--font-mono);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-  }
-  
-  .numbered {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-  
-  .numbered .stack {
-    flex: 1;
-    min-width: 0;
-  }
-  
-  .num {
-    min-height: var(--target);
-    display: inline-flex;
-    align-items: center;
-    color: var(--muted);
-  }
-  
-  .summary {
-    margin: var(--space-2) 0;
   }
 }
 

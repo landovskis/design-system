@@ -7,7 +7,7 @@ Leptos 0.8 components of the design system, one crate per layer. They hold no wo
 | `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`/`IconButton`, `StatusTag`, `RecordList`/`Record`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose`, `Loader`, `FormField`/`TextInput`/`Select`, `Notice`, `EmptyState`, `Confirm`/`ConfirmActions`, `TabList`/`TabItem`/`TabPanel`, `TabLinks`/`TabLink`, `DataTable`, `MenuButton`/`MenuItem`, `CopyButton`, `ChoiceSwitch`/`Choice`, `ChoiceLinks`/`ChoiceLink`, `FactList`/`FactItem`, `Fold`, `EventList`/`EventItem` | `forge_ui::CSS` (`styles/forge.css`) |
 | `cityloom_ui` | `ClCard`, `ClField`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/cityloom.css`), `EDITOR_CSS` (`styles/brands/cityloom-editor.css`, for the editor pages) |
 | `shovelsup_ui` | `PermitCard`, `DecisionCard`, `StatusIndicator`, `ProjectTypeBadge`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/shovelsup.css`) |
-| `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
+| `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Stack`/`Row`, `IssueLink`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
 
 Each crate also exports its typefaces: `forge_ui::FONTS_CSS` and `FONT_FILES`, and a brand's `BRAND_FONTS_CSS` and `BRAND_FONT_FILES` (`styles/fonts/`). Load the fonts stylesheet first and serve its woff2 files beside it (its `url()`s are relative); without them every role falls back to a system stack.
 
@@ -28,10 +28,15 @@ kiln_ui = { git = "https://github.com/landovskis/design-system", tag = "v0.2.0" 
 
 To upgrade, change the tag, run `cargo check`, and commit `Cargo.toml` and `Cargo.lock` together. An app that uses more than one of the crates must give them all the same tag, or Cargo builds a separate copy of `forge_ui` for each.
 
+### From 0.6 to 0.7
+
+- Kiln's `Field` and `Tap` are gone: use the shared `FormField` with a `TextInput`, and `Button`.
+- So are the Kiln classes that shared components replaced: `.facts` and `.limits` (`.fact-list`), `.now` and `.waiting` (`.record-list`), `.chip.wait` and `.chip.stop` (`.status-tag--warning`, `.status-tag--stopped`), `.field` (`.form-field`), `.tap` (`.btn`), `.warning` (`.notice--warning`), `.table-wrap` (`.data-table`), and `.numbered`, `.num` and `.summary`, which nothing used.
+
 ### From 0.5 to 0.6
 
 - Kiln's `Facts` and `Fact` are gone: use the shared `FactList` and `FactItem`. ShovelsUp's `CategoryChips`, `CategoryChip`, `SortToggles` and `SortToggle` are gone: use `ChoiceLinks` (with `pills` for the categories) and `ChoiceLink`.
-- Their old classes (`.facts`, `.category-chip`, `.sort-toggle`) are still in the brands' stylesheets for the apps' own markup, until the apps move to `.fact-list` and `.choice-switch`.
+- Their old classes (`.facts` until 0.7, `.category-chip`, `.sort-toggle`) are still in the brands' stylesheets for the apps' own markup, until the apps move to `.fact-list` and `.choice-switch`.
 
 ### From 0.4 to 0.5
 

@@ -15,21 +15,21 @@ export const HeaderAndNotice = {
 export const CardsAndFacts = {
   render: () => `
 <ul class="cards">
-  <li class="card"><h3>CLM-106</h3><dl class="facts"><dt>State</dt><dd>In review</dd><dt>PR</dt><dd>#412</dd></dl><span class="chip">green</span></li>
-  <li class="card card--chosen" aria-current="true"><h3>CLM-112</h3><dl class="limits"><dt>Rounds</dt><dd>1 of 3</dd></dl><span class="chip">building</span></li>
+  <li class="card"><h3>CLM-106</h3><dl class="fact-list"><div class="fact-list__item"><dt>State</dt><dd>In review</dd></div><div class="fact-list__item"><dt>PR</dt><dd>#412</dd></div></dl><span class="chip">green</span></li>
+  <li class="card card--chosen" aria-current="true"><h3>CLM-112</h3><dl class="fact-list"><div class="fact-list__item"><dt>Rounds</dt><dd>1 of 3</dd></div></dl><span class="chip">building</span></li>
 </ul>`,
 };
 
 export const RowsAndLinks = {
   render: () => `
 <ul class="stack"><li class="row"><a class="issue-link" href="#"><span class="key mono">CLM-106</span><span class="title">Share links for a project</span></a><span class="chip">merged</span></li>
-<li class="row"><div class="numbered"><span class="num">2.</span><ul class="stack"><li class="detail">Second step of the pass</li></ul></div></li></ul>`,
+<li class="row"><span class="detail">Second step of the pass</span></li></ul>`,
 };
 
 export const TableFormReport = {
   render: () => `
-<div class="table-wrap"><table><thead><tr><th>Issue</th><th>Detail</th></tr></thead><tbody><tr><td class="mono">CLM-106</td><td class="detail">Waiting on review</td></tr></tbody></table></div>
-<form class="token-form"><label for="t">Token</label><input class="field" id="t" type="password"><button class="tap" type="button">Save</button></form>
+<div class="data-table" role="region" tabindex="0" aria-labelledby="k-caption"><table><caption id="k-caption" class="visually-hidden">Issues</caption><thead><tr><th scope="col">Issue</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class="mono">CLM-106</td><td class="detail">Waiting on review</td></tr></tbody></table></div>
+<form class="token-form"><div class="form-field"><label class="form-field__label" for="t">Token</label><input class="form-field__control" id="t" type="password"></div><button class="btn btn--outline" type="button">Save</button></form>
 <pre class="report">pass 14: 2 merged, 1 waiting</pre>`,
 };
 
@@ -37,8 +37,8 @@ export const RunsAndPhases = {
   render: () => `
 <ol class="row phases" aria-label="Phases"><li class="chip phase past">Intake</li><li class="chip phase here" aria-current="step"><strong>Build</strong></li><li class="chip phase ahead muted">Merge</li><li class="chip phase ahead muted">Deploy</li></ol>
 <ul class="stack">
-  <li class="detail"><span class="run-line"><a class="chip done run-link" href="#">Deploy run: finished</a> <span class="mono muted">2024-02-29 13:52 UTC</span></span></li>
-  <li class="detail"><span class="run-line"><a class="chip wait run-link" href="#">Deploy run: blocked at wait for the deploy: deployed still running (CI pending)</a> <span class="mono muted">2024-02-29 13:50 UTC</span></span></li>
-  <li class="detail"><span class="run-line"><a class="chip stop run-link" href="#">Deploy run: failed at label deploy-failed: 502</a> <span class="mono muted">2024-02-29 13:41 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="status-tag status-tag--good run-link" href="#">Deploy run: finished</a> <span class="mono muted">2024-02-29 13:52 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="status-tag status-tag--warning run-link" href="#">Deploy run: blocked at wait for the deploy: deployed still running (CI pending)</a> <span class="mono muted">2024-02-29 13:50 UTC</span></span></li>
+  <li class="detail"><span class="run-line"><a class="status-tag status-tag--stopped run-link" href="#">Deploy run: failed at label deploy-failed: 502</a> <span class="mono muted">2024-02-29 13:41 UTC</span></span></li>
 </ul>`,
 };
