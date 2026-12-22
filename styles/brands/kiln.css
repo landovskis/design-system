@@ -142,6 +142,14 @@
   --notice-error-text: var(--stop-text);
 }
 
+/* The shared status tag and quiet button (forge.css), Kiln's way: square, inside a hairline. Good is plain, since Kiln
+   never marks a pass; waiting and stopped are the warning and stop pairs, through the notice's tokens. */
+:root[data-brand='kiln'] {
+  --tag-radius: var(--radius);
+  --tag-good-bg: var(--tag-bg);
+  --tag-good-line: var(--tag-line);
+}
+
 /* The shared loader (forge.css), Kiln's way: a pot firing in an arched kiln, slow and flat. The heat is the accent, so a
    re-brand changes it with the rest of its colours. A design guess, not from the app. */
 :root[data-brand='kiln'] {
