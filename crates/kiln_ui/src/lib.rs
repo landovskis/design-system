@@ -1,4 +1,4 @@
-//! Kiln's components: the console's cards, rows, chips, notices and facts of `styles/brands/kiln.css`
+//! Kiln's components: the console's cards, rows and chips of `styles/brands/kiln.css`
 //! (`brands/kiln/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
 
 use leptos::prelude::*;
@@ -44,23 +44,6 @@ pub fn Cards(children: Children) -> impl IntoView {
 #[component]
 pub fn Chip(children: Children) -> impl IntoView {
     view! { <span class="chip">{children()}</span> }
-}
-
-/// One label and value of [`Facts`].
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Fact {
-    pub label: String,
-    pub value: String,
-}
-
-/// A definition list of facts, two columns.
-#[component]
-pub fn Facts(facts: Vec<Fact>) -> impl IntoView {
-    view! {
-        <dl class="facts">
-            {facts.into_iter().map(|f| view! { <dt>{f.label}</dt><dd>{f.value}</dd> }).collect_view()}
-        </dl>
-    }
 }
 
 /// A list of rows.
@@ -112,18 +95,6 @@ pub fn Report(children: Children) -> impl IntoView {
 mod tests {
     use super::*;
     use forge_ui::testing::html;
-
-    #[test]
-    fn facts_are_a_definition_list_in_order() {
-        let h = html(|| {
-            view! { <Facts facts=vec![Fact { label: "State".into(), value: "In review".into() }]/> }
-                .into_any()
-        });
-        assert!(
-            h.starts_with(r#"<dl class="facts"><dt>State</dt><dd>In review</dd>"#),
-            "{h}"
-        );
-    }
 
     #[test]
     fn an_issue_link_keeps_its_key_apart_from_its_title() {

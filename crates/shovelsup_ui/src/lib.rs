@@ -125,54 +125,6 @@ pub fn DecisionCard(label: Signal<String>, value: Signal<String>) -> impl IntoVi
     }
 }
 
-/// A row of category chips.
-#[component]
-pub fn CategoryChips(label: Signal<String>, children: Children) -> impl IntoView {
-    view! { <div class="category-chip-row" role="group" aria-label=move || label.get()>{children()}</div> }
-}
-
-/// A category chip, a link; `selected` is also `aria-current`.
-#[component]
-pub fn CategoryChip(
-    #[prop(into)] href: String,
-    #[prop(optional)] selected: bool,
-    children: Children,
-) -> impl IntoView {
-    view! {
-        <a
-            href=href
-            class=if selected { "category-chip category-chip-selected" } else { "category-chip" }
-            aria-current=selected.then_some("true")
-        >
-            {children()}
-        </a>
-    }
-}
-
-/// A row of sort toggles.
-#[component]
-pub fn SortToggles(label: Signal<String>, children: Children) -> impl IntoView {
-    view! { <div class="sort-toggle-row" role="group" aria-label=move || label.get()>{children()}</div> }
-}
-
-/// One sort toggle, a link.
-#[component]
-pub fn SortToggle(
-    #[prop(into)] href: String,
-    #[prop(optional)] selected: bool,
-    children: Children,
-) -> impl IntoView {
-    view! {
-        <a
-            href=href
-            class=if selected { "sort-toggle sort-toggle-selected" } else { "sort-toggle" }
-            aria-current=selected.then_some("true")
-        >
-            {children()}
-        </a>
-    }
-}
-
 /// The badge of a project's type.
 #[component]
 pub fn ProjectTypeBadge(children: Children) -> impl IntoView {
@@ -252,22 +204,6 @@ mod tests {
             h.contains(r#"class="decision-icon" aria-hidden="true""#)
                 && h.contains("<strong>Approved</strong>"),
             "{h}"
-        );
-    }
-
-    #[test]
-    fn the_selected_chip_and_toggle_are_current() {
-        let chip = html(|| {
-            view! { <CategoryChip href="/a" selected=true>"All"</CategoryChip> }.into_any()
-        });
-        assert!(
-            chip.contains("category-chip-selected") && chip.contains(r#"aria-current="true""#),
-            "{chip}"
-        );
-        let other = html(|| view! { <SortToggle href="/b">"Date"</SortToggle> }.into_any());
-        assert!(
-            !other.contains("aria-current") && !other.contains("selected"),
-            "{other}"
         );
     }
 
