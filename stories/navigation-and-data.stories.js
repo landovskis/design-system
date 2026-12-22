@@ -6,7 +6,7 @@ export const Tabs = {
   render: () => `
 <div class="tab-list" role="tablist" aria-label="Notes">
   <button class="tab-list__tab" type="button" role="tab" id="t-streets" aria-controls="t-streets-panel" aria-selected="true" tabindex="0">Streets</button>
-  <button class="tab-list__tab" type="button" role="tab" id="t-checks" aria-controls="t-checks-panel" aria-selected="false" tabindex="-1">Checks</button>
+  <button class="tab-list__tab" type="button" role="tab" id="t-checks" aria-controls="t-checks-panel" aria-selected="false" tabindex="-1"><span>Checks</span><span class="tab-list__count status-tag status-tag--warning" aria-hidden="true">3</span> <span class="visually-hidden">3 failing</span></button>
   <button class="tab-list__tab" type="button" role="tab" id="t-changes" aria-controls="t-changes-panel" aria-selected="false" tabindex="-1">Changes</button>
 </div>
 <div class="tab-panel" role="tabpanel" id="t-streets-panel" aria-labelledby="t-streets" tabindex="0">Two streets meet here.</div>
@@ -60,4 +60,24 @@ export const CopyButton = {
   render: () => `
 <p><span class="copy-button"><button class="btn btn--secondary" type="button">Copy link</button><span class="copy-button__outcome" role="status"></span></span></p>
 <p><span class="copy-button"><button class="btn btn--secondary" type="button">Copy link</button><span class="copy-button__outcome" role="status">Copied</span></span></p>`,
+};
+
+export const StatusTags = {
+  render: () => `
+<p style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="status-tag">French</span><span class="status-tag status-tag--accent">In force</span><span class="status-tag status-tag--good">Approved</span><span class="status-tag status-tag--warning">Waiting</span><span class="status-tag status-tag--stopped">Refused</span></p>`,
+};
+
+export const RecordList = {
+  render: () => `
+<ul class="record-list" role="list">
+  <li class="record">
+    <div class="record__main"><a class="record__title" href="#106"><span class="record__code">CLM-106</span> <span>Share links</span></a><div class="record__detail">Changed yesterday</div></div>
+    <div class="record__aside"><span class="status-tag status-tag--warning">Waiting</span></div>
+    <div class="record__actions"><button class="btn btn--outline" type="button">Rename</button><button class="btn btn--quiet" type="button">Delete</button></div>
+  </li>
+  <li class="record">
+    <div class="record__main"><span class="record__title"><span>Main Street</span></span><div class="record__detail">Two streets, no name given</div></div>
+    <div class="record__aside"><span class="status-tag status-tag--good">Approved</span></div>
+  </li>
+</ul>`,
 };

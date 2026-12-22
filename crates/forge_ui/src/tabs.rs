@@ -4,11 +4,24 @@ use leptos::ev::KeyboardEvent;
 use leptos::prelude::*;
 use leptos::wasm_bindgen::JsCast;
 
-/// One tab of a [`TabList`]: its element id, unique on the page, and its words.
+use crate::StatusTone;
+
+/// A number after a tab's words: how many there are of what its panel lists.
+#[derive(Clone)]
+pub struct TabCount {
+    /// Shown in the tab; empty shows nothing.
+    pub value: Signal<String>,
+    /// What a screen reader says for it ("3 checks failing").
+    pub name: Signal<String>,
+    pub tone: Signal<StatusTone>,
+}
+
+/// One tab of a [`TabList`]: its element id, unique on the page, its words, and an optional count after them.
 #[derive(Clone)]
 pub struct TabItem {
     pub id: String,
     pub label: Signal<String>,
+    pub count: Option<TabCount>,
 }
 
 impl TabItem {
@@ -16,7 +29,23 @@ impl TabItem {
         Self {
             id: id.into(),
             label: label.into(),
+            count: None,
         }
+    }
+
+    /// The tab with a count after its words. `name` is what a screen reader says for it, so it says of what.
+    pub fn with_count(
+        mut self,
+        value: impl Into<Signal<String>>,
+        name: impl Into<Signal<String>>,
+        tone: impl Into<Signal<StatusTone>>,
+    ) -> Self {
+        self.count = Some(TabCount {
+            value: value.into(),
+            name: name.into(),
+            tone: tone.into(),
+        });
+        self
     }
 }
 
@@ -37,6 +66,18 @@ fn tab_move(key: &str, vertical: bool, at: usize, count: usize) -> Option<usize>
         "Home" => Some(0),
         "End" => Some(count - 1),
         _ => None,
+    }
+}
+
+fn count_view(TabCount { value, name, tone }: TabCount) -> impl IntoView {
+    move || {
+        (!value.with(|v| v.is_empty())).then(|| {
+            view! {
+                <span class=format!("tab-list__count {}", tone.get().class()) aria-hidden="true">{value.get()}</span>
+                " "
+                <span class="visually-hidden">{name.get()}</span>
+            }
+        })
     }
 }
 
@@ -79,7 +120,7 @@ pub fn TabList(
     let tabs = tabs
         .into_iter()
         .enumerate()
-        .map(|(n, TabItem { id, label })| {
+        .map(|(n, TabItem { id, label, count })| {
             let panel = format!("{id}-panel");
             let target = id.clone();
             view! {
@@ -93,7 +134,8 @@ pub fn TabList(
                     tabindex=move || if at.get().unwrap_or(0) == n { "0" } else { "-1" }
                     on:click=move |_| on_select.run(target.clone())
                 >
-                    {move || label.get()}
+                    <span>{move || label.get()}</span>
+                    {count.map(count_view)}
                 </button>
             }
         })
@@ -217,6 +259,32 @@ mod tests {
         assert_eq!(h.matches(r#"aria-selected="false""#).count(), 2, "{h}");
         assert_eq!(h.matches(r#"tabindex="0""#).count(), 1, "{h}");
         assert!(h.find(r#"tabindex="0""#) < h.find("</button>"), "{h}");
+    }
+
+    #[test]
+    fn a_tab_s_count_is_said_in_words_and_absent_while_empty() {
+        let with = |value: &'static str| {
+            html(move || {
+                let tabs = vec![TabItem::new("a", "Checks").with_count(
+                    value.to_string(),
+                    "3 failing".to_string(),
+                    StatusTone::Warning,
+                )];
+                view! { <TabList label="Notes" tabs=tabs selected="a" on_select=|_| {}/> }
+                    .into_any()
+            })
+        };
+        let h = with("3");
+        assert!(
+            h.contains(r#"class="tab-list__count status-tag status-tag--warning""#)
+                && h.contains(r#"<span class="visually-hidden">3 failing</span>"#),
+            "{h}"
+        );
+        let none = with("");
+        assert!(
+            !none.contains("count") && !none.contains("failing"),
+            "{none}"
+        );
     }
 
     #[test]

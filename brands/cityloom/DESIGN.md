@@ -381,11 +381,13 @@ A single floating 64px card (grid: logo, centred search up to 640px or the switc
 The shared Forge loader (`.loader`), drawn by the loader tokens in `cityloom.css`: a blue route finding its way through the blocks of a street plan to a marker, 2.8s a cycle. Blocks in `ink-3`, route and marker in the blue; no amber and no green, which mean trouble and a pass. A design guess.
 
 ### Buttons
+The shared Forge buttons (`.btn`; Leptos `Button`), 44px high, take this look through tokens. The editors' own are denser:
+
 - **Shape:** 12px radius, 40px minimum height (44px on coarse pointers), 14px/600 text, white fill, 1px `field-line` border, 8px icon gap.
 - **Default:** white on `ink`, hover `fill`.
 - **Quiet:** transparent, `ink-2`; hover `fill`; open or pressed uses accent wash and blue text.
 - **Filled blue:** Add a piece (editor tools), Search (home and map search): `accent` fill, `accent-ink` text, hover darkens with `brightness(0.94)`. Only one per screen.
-- **Danger** (`.cl-btn--danger`, `ClButtonKind::Danger`): the default shape with `danger` text; on hover a red fill and border with `danger-ink` (panel-coloured) text. Never blue.
+- **Danger** (`.btn.danger` in the editors): the default shape with `danger` text; on hover a red fill and border with `danger-ink` (panel-coloured) text. Never blue.
 - **Icon button:** 32px (38px stepper) square, 10px radius, 14px stroke icons at 1.6 to 1.7 width, round caps. Icons are inline SVG strokes in `currentColor`, never glyphs.
 - **Disabled:** `ink-3`, 60% opacity.
 
@@ -393,7 +395,7 @@ The shared Forge loader (`.loader`), drawn by the loader tokens in `cityloom.css
 The first thing in the bar and the largest control. 46px tall, 14px radius, land fill at rest; on focus it turns white with a blue border and a 3px blue wash halo. A results popover is a Float card with the selected row in accent wash. On the home page the field is 64px tall with a 2px grey-blue border, a 26px blue magnifier, and a filled blue Search button inside its right edge.
 
 ### Place rows and status pills
-A two-line row (600 name, 13px `ink-2` detail) with a pill at the right; 10px radius, row hover and current in accent wash, keyboard focus a 2px inset blue ring. A pill is blue on accent wash (normal) or amber on amber wash (needs attention). Attention rows are listed first.
+A two-line row (600 name, 13px `ink-2` detail) with a pill at the right; 10px radius, row hover and current in accent wash, keyboard focus a 2px inset blue ring. A pill is blue on accent wash (normal) or amber on amber wash (needs attention). Attention rows are listed first. The pill is the shared status tag (`.status-tag`; Leptos `StatusTag`), without an edge.
 
 ### Status chip
 A pill in Float: green text on white when it works, amber text on amber wash with an inset amber edge when it does not. On pass the checker's tick (a 2px stroke check) draws itself in once. In the editors it sits under the plate, and a separate amber "N checks" pill opens the Checks tab.

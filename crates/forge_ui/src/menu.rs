@@ -6,6 +6,7 @@ use leptos::ev;
 use leptos::html;
 use leptos::prelude::*;
 use leptos::wasm_bindgen::JsCast;
+use leptos::web_sys::{Element, EventTarget, HtmlElement, Node};
 
 use crate::ButtonKind;
 
@@ -50,8 +51,8 @@ pub fn MenuButton(
     };
     let panel_id = format!("{id}-panel");
     let named_by = id.clone();
-    let holds = move |target: Option<leptos::web_sys::EventTarget>| {
-        let node = target.and_then(|t| t.dyn_into::<leptos::web_sys::Node>().ok());
+    let holds = move |target: Option<EventTarget>| {
+        let node = target.and_then(|t| t.dyn_into::<Node>().ok());
         root.get_untracked()
             .is_some_and(|root| root.contains(node.as_ref()))
     };
@@ -107,6 +108,95 @@ pub fn MenuButton(
                 <Provider value=menu>{children()}</Provider>
             </div>
         </div>
+    }
+}
+
+/// Makes the menus written as plain HTML on a page work, as [`MenuButton`] does by itself, for as long as the page is open.
+/// Call it once, in the browser. A menu drawn later works too.
+///
+/// It takes the markup of [`MenuButton`] with `data-menu` on its root:
+/// `div.menu-button[data-menu] > button[aria-expanded=false][aria-controls=x] + div#x.menu-button__panel[hidden][tabindex=-1]`.
+pub fn bind_menus() {
+    let open_menus = || {
+        let found = document().query_selector_all(".menu-button[data-menu]");
+        found
+            .into_iter()
+            .flat_map(|all| (0..all.length()).filter_map(move |i| all.item(i)))
+            .filter_map(|menu| menu.dyn_into::<Element>().ok())
+            .filter(|menu| {
+                parts(menu).is_some_and(|(button, _)| {
+                    button.get_attribute("aria-expanded").as_deref() == Some("true")
+                })
+            })
+    };
+    let close_unless_in = move |target: Option<EventTarget>| {
+        let node = target.and_then(|t| t.dyn_into::<Node>().ok());
+        for menu in open_menus().filter(|menu| !menu.contains(node.as_ref())) {
+            show(&menu, false);
+        }
+    };
+    let close_and_focus = |menu: &Element| {
+        show(menu, false);
+        if let Some((button, _)) = parts(menu) {
+            let _ = button.focus();
+        }
+    };
+    // Each stays for the life of the page.
+    let _ = window_event_listener(ev::click, move |e| {
+        let Some(target) = e.target().and_then(|t| t.dyn_into::<Element>().ok()) else {
+            return;
+        };
+        let Some(menu) = target.closest(".menu-button[data-menu]").ok().flatten() else {
+            return;
+        };
+        let Some((button, _)) = parts(&menu) else {
+            return;
+        };
+        if button.contains(Some(&target)) {
+            show(
+                &menu,
+                button.get_attribute("aria-expanded").as_deref() != Some("true"),
+            );
+        } else if target
+            .closest(".menu-button__item")
+            .ok()
+            .flatten()
+            .is_some()
+        {
+            close_and_focus(&menu);
+        }
+    });
+    let _ = window_event_listener(ev::pointerdown, move |e| close_unless_in(e.target()));
+    let _ = window_event_listener(ev::focusin, move |e| close_unless_in(e.target()));
+    let _ = window_event_listener(ev::keydown, move |e| {
+        if e.key() == "Escape"
+            && let Some(menu) = open_menus().next()
+        {
+            // Escape closes only this, not what else the page closes with it.
+            e.stop_immediate_propagation();
+            close_and_focus(&menu);
+        }
+    });
+}
+
+/// The button and the panel of a menu written as plain HTML.
+fn parts(menu: &Element) -> Option<(HtmlElement, HtmlElement)> {
+    let button = menu
+        .query_selector("button[aria-controls]")
+        .ok()??
+        .dyn_into::<HtmlElement>()
+        .ok()?;
+    let panel = document()
+        .get_element_by_id(&button.get_attribute("aria-controls")?)?
+        .dyn_into()
+        .ok()?;
+    Some((button, panel))
+}
+
+fn show(menu: &Element, open: bool) {
+    if let Some((button, panel)) = parts(menu) {
+        panel.set_hidden(!open);
+        let _ = button.set_attribute("aria-expanded", if open { "true" } else { "false" });
     }
 }
 

@@ -4,8 +4,8 @@ Leptos 0.8 components of the design system, one crate per layer. They hold no wo
 
 | Crate | Holds | Stylesheet |
 |-------|-------|------------|
-| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose`, `Loader`, `FormField`/`TextInput`/`Select`, `Notice`, `EmptyState`, `Confirm`/`ConfirmActions`, `TabList`/`TabItem`/`TabPanel`, `TabLinks`/`TabLink`, `DataTable`, `MenuButton`/`MenuItem`, `CopyButton` | `forge_ui::CSS` (`styles/forge.css`) |
-| `cityloom_ui` | `ClButton`, `ClCard`, `Pill`, `ClField`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/cityloom.css`), `EDITOR_CSS` (`styles/brands/cityloom-editor.css`, for the editor pages) |
+| `forge_ui` | The Forge common components of `DESIGN.md` section 7: `SiteHeader`/`Brand`/`BrandMark`/`SiteNav`/`NavLink`/`LangSwitch`, `Button`/`IconButton`, `StatusTag`, `RecordList`/`Record`, `Card`, `Tags`/`Tag`, `Eyebrow`, `Lede`, `Window`, `Prose`, `Loader`, `FormField`/`TextInput`/`Select`, `Notice`, `EmptyState`, `Confirm`/`ConfirmActions`, `TabList`/`TabItem`/`TabPanel`, `TabLinks`/`TabLink`, `DataTable`, `MenuButton`/`MenuItem`, `CopyButton` | `forge_ui::CSS` (`styles/forge.css`) |
+| `cityloom_ui` | `ClCard`, `ClField`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/cityloom.css`), `EDITOR_CSS` (`styles/brands/cityloom-editor.css`, for the editor pages) |
 | `shovelsup_ui` | `PermitCard`, `DecisionCard`, `StatusIndicator`, `CategoryChips`/`CategoryChip`, `SortToggles`/`SortToggle`, `ProjectTypeBadge`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/shovelsup.css`) |
 | `kiln_ui` | `KilnCard`/`Cards`, `Chip`, `Facts`, `Stack`/`Row`, `IssueLink`, `Field`, `Tap`, `Report`; re-exports `forge_ui` | `BRAND_CSS` (`styles/brands/kiln.css`) |
 
@@ -27,6 +27,12 @@ kiln_ui = { git = "https://github.com/landovskis/design-system", tag = "v0.2.0" 
 ```
 
 To upgrade, change the tag, run `cargo check`, and commit `Cargo.toml` and `Cargo.lock` together. An app that uses more than one of the crates must give them all the same tag, or Cargo builds a separate copy of `forge_ui` for each.
+
+### From 0.4 to 0.5
+
+- CityLoom's own `ClButton` and `Pill` (`.cl-btn`, `.cl-pill`) are gone: use the shared `Button` (`Outline` for the default, `Quiet`, `Primary` for Add, `Danger`) and `StatusTag`.
+- The secondary button is painted over `bg` everywhere, with a rim of its own colour. Drop any rule of yours that did it.
+- A tab's words are in a `<span>`, and `TabItem` has a `count`; make one with `TabItem::new`.
 
 ### From 0.3 to 0.4
 

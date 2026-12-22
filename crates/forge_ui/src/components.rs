@@ -8,8 +8,12 @@ pub enum ButtonKind {
     /// Accent fill, `accent-ink` text.
     #[default]
     Primary,
-    /// Transparent, `line` border; the border turns accent on hover.
+    /// `accent-2` fill (a lighter fill of the accent), `text` colour.
     Secondary,
+    /// `surface`, an edge that shows; for an action that is not the page's main one.
+    Outline,
+    /// No fill and no edge until it is pointed at or open: for a bar, or many actions side by side.
+    Quiet,
     /// For an action that destroys or discards (delete, remove, start over): the brand's error colour (`danger`
     /// fill, `danger-ink` text), never the accent.
     Danger,
@@ -20,6 +24,8 @@ impl ButtonKind {
         match self {
             Self::Primary => "btn btn--primary",
             Self::Secondary => "btn btn--secondary",
+            Self::Outline => "btn btn--outline",
+            Self::Quiet => "btn btn--quiet",
             Self::Danger => "btn btn--danger",
         }
     }
@@ -75,16 +81,50 @@ pub fn LangSwitch(
     view! { <a class="lang-switch" href=href lang=lang.clone() hreflang=lang>{children()}</a> }
 }
 
-/// A button, or a link that looks like one when `href` is given. 44px high, brand radius.
+/// A button, or a link that looks like one when `href` is given. 44px high, brand radius. `submit` makes it send the form
+/// it is in; `disabled` is for a button, never a link.
 #[component]
 pub fn Button(
     #[prop(optional)] kind: ButtonKind,
     #[prop(optional, into)] href: Option<String>,
+    #[prop(optional)] submit: bool,
+    #[prop(optional, into)] disabled: Signal<bool>,
     children: Children,
 ) -> impl IntoView {
     match href {
         Some(href) => view! { <a class=kind.class() href=href>{children()}</a> }.into_any(),
-        None => view! { <button class=kind.class() type="button">{children()}</button> }.into_any(),
+        None => view! {
+            <button
+                class=kind.class()
+                type=if submit { "submit" } else { "button" }
+                disabled=move || disabled.get()
+            >
+                {children()}
+            </button>
+        }
+        .into_any(),
+    }
+}
+
+/// A square button that is only an icon (the child, an svg with `aria-hidden="true"`): close, more, undo. `label` is its
+/// name, and its tooltip.
+#[component]
+pub fn IconButton(
+    #[prop(into)] label: Signal<String>,
+    #[prop(default = ButtonKind::Quiet)] kind: ButtonKind,
+    #[prop(optional, into)] disabled: Signal<bool>,
+    children: Children,
+) -> impl IntoView {
+    view! {
+        <button
+            class=format!("{} btn--icon", kind.class())
+            type="button"
+            aria-label=move || label.get()
+            title=move || label.get()
+            disabled=move || disabled.get()
+        >
+            {children()}
+        </button>
     }
 }
 
@@ -199,7 +239,8 @@ pub fn FormField(
 }
 
 /// A one-line input, in a [`FormField`]. `kind` is its `type` (`text` unless given). Everything else goes on the input
-/// itself: `attr:name`, `attr:autocomplete`, `prop:value`, `on:input`, `node_ref`.
+/// itself: `attr:name`, `attr:autocomplete`, `prop:value`, `on:input`. A `node_ref` goes after a `{..}`:
+/// `<TextInput {..} node_ref=field/>`.
 #[component]
 pub fn TextInput(#[prop(default = "text".into(), into)] kind: String) -> impl IntoView {
     let field = use_context::<FieldContext>();
@@ -760,6 +801,73 @@ mod tests {
     }
 
     #[test]
+    fn a_button_can_submit_or_be_disabled_and_is_neither_unless_told() {
+        let plain = html(|| view! { <Button kind=ButtonKind::Outline>"Save"</Button> }.into_any());
+        assert!(
+            plain.contains(r#"class="btn btn--outline""#) && plain.contains(r#"type="button""#),
+            "{plain}"
+        );
+        assert!(!plain.contains("disabled"), "{plain}");
+        let send = html(|| view! { <Button submit=true disabled=true>"Save"</Button> }.into_any());
+        assert!(
+            send.contains(r#"type="submit""#) && send.contains("disabled"),
+            "{send}"
+        );
+    }
+
+    #[test]
+    fn an_icon_button_is_named() {
+        let h = html(|| {
+            view! { <IconButton label="Close"><svg aria-hidden="true"></svg></IconButton> }
+                .into_any()
+        });
+        assert!(
+            h.contains(r#"class="btn btn--quiet btn--icon""#)
+                && h.contains(r#"aria-label="Close""#),
+            "{h}"
+        );
+    }
+
+    /// A tag's words are in `text` on 14% of its tone over `surface`; its edge is the tone. (Kiln and CityLoom set their own.)
+    #[test]
+    fn status_tags_are_readable_and_their_edge_shows() {
+        use crate::testing::{contrast, over};
+        for (theme, text, surface, tones) in [
+            (
+                "forge dark",
+                "#e6eaf0",
+                "#11161d",
+                ["#cd7f32", "#4cc38a", "#ff8a3d", "#ff5d5d"],
+            ),
+            (
+                "forge light",
+                "#11161d",
+                "#ffffff",
+                ["#8c5a2b", "#17784a", "#c2410c", "#c0272d"],
+            ),
+            (
+                "shovelsup dark",
+                "#f1ede4",
+                "#1d1914",
+                ["#ff6a2b", "#4cc38a", "#ff8a3d", "#ff5d5d"],
+            ),
+            (
+                "shovelsup light",
+                "#1b1f22",
+                "#ffffff",
+                ["#af4b04", "#276a4d", "#c2410c", "#c0272d"],
+            ),
+        ] {
+            for tone in tones {
+                let ratio = contrast(text, &over(tone, 0.14, surface));
+                assert!(ratio >= 4.5, "{theme}: {tone} {ratio:.2}:1");
+                let edge = contrast(tone, surface);
+                assert!(edge >= 3.0, "{theme}: edge {tone} {edge:.2}:1");
+            }
+        }
+    }
+
+    #[test]
     fn a_data_table_scrolls_in_a_named_box_the_keyboard_reaches() {
         let table = |hidden: bool| {
             html(move || {
@@ -786,23 +894,80 @@ mod tests {
         );
     }
 
-    /// The secondary button is see-through, so in a notice or a confirm it is painted over `bg` first; without that its
-    /// text fell under 4.5:1 on the washes of every dark theme and of ShovelsUp light.
+    /// `accent-2` is see-through, so the secondary button is painted over `bg` first; without that its text fell under
+    /// 4.5:1 on notices, and on `surface-2` in the dark themes and ShovelsUp light. Its rim, `accent-2` once more over the
+    /// fill, keeps its edge at 3:1.
     #[test]
-    fn a_secondary_button_is_readable_in_a_notice_or_a_confirm() {
+    fn a_secondary_button_is_readable_and_shows_wherever_it_sits() {
         use crate::testing::{contrast, over};
         assert!(crate::CSS.contains(
-            ":is(.notice, .confirm) .btn--secondary { background: linear-gradient(var(--accent-2), var(--accent-2)), var(--bg); }"
+            ".btn--secondary { background: linear-gradient(var(--accent-2), var(--accent-2)), var(--bg); color: var(--text); border-color: var(--accent-2); }"
         ));
-        for (theme, text, accent, share, bg) in [
-            ("forge dark", "#e6eaf0", "#cd7f32", 0.65, "#0b0e13"),
-            ("forge light", "#11161d", "#8c5a2b", 0.72, "#f6f7f9"),
-            ("shovelsup dark", "#f1ede4", "#ff6a2b", 0.64, "#14110e"),
-            ("shovelsup light", "#1b1f22", "#af4b04", 0.75, "#f4f1ea"),
-            ("kiln dark", "#e8ebf0", "#8ccf4d", 0.48, "#0b0e13"),
-            ("kiln light", "#12161d", "#3d7a1c", 0.76, "#f6f7f9"),
-            ("cityloom dark", "#e8edf2", "#8ab4ff", 0.54, "#0f1317"),
-            ("cityloom light", "#111827", "#1f5ee0", 0.71, "#e2e7ec"),
+        for (theme, text, accent, share, bg, surface_2) in [
+            (
+                "forge dark",
+                "#e6eaf0",
+                "#cd7f32",
+                0.65,
+                "#0b0e13",
+                "#171d26",
+            ),
+            (
+                "forge light",
+                "#11161d",
+                "#8c5a2b",
+                0.72,
+                "#f6f7f9",
+                "#eef1f5",
+            ),
+            (
+                "shovelsup dark",
+                "#f1ede4",
+                "#ff6a2b",
+                0.64,
+                "#14110e",
+                "#27221b",
+            ),
+            (
+                "shovelsup light",
+                "#1b1f22",
+                "#af4b04",
+                0.75,
+                "#f4f1ea",
+                "#ebe7dd",
+            ),
+            (
+                "kiln dark",
+                "#e8ebf0",
+                "#8ccf4d",
+                0.48,
+                "#0b0e13",
+                "#1a222d",
+            ),
+            (
+                "kiln light",
+                "#12161d",
+                "#3d7a1c",
+                0.76,
+                "#f6f7f9",
+                "#eef1f5",
+            ),
+            (
+                "cityloom dark",
+                "#e8edf2",
+                "#8ab4ff",
+                0.54,
+                "#0f1317",
+                "#252d35",
+            ),
+            (
+                "cityloom light",
+                "#111827",
+                "#1f5ee0",
+                0.71,
+                "#e2e7ec",
+                "#f1f3f5",
+            ),
         ] {
             let css = match theme.split(' ').next() {
                 Some("kiln") => include_str!("../../../styles/brands/kiln.css"),
@@ -815,11 +980,14 @@ mod tests {
                 theme.starts_with("cityloom") || css.contains(&share_line),
                 "{theme}: {share_line}"
             );
-            for colour in [text, accent, bg] {
+            for colour in [text, accent, bg, surface_2] {
                 assert!(css.contains(colour), "{theme}: {colour}");
             }
-            let ratio = contrast(text, &over(accent, share, bg));
+            let fill = over(accent, share, bg);
+            let ratio = contrast(text, &fill);
             assert!(ratio >= 4.5, "{theme}: {ratio:.2}:1");
+            let edge = contrast(&over(accent, share, &fill), surface_2);
+            assert!(edge >= 3.0, "{theme}: edge {edge:.2}:1");
         }
     }
 
@@ -939,6 +1107,23 @@ mod tests {
             ".tab-list",
             ".tab-list--vertical",
             ".tab-list__tab",
+            ".tab-list__count",
+            ".btn--outline",
+            ".btn--quiet",
+            ".btn--icon",
+            ".status-tag",
+            ".status-tag--accent",
+            ".status-tag--good",
+            ".status-tag--warning",
+            ".status-tag--stopped",
+            ".record-list",
+            ".record",
+            ".record__title",
+            ".record__code",
+            ".record__detail",
+            ".record__aside",
+            ".record__actions",
+            ".record__more",
             ".menu-button",
             ".menu-button__panel",
             ".menu-button__panel--end",

@@ -1,4 +1,4 @@
-//! CityLoom's components: the floating white cards, the buttons, pills and fields of `styles/brands/cityloom.css`
+//! CityLoom's components: the floating white cards and the fields of `styles/brands/cityloom.css`
 //! (`brands/cityloom/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
 //! Colour comes from the tokens, so the same markup follows `data-theme`.
 
@@ -29,51 +29,6 @@ pub const BRAND_FONT_FILES: &[(&str, &[u8])] = &[
 /// the editors' panel widths). Load it after [`BRAND_CSS`], on the street and junction pages only.
 pub const EDITOR_CSS: &str = include_str!("../../../styles/brands/cityloom-editor.css");
 
-/// How a [`ClButton`] looks.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum ClButtonKind {
-    /// White, 1px `field-line` border.
-    #[default]
-    Default,
-    /// Transparent; `pressed` shows the accent wash. For toggles such as Piece details and Notes.
-    Quiet,
-    /// The one filled blue button of a screen.
-    Add,
-    /// Delete or start over: `danger` text, and a `danger` fill on hover. Never the accent.
-    Danger,
-}
-
-impl ClButtonKind {
-    fn class(self) -> &'static str {
-        match self {
-            Self::Default => "cl-btn",
-            Self::Quiet => "cl-btn cl-btn--quiet",
-            Self::Add => "cl-btn cl-btn--add",
-            Self::Danger => "cl-btn cl-btn--danger",
-        }
-    }
-}
-
-/// A CityLoom button. `pressed` is for a toggle: it sets `aria-expanded`, which the quiet style shows.
-#[component]
-pub fn ClButton(
-    #[prop(optional)] kind: ClButtonKind,
-    #[prop(optional, into)] pressed: Option<Signal<bool>>,
-    #[prop(optional, into)] disabled: Signal<bool>,
-    children: Children,
-) -> impl IntoView {
-    view! {
-        <button
-            class=kind.class()
-            type="button"
-            aria-expanded=move || pressed.map(|p| p.get().to_string())
-            disabled=move || disabled.get()
-        >
-            {children()}
-        </button>
-    }
-}
-
 /// A white card with a 1px `accent-2` border (the full accent when `chosen`) and a soft shadow, or the floating
 /// shadow over a map.
 #[component]
@@ -90,26 +45,6 @@ pub fn ClCard(
         class.push_str(" cl-card--chosen");
     }
     view! { <div class=class>{children()}</div> }
-}
-
-/// What a [`Pill`] says: blue is normal, amber needs attention, green passes.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Tone {
-    #[default]
-    Normal,
-    Warn,
-    Ok,
-}
-
-/// A status pill. Its word is the caller's; colour alone never says the status.
-#[component]
-pub fn Pill(#[prop(optional)] tone: Tone, children: Children) -> impl IntoView {
-    let class = match tone {
-        Tone::Normal => "cl-pill",
-        Tone::Warn => "cl-pill cl-pill--warn",
-        Tone::Ok => "cl-pill cl-pill--ok",
-    };
-    view! { <span class=class>{children()}</span> }
 }
 
 /// A text field. `label` is its accessible name; `invalid` is for a value that does not fit.
@@ -135,26 +70,6 @@ mod tests {
     use forge_ui::testing::html;
 
     #[test]
-    fn a_toggle_says_whether_it_is_open() {
-        let open = html(|| {
-            view! { <ClButton kind=ClButtonKind::Quiet pressed=true>"Notes"</ClButton> }.into_any()
-        });
-        assert!(
-            open.contains(r#"class="cl-btn cl-btn--quiet""#)
-                && open.contains(r#"aria-expanded="true""#),
-            "{open}"
-        );
-        let plain = html(|| view! { <ClButton>"Save"</ClButton> }.into_any());
-        assert!(!plain.contains("aria-expanded"), "{plain}");
-    }
-
-    #[test]
-    fn a_disabled_button_is_disabled() {
-        let h = html(|| view! { <ClButton disabled=true>"Save"</ClButton> }.into_any());
-        assert!(h.contains("disabled"), "{h}");
-    }
-
-    #[test]
     fn a_floating_card_has_the_float_class() {
         let h = html(|| view! { <ClCard float=true>"x"</ClCard> }.into_any());
         assert!(h.contains(r#"class="cl-card cl-card--float""#), "{h}");
@@ -166,10 +81,44 @@ mod tests {
         assert!(h.contains(r#"class="cl-card cl-card--chosen""#), "{h}");
     }
 
+    /// A tag's words are in its tone here, and so are an open quiet button's; the dark washes are see-through.
     #[test]
-    fn a_pill_takes_its_tone_from_the_prop() {
-        let h = html(|| view! { <Pill tone=Tone::Warn>"2 checks"</Pill> }.into_any());
-        assert!(h.contains(r#"class="cl-pill cl-pill--warn""#), "{h}");
+    fn the_status_tags_are_readable_on_the_page_and_on_a_panel() {
+        use forge_ui::testing::{contrast, over};
+        for (name, text, wash) in [
+            ("accent", "#1f5ee0", "#e8effd"),
+            ("good", "#166534", "#dcfce7"),
+            ("warning", "#92400e", "#fef3c7"),
+        ] {
+            let ratio = contrast(text, wash);
+            assert!(ratio >= 4.5, "light {name}: {ratio:.2}:1");
+        }
+        // Stopped is the shared error notice's: 14% of danger over the panel.
+        for (danger, panel) in [("#b8231a", "#ffffff"), ("#ff8073", "#1b2127")] {
+            let ratio = contrast(danger, &over(danger, 0.14, panel));
+            assert!(ratio >= 4.5, "stopped {danger}: {ratio:.2}:1");
+        }
+        for ground in ["#0f1317", "#1b2127", "#252d35"] {
+            for (name, text, wash, share) in [
+                ("accent", "#8ab4ff", "#8ab4ff", 0.16),
+                ("good", "#86efac", "#22c55e", 0.16),
+                ("warning", "#fcd34d", "#f59e0b", 0.18),
+            ] {
+                let ratio = contrast(text, &over(wash, share, ground));
+                assert!(ratio >= 4.5, "dark {name} on {ground}: {ratio:.2}:1");
+            }
+        }
+        for token in [
+            "--accent-wash: light-dark(#e8effd, rgb(138 180 255 / 0.16));",
+            "--ok-wash: light-dark(#dcfce7, rgb(34 197 94 / 0.16));",
+            "--warn-wash: light-dark(#fef3c7, rgb(245 158 11 / 0.18));",
+            "--tag-accent-text: var(--accent);",
+            "--tag-good-text: var(--ok);",
+            "--tag-warning-text: var(--warn);",
+            "--btn-open-bg: var(--accent-wash);",
+        ] {
+            assert!(BRAND_CSS.contains(token), "{token}");
+        }
     }
 
     #[test]
@@ -191,14 +140,6 @@ mod tests {
             h.contains(r#"aria-label="Width""#) && h.contains(r#"aria-invalid="true""#),
             "{h}"
         );
-    }
-
-    #[test]
-    fn a_danger_button_uses_the_danger_class() {
-        let h = html(|| {
-            view! { <ClButton kind=ClButtonKind::Danger>"Start over"</ClButton> }.into_any()
-        });
-        assert!(h.contains(r#"class="cl-btn cl-btn--danger""#), "{h}");
     }
 
     #[test]
@@ -269,10 +210,7 @@ mod tests {
         for needle in [
             "--land:",
             "--panel:",
-            ".cl-btn",
-            ".cl-btn--danger",
             "--danger:",
-            ".cl-pill",
             ".cl-field",
             ".cl-card",
             ".cl-card--chosen",

@@ -6,11 +6,12 @@
 mod components;
 mod copy;
 mod menu;
+mod records;
 mod tabs;
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
-pub use {components::*, copy::*, menu::*, tabs::*};
+pub use {components::*, copy::*, menu::*, records::*, tabs::*};
 
 /// `styles/forge.css`: the Forge tokens, every brand's overrides and the common components.
 pub const CSS: &str = include_str!("../../../styles/forge.css");

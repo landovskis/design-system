@@ -12,7 +12,7 @@ testing = ["leptos/ssr"]
 [dependencies]
 leptos.workspace = true
 wasm-bindgen-futures = "0.4"
-web-sys = { version = "0.3", features = ["Clipboard", "EventTarget", "FocusEvent", "HtmlElement", "KeyboardEvent", "Navigator", "Node", "PointerEvent", "Window"] }
+web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "EventTarget", "FocusEvent", "HtmlElement", "KeyboardEvent", "Navigator", "Node", "NodeList", "PointerEvent", "Window"] }
 
 [dev-dependencies]
 leptos = { workspace = true, features = ["ssr"] }
