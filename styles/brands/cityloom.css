@@ -233,6 +233,11 @@
   --switch-chosen-edge: var(--shadow-soft);
   --menu-line: transparent;
   --menu-shadow: var(--shadow);
+  --toolbar-bg: var(--panel);
+  --toolbar-line: transparent;
+  --toolbar-radius: var(--r-card);
+  --toolbar-pad: 6px;
+  --toolbar-shadow: var(--shadow-soft);
 }
 
 /* The shared buttons, status tags and list rows (forge.css), CityLoom's way: an open button in the accent wash; pills
