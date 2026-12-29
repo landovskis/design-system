@@ -5,10 +5,14 @@ edition.workspace = true
 license.workspace = true
 description = "Leptos components of the kiln brand of the Landovskis Forge design system"
 
+[features]
+ssr = ["forge_ui/ssr"]
+
 [dependencies]
 leptos.workspace = true
 forge_ui.workspace = true
+leptodon.workspace = true
 
 [dev-dependencies]
 leptos = { workspace = true, features = ["ssr"] }
-forge_ui = { workspace = true, features = ["testing"] }
+forge_ui = { workspace = true, features = ["testing", "ssr"] }

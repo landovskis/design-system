@@ -17,6 +17,14 @@ Set the brand and theme on the root element (`data-brand="kiln" data-theme="dark
 
 The site header is one component for every brand: `forge_ui::SiteHeader` and its parts. A brand styles it through the header tokens it sets in its stylesheet (`DESIGN.md`, section 7), never with header rules of its own.
 
+## Built on Leptodon
+
+`Button` (without `href`), `IconButton`, `Eyebrow`, `Lede`, `StatusTag` and Kiln's `Chip` draw [Leptodon](https://leptodon.dev)'s components with our class names on them. The stylesheets here still style them; no Tailwind is needed. An app that does run Tailwind over Leptodon can keep it: our rules are unlayered, so they win wherever they set a property, but Leptodon's utilities still show where we set none (a button gets a shadow and a focus outline).
+
+The other components are our own. Leptodon's versions do not let us keep the markup, keyboard or ARIA of `DESIGN.md` (its tabs have no tab roles or arrow keys, for one). Check that again before moving one.
+
+An app that renders on the server turns on `ssr` on the crate it uses (`kiln_ui/ssr` in its own `ssr` feature). Leptodon does not compile with `leptos/ssr` on and `leptodon/ssr` off, and its `ssr` brings in `leptos_axum` and `axum`.
+
 ## Use a release in an app
 
 The crates are not on a registry: GitHub Packages does not host Rust crates. Each merge to `main` is tagged and has a [GitHub release](https://github.com/landovskis/design-system/releases) with notes instead, and an app pins the tag:
@@ -27,6 +35,12 @@ kiln_ui = { git = "https://github.com/landovskis/design-system", tag = "v0.2.0" 
 ```
 
 To upgrade, change the tag, run `cargo check`, and commit `Cargo.toml` and `Cargo.lock` together. An app that uses more than one of the crates must give them all the same tag, or Cargo builds a separate copy of `forge_ui` for each.
+
+### From 0.8 to 0.9
+
+- The crates now depend on [Leptodon](#built-on-leptodon) 1.7. An app that renders on the server must turn on the `ssr` feature of the crate it uses.
+- Leptodon pins `web-sys` to 0.3.104 and `wasm-cookies` to 0.2.1, and its `wasm-bindgen` feature, if on, pins 0.2.127. Run `cargo update` if Cargo cannot resolve them.
+- The elements built on Leptodon carry its Tailwind classes beside ours, and `StatusTag` and `Chip` wrap their words in a `<span>`. A selector or test that matches a whole `class` attribute has to look for one class instead.
 
 ### From 0.8.0 to 0.8.1
 

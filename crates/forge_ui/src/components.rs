@@ -1,3 +1,5 @@
+use leptodon::button::{Button as BaseButton, ButtonAppearance, ButtonType};
+use leptodon::paragraph::Paragraph;
 use leptos::children::ViewFnOnce;
 use leptos::context::Provider;
 use leptos::prelude::*;
@@ -27,6 +29,17 @@ impl ButtonKind {
             Self::Outline => "btn btn--outline",
             Self::Quiet => "btn btn--quiet",
             Self::Danger => "btn btn--danger",
+        }
+    }
+
+    /// The nearest Leptodon look. Only an app that builds Leptodon's Tailwind classes sees it; the `.btn` rules of
+    /// `forge.css` are unlayered, so they win over it.
+    fn appearance(self) -> ButtonAppearance {
+        match self {
+            Self::Primary => ButtonAppearance::Primary,
+            Self::Secondary | Self::Outline => ButtonAppearance::Secondary,
+            Self::Quiet => ButtonAppearance::Transparent,
+            Self::Danger => ButtonAppearance::Danger,
         }
     }
 }
@@ -94,13 +107,15 @@ pub fn Button(
     match href {
         Some(href) => view! { <a class=kind.class() href=href>{children()}</a> }.into_any(),
         None => view! {
-            <button
+            <BaseButton
                 class=kind.class()
-                type=if submit { "submit" } else { "button" }
-                disabled=move || disabled.get()
+                appearance=kind.appearance()
+                button_type=if submit { ButtonType::Submit } else { ButtonType::Button }
+                default_spacing=false
+                attr:disabled=move || disabled.get()
             >
                 {children()}
-            </button>
+            </BaseButton>
         }
         .into_any(),
     }
@@ -116,15 +131,16 @@ pub fn IconButton(
     children: Children,
 ) -> impl IntoView {
     view! {
-        <button
-            class=format!("{} btn--icon", kind.class())
-            type="button"
-            aria-label=move || label.get()
-            title=move || label.get()
-            disabled=move || disabled.get()
+        <BaseButton
+            class=MaybeProp::from(format!("{} btn--icon", kind.class()))
+            appearance=kind.appearance()
+            default_spacing=false
+            attr:aria-label=move || label.get()
+            attr:title=move || label.get()
+            attr:disabled=move || disabled.get()
         >
             {children()}
-        </button>
+        </BaseButton>
     }
 }
 
@@ -149,13 +165,13 @@ pub fn Tag(children: Children) -> impl IntoView {
 /// The small mono label above a heading.
 #[component]
 pub fn Eyebrow(children: Children) -> impl IntoView {
-    view! { <p class="eyebrow">{children()}</p> }
+    view! { <Paragraph class="eyebrow" default_spacing=false>{children()}</Paragraph> }
 }
 
 /// The muted paragraph under a heading, capped at 56ch.
 #[component]
 pub fn Lede(children: Children) -> impl IntoView {
-    view! { <p class="lede">{children()}</p> }
+    view! { <Paragraph class="lede" default_spacing=false>{children()}</Paragraph> }
 }
 
 /// A framed picture with a window bar. The caller gives the picture an `alt` of its own.
@@ -465,14 +481,14 @@ mod tests {
         assert!(
             link.starts_with("<a ")
                 && link.contains(r#"href="/x""#)
-                && link.contains(r#"class="btn btn--primary""#),
+                && crate::testing::has_class(&link, "btn btn--primary"),
             "{link}"
         );
         let button = html(|| view! { <Button kind=ButtonKind::Secondary>"Go"</Button> }.into_any());
         assert!(
             button.starts_with("<button ")
                 && button.contains(r#"type="button""#)
-                && button.contains(r#"class="btn btn--secondary""#),
+                && crate::testing::has_class(&button, "btn btn--secondary"),
             "{button}"
         );
     }
@@ -618,7 +634,7 @@ mod tests {
     #[test]
     fn a_danger_button_uses_the_danger_class() {
         let h = html(|| view! { <Button kind=ButtonKind::Danger>"Delete"</Button> }.into_any());
-        assert!(h.contains(r#"class="btn btn--danger""#), "{h}");
+        assert!(crate::testing::has_class(&h, "btn btn--danger"), "{h}");
     }
 
     #[test]
@@ -860,13 +876,13 @@ mod tests {
     fn a_button_can_submit_or_be_disabled_and_is_neither_unless_told() {
         let plain = html(|| view! { <Button kind=ButtonKind::Outline>"Save"</Button> }.into_any());
         assert!(
-            plain.contains(r#"class="btn btn--outline""#) && plain.contains(r#"type="button""#),
+            crate::testing::has_class(&plain, "btn btn--outline") && plain.contains(r#"type="button""#),
             "{plain}"
         );
-        assert!(!plain.contains("disabled"), "{plain}");
+        assert!(!plain.contains(" disabled"), "{plain}");
         let send = html(|| view! { <Button submit=true disabled=true>"Save"</Button> }.into_any());
         assert!(
-            send.contains(r#"type="submit""#) && send.contains("disabled"),
+            send.contains(r#"type="submit""#) && send.contains(" disabled"),
             "{send}"
         );
     }
@@ -878,7 +894,7 @@ mod tests {
                 .into_any()
         });
         assert!(
-            h.contains(r#"class="btn btn--quiet btn--icon""#)
+            crate::testing::has_class(&h, "btn btn--quiet btn--icon")
                 && h.contains(r#"aria-label="Close""#),
             "{h}"
         );

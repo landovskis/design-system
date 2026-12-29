@@ -6,13 +6,18 @@ license.workspace = true
 description = "Leptos components of the Landovskis Forge design system core (DESIGN.md section 7)"
 
 [features]
+# Server rendering. Leptodon does not compile with `leptos/ssr` on and its own `ssr` off, so an app turns this on.
+ssr = ["leptos/ssr", "leptodon/ssr"]
 # Helpers that draw a component to HTML on the host, for the brand crates' tests.
 testing = ["leptos/ssr"]
 
 [dependencies]
+leptodon.workspace = true
 leptos.workspace = true
 wasm-bindgen-futures = "0.4"
 web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "EventTarget", "FocusEvent", "HtmlElement", "KeyboardEvent", "Navigator", "Node", "NodeList", "PointerEvent", "Window"] }
 
 [dev-dependencies]
+# Itself, to run the tests with server rendering on.
+forge_ui = { path = ".", features = ["ssr"] }
 leptos = { workspace = true, features = ["ssr"] }

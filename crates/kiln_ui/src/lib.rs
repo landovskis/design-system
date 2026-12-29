@@ -1,6 +1,7 @@
 //! Kiln's components: the console's cards, rows and chips of `styles/brands/kiln.css`
 //! (`brands/kiln/DESIGN.md`). It re-exports `forge_ui`. No wording lives here: every word is the caller's.
 
+use leptodon::badge::Badge;
 use leptos::prelude::*;
 
 pub use forge_ui::*;
@@ -43,7 +44,7 @@ pub fn Cards(children: Children) -> impl IntoView {
 /// A small outlined label, such as a state.
 #[component]
 pub fn Chip(children: Children) -> impl IntoView {
-    view! { <span class="chip">{children()}</span> }
+    view! { <Badge class="chip">{children()}</Badge> }
 }
 
 /// A list of rows.
