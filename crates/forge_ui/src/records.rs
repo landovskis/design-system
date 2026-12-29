@@ -1,7 +1,6 @@
 //! What a list of things is made of: a row for each, and the tag that says how it stands.
 
 use leptos::children::ViewFnOnce;
-use leptodon::badge::Badge;
 use leptos::prelude::*;
 
 /// What a [`StatusTag`] or a tab's count says at a glance. The words always say it too.
@@ -38,8 +37,7 @@ pub fn StatusTag(
     #[prop(optional, into)] tone: Signal<StatusTone>,
     children: Children,
 ) -> impl IntoView {
-    let class = MaybeProp::derive(move || Some(tone.get().class().to_string()));
-    view! { <Badge class=class>{children()}</Badge> }
+    view! { <span class=move || tone.get().class()>{children()}</span> }
 }
 
 /// A list of [`Record`]s. Name it with `attr:aria-label` or `attr:aria-labelledby` where no heading does.
@@ -95,10 +93,8 @@ mod tests {
             view! { <StatusTag>"EN"</StatusTag><StatusTag tone=StatusTone::Stopped>"Failed"</StatusTag> }.into_any()
         });
         assert!(
-            crate::testing::has_class(&h, "status-tag")
-                && crate::testing::has_class(&h, "status-tag status-tag--stopped")
-                && h.contains(">EN<")
-                && h.contains(">Failed<"),
+            h.contains(r#"class="status-tag">EN"#)
+                && h.contains(r#"class="status-tag status-tag--stopped">Failed"#),
             "{h}"
         );
     }

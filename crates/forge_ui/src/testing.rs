@@ -10,15 +10,6 @@ pub fn html(view: impl FnOnce() -> AnyView) -> String {
     view().to_html()
 }
 
-/// Whether one element of `html` carries every class of `classes`. A component built on Leptodon carries Leptodon's
-/// classes too, in no order to rely on.
-pub fn has_class(html: &str, classes: &str) -> bool {
-    html.split(r#"class=""#).skip(1).any(|rest| {
-        let found: Vec<&str> = rest.split('"').next().unwrap_or("").split_whitespace().collect();
-        classes.split_whitespace().all(|class| found.contains(&class))
-    })
-}
-
 /// The WCAG 2 contrast ratio of two `#rrggbb` colours, scaled by `scale` first for the one on the left (as a
 /// `brightness()` hover filter does), from 1 to 21.
 pub fn contrast_scaled(fill: &str, scale: f64, other: &str) -> f64 {
